@@ -1299,8 +1299,8 @@ function testMenu(){
  section='test';
  render(heading('Tests')+featured('Test global','20 preguntas de los 7 bloques','Empezar','startGlobal()','☑')+
  menuRow('Tests por bloque','blockTests()','▤')+
- '<section class="simulator-list"><h2>Simulacros oficiales TAI</h2><div class="simulator-rows">'+
- officialExams.map((exam,i)=>menuRow(exam.month,'chooseOfficial('+i+')','▦')).join('')+'</div></section>');
+ '<section class="simulator-list"><h2>Exámenes de Constitución</h2><div class="simulator-rows">'+
+ officialExams.map((exam,i)=>menuRow(exam.title,'chooseOfficial('+i+')','▦')).join('')+'</div></section>');
 }
 function blockTests(){
  section='test';
@@ -1478,43 +1478,520 @@ function experiencePanel(){
  return '<section class="panel"><strong>✨ Nivel '+level+' · '+xp+' XP</strong>'+
  '<progress aria-label="Experiencia del nivel" value="'+(locked?100:xp%100)+'" max="100"></progress>'+
  (locked?paragraph('Supera el Test global con un máximo de 2 preguntas sin acertar para pasar al nivel 11.'):'')+
- button('📋 Simulacros oficiales','officialMenu()',false,'test-action')+'</section>';
+ button('📋 Exámenes de Constitución','officialMenu()',false,'test-action')+'</section>';
 }
-const officialExams=[
- {
-  month:'Diciembre 2024',
-  title:'14/12/2024 · Modelo A',
-  key:'https://sede.inap.gob.es/notas-inap/ficheros/Plantilla%20Cuestionario_TAI_LI_2024_A_definitiva.pdf'
- },
- {
-  month:'Mayo 2026',
-  title:'23/05/2026 · Modelo A · Convocatoria 2025',
-  key:'https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-A_G4WN8WY1M8_154AB89SD658.pdf'
- },
- {
-  month:'Julio 2026',
-  title:'24/07/2026 · Extraordinario · Convocatoria 2025',
-  key:'https://sede.inap.gob.es/sites/sede/files/public/2026-10/PlantillarespuestasDefTAI-L-EXTRAORDINARIO_1E0IFRJ3RK_154AB89SD658.pdf'
- }
-];
+const officialExams=[2024,2025,2026].map(year=>({title:'Examen '+year}));
 function officialMenu(){
  section='test';
- render(back+heading('Simulacros oficiales de TAI')+
- paragraph('Practica con las preguntas de la Constitución Española de cada examen oficial. Al entregar verás el porcentaje de aciertos y la corrección.')+
+ render(back+heading('Exámenes de Constitución')+
+ paragraph('Practica con preguntas de exámenes oficiales agrupadas por año. Al entregar verás el porcentaje de aciertos y la corrección.')+
  officialExams.map((exam,i)=>button(exam.title,'chooseOfficial('+i+')')).join(''));
 }
 function chooseOfficial(index){
  const exam=officialExams[index];
  render(button('Volver a simulacros','officialMenu()')+heading(exam.title)+
- paragraph(officialData[index].length+' preguntas oficiales sobre la Constitución Española.')+
+ paragraph(officialData[index].length+' preguntas de Constitución Española procedentes de exámenes oficiales.')+
  button('Empezar test','startOfficial('+index+')',true));
 }
-const officialData=[[{"prompt": "¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?", "options": ["Derecho a sindicarse libremente.", "Derecho a la propiedad privada.", "Derecho a la producción y creación literaria, artística, científica y técnica.", "Derecho a elegir libremente su residencia."], "right": "B", "label": "Pregunta 1"}, {"prompt": "Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señale la opción correcta:", "options": ["Los derechos y libertades reconocidos no vinculan a todas las Administraciones Públicas.", "Sólo por ley orgánica podrá regularse el ejercicio de tales derechos y libertades.", "Una ley orgánica regulará la institución del Defensor del Pueblo.", "El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero, informará la judicialización positiva, la práctica legislativa y la actuación de los poderes públicos."], "right": "C", "label": "Pregunta 2"}, {"prompt": "Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:", "options": ["Convocar a referéndum en los casos previstos en la Constitución, previa autorización de las Cortes Generales.", "Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.", "Proponer el candidato a Presidente de Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.", "Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente."], "right": "A", "label": "Pregunta 3"}, {"prompt": "Según el artículo 71 de la Constitución Española de 1978, ¿quién es el competente en las causas contra Diputados y Senadores?", "options": ["Sala de lo Penal del Tribunal Constitucional.", "Sala de lo Contencioso Administrativo del Tribunal Supremo.", "Sala de lo Penal del Tribunal Supremo.", "Sala de lo Civil del Tribunal Supremo."], "right": "C", "label": "Pregunta 5"}, {"prompt": "Según el Título III \"De las Cortes Generales\" de la Constitución Española de 1978, las Cámaras podrán:", "options": ["Recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas.", "Delegar en las Comisiones Legislativas Permanentes la aprobación de proyectos o proposiciones de ley relativas a los Presupuestos Generales del Estado.", "Reunirse en sesión extraordinaria a petición de la mayoría simple de los miembros de cualquiera de las Cámaras.", "Nombrar conjuntamente Comisiones de Investigación sobre asuntos de interés público. Sus conclusiones serán vinculantes para los Tribunales."], "right": "A", "label": "Pregunta 6"}, {"prompt": "Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por períodos de:", "options": ["9 años y se renovarán por terceras partes cada 3.", "9 años y se renovarán por terceras partes cada 2.", "6 años y se renovarán por terceras partes cada 3.", "6 años y se renovarán por terceras partes cada 2."], "right": "A", "label": "Pregunta 7"}, {"prompt": "La Constitución Española de 1978 en su artículo 113 establece que:", "options": ["El Congreso de los Diputados puede exigir la responsabilidad jurídica del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.", "El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría simple de la moción de censura.", "El Congreso de los Diputados puede exigir la responsabilidad civil del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.", "El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura."], "right": "D", "label": "Pregunta 9"}], [{"prompt": "En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:", "options": ["En la misma línea, el grado más lejano al más próximo.", "En el mismo grado, la línea anterior a las posteriores.", "En la misma línea, el grado más próximo al más remoto.", "En el mismo grado, la línea posterior a las anteriores."], "right": "C", "label": "Pregunta 1"}, {"prompt": "Indique cuál de los siguientes principios se garantiza en el artículo 9 de la Constitución Española de 1978:", "options": ["La retroactividad de disposiciones sancionadoras no favorables o restrictivas de derechos individuales.", "La retroactividad de disposiciones sancionadoras favorables.", "La interdicción de la arbitrariedad de los poderes públicos.", "La irretroactividad de disposiciones sancionadoras favorables o restrictivas de derechos colectivos."], "right": "C", "label": "Pregunta 2"}, {"prompt": "¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?", "options": ["Cada Cámara contará con una Diputación Permanente de al menos quince miembros, elegidos por sufragio directo de entre los parlamentarios de cada grupo.", "La Diputación Permanente del Congreso será presidida por el Presidente del Senado, y la del Senado por el Presidente del Congreso.", "En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.", "La Diputación Permanente solo puede ejercer sus funciones durante los períodos entre sesiones ordinarias, quedando suspendidas en caso de disolución de las Cámaras."], "right": "C", "label": "Pregunta 3"}, {"prompt": "¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?", "options": ["Ejercer la potestad legislativa del Estado, aprobar los Presupuestos y controlar la acción del Gobierno.", "Elegir al Presidente del Gobierno, aprobar los Presupuestos y ratificar los tratados internacionales.", "Dictar decretos-leyes, aprobar los Presupuestos y controlar la acción del Gobierno.", "Ejercer la potestad legislativa del Estado, nombrar al Defensor del Pueblo y elegir a los magistrados del Tribunal Supremo."], "right": "A", "label": "Pregunta 4"}, {"prompt": "Según establece el artículo 99 de la Constitución Española de 1978 que regula el proceso de investidura del Presidente del Gobierno, ¿qué mayoría se exige en la primera votación?", "options": ["Mayoría simple del Congreso de los Diputados.", "Mayoría absoluta del Congreso de los Diputados.", "Mayoría absoluta del Senado.", "Mayoría de dos tercios del Congreso de los Diputados."], "right": "B", "label": "Pregunta 6"}], [{"prompt": "¿Cuántas veces se ha reformado la Constitución Española de 1978 desde su aprobación?", "options": ["Una vez.", "Dos veces.", "Tres veces.", "Cuatro veces."], "right": "D", "label": "Pregunta 1"}, {"prompt": "Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá ser suspendido?", "options": ["A comunicar o recibir libremente información veraz por cualquier medio de difusión.", "A la libertad de cátedra.", "A sindicarse libremente.", "A participar en los asuntos públicos."], "right": "A", "label": "Pregunta 2"}, {"prompt": "Según establece el artículo 66 de la Constitución Española de 1978, las Cortes Generales están formadas por:", "options": ["El Congreso de los Diputados y el Senado.", "El Congreso de los Diputados, el Senado y el Gobierno.", "El Congreso de los Senadores y Diputados.", "El Congreso de los Diputados, el Senado y el Consejo de Estado."], "right": "A", "label": "Pregunta 3"}, {"prompt": "¿Qué establece la Constitución Española de 1978 sobre el mandato imperativo de los miembros de las Cortes Generales?", "options": ["Los miembros de las Cortes Generales están ligados por el mandato imperativo de sus grupos parlamentarios.", "El mandato imperativo es obligatorio en las votaciones sobre reformas constitucionales.", "El mandato imperativo solo se prohíbe para los Senadores, no para los Diputados.", "Los miembros de las Cortes Generales no estarán ligados por mandato imperativo."], "right": "D", "label": "Pregunta 4"}, {"prompt": "Según el artículo 161 de la Constitución Española de 1978, cuando el Gobierno impugna ante el Tribunal Constitucional una disposición adoptada por los órganos de una Comunidad Autónoma, ¿qué efecto produce dicha impugnación y en qué plazo debe resolverla el Tribunal?", "options": ["Produce la suspensión automática de la disposición impugnada; el Tribunal Constitucional deberá ratificarla o levantarla en un plazo no superior a seis meses.", "No produce suspensión automática; el Tribunal Constitucional puede acordarla cautelarmente a petición fundada del Gobierno.", "Produce la suspensión de la disposición o resolución recurrida; el Tribunal Constitucional deberá ratificarla o levantarla en un plazo no superior a cinco meses.", "Produce la suspensión cautelar solo si el Tribunal Constitucional la ratifica expresamente en el plazo de tres meses."], "right": "C", "label": "Pregunta 5"}, {"prompt": "Según el artículo 101 de la Constitución Española de 1978, ¿cuál es causa de cese del Gobierno?", "options": ["Por dimisión de cualquier Ministro.", "Por dimisión de su Presidente.", "Por dimisión de un Vicepresidente.", "Por dimisión de un tercio de sus miembros."], "right": "B", "label": "Pregunta 6"}]];
+const officialData=[
+ [
+  {
+   "prompt": "¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?",
+   "options": [
+    "Derecho a sindicarse libremente.",
+    "Derecho a la propiedad privada.",
+    "Derecho a la producción y creación literaria, artística, científica y técnica.",
+    "Derecho a elegir libremente su residencia."
+   ],
+   "right": "B",
+   "label": "TAI · 14/12/2024 · Pregunta 1"
+  },
+  {
+   "prompt": "Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señale la opción correcta:",
+   "options": [
+    "Los derechos y libertades reconocidos no vinculan a todas las Administraciones Públicas.",
+    "Sólo por ley orgánica podrá regularse el ejercicio de tales derechos y libertades.",
+    "Una ley orgánica regulará la institución del Defensor del Pueblo.",
+    "El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero, informará la judicialización positiva, la práctica legislativa y la actuación de los poderes públicos."
+   ],
+   "right": "C",
+   "label": "TAI · 14/12/2024 · Pregunta 2"
+  },
+  {
+   "prompt": "Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:",
+   "options": [
+    "Convocar a referéndum en los casos previstos en la Constitución, previa autorización de las Cortes Generales.",
+    "Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.",
+    "Proponer el candidato a Presidente de Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.",
+    "Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente."
+   ],
+   "right": "A",
+   "label": "TAI · 14/12/2024 · Pregunta 3"
+  },
+  {
+   "prompt": "Según el artículo 71 de la Constitución Española de 1978, ¿quién es el competente en las causas contra Diputados y Senadores?",
+   "options": [
+    "Sala de lo Penal del Tribunal Constitucional.",
+    "Sala de lo Contencioso Administrativo del Tribunal Supremo.",
+    "Sala de lo Penal del Tribunal Supremo.",
+    "Sala de lo Civil del Tribunal Supremo."
+   ],
+   "right": "C",
+   "label": "TAI · 14/12/2024 · Pregunta 5"
+  },
+  {
+   "prompt": "Según el Título III \"De las Cortes Generales\" de la Constitución Española de 1978, las Cámaras podrán:",
+   "options": [
+    "Recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas.",
+    "Delegar en las Comisiones Legislativas Permanentes la aprobación de proyectos o proposiciones de ley relativas a los Presupuestos Generales del Estado.",
+    "Reunirse en sesión extraordinaria a petición de la mayoría simple de los miembros de cualquiera de las Cámaras.",
+    "Nombrar conjuntamente Comisiones de Investigación sobre asuntos de interés público. Sus conclusiones serán vinculantes para los Tribunales."
+   ],
+   "right": "A",
+   "label": "TAI · 14/12/2024 · Pregunta 6"
+  },
+  {
+   "prompt": "Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por períodos de:",
+   "options": [
+    "9 años y se renovarán por terceras partes cada 3.",
+    "9 años y se renovarán por terceras partes cada 2.",
+    "6 años y se renovarán por terceras partes cada 3.",
+    "6 años y se renovarán por terceras partes cada 2."
+   ],
+   "right": "A",
+   "label": "TAI · 14/12/2024 · Pregunta 7"
+  },
+  {
+   "prompt": "La Constitución Española de 1978 en su artículo 113 establece que:",
+   "options": [
+    "El Congreso de los Diputados puede exigir la responsabilidad jurídica del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.",
+    "El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría simple de la moción de censura.",
+    "El Congreso de los Diputados puede exigir la responsabilidad civil del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.",
+    "El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura."
+   ],
+   "right": "D",
+   "label": "TAI · 14/12/2024 · Pregunta 9"
+  },
+  {
+   "label": "Administrativo del Estado · 14/12/2024 · Pregunta 2",
+   "prompt": "¿Cómo se distribuyen los títulos de la Constitución de 1978?",
+   "options": [
+    "Preliminar y diez numerados",
+    "Cinco títulos con dos subtítulos cada uno",
+    "Solo apartados",
+    "Dos títulos con diez artículos en total"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e5_2024dic_A/"
+  },
+  {
+   "label": "Administrativo del Estado · 14/12/2024 · Pregunta 3",
+   "prompt": "Según el artículo 63.3, ¿quién declara la guerra y hace la paz y qué autorización necesita?",
+   "options": [
+    "El Gobierno, con autorización real",
+    "El Congreso, con autorización real",
+    "El Rey, con autorización de las Cortes Generales",
+    "El Rey, con autorización solo del Congreso"
+   ],
+   "right": "C",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e5_2024dic_A/"
+  },
+  {
+   "label": "Administrativo del Estado · 14/12/2024 · Pregunta 6",
+   "prompt": "Según el artículo 124.4, ¿cómo se nombra al fiscal general del Estado?",
+   "options": [
+    "Lo elige el Tribunal Constitucional",
+    "Lo designa el Gobierno a propuesta del CGPJ",
+    "Lo designa el CGPJ a propuesta del Gobierno",
+    "Lo nombra el Rey a propuesta del Gobierno, tras oír al CGPJ"
+   ],
+   "right": "D",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e5_2024dic_A/"
+  }
+ ],
+ [
+  {
+   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 1",
+   "prompt": "¿Qué dice el artículo 17.4 sobre el límite temporal de la prisión provisional?",
+   "options": [
+    "Lo fija en tres días",
+    "Lo fija en doce meses",
+    "Encomienda a la ley fijarlo",
+    "Encomienda al reglamento fijarlo"
+   ],
+   "right": "C",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
+  },
+  {
+   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 2",
+   "prompt": "¿Quién decide el nombramiento y el relevo de los integrantes civiles y militares de la Casa del Rey?",
+   "options": [
+    "El monarca libremente",
+    "El Consejo de Ministros",
+    "Los titulares de Presidencia y Defensa",
+    "Las Cortes a iniciativa del Ejecutivo"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
+  },
+  {
+   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 3",
+   "prompt": "Según el artículo 67.1, ¿qué incompatibilidades se aplican a los parlamentarios?",
+   "options": [
+    "Se prohíben tanto pertenecer a ambas Cámaras como compaginar un escaño autonómico con uno en el Congreso",
+    "El Ejecutivo queda exento de la primera prohibición",
+    "Se permite compaginar un escaño autonómico con uno en el Congreso",
+    "Los miembros del Gobierno pueden pertenecer a ambas Cámaras"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
+  },
+  {
+   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 4",
+   "prompt": "¿Cuántos senadores elige cada una de las ciudades de Ceuta y Melilla según el artículo 69.4?",
+   "options": [
+    "Tres",
+    "Dos",
+    "Ninguno",
+    "Uno"
+   ],
+   "right": "B",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
+  },
+  {
+   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 5",
+   "prompt": "¿A qué órganos reserva el artículo 117.3 la potestad de juzgar y ejecutar lo juzgado?",
+   "options": [
+    "A los juzgados y tribunales",
+    "Al Ministerio Fiscal",
+    "A los magistrados y al Consejo de Estado",
+    "Al Consejo General del Poder Judicial"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
+  },
+  {
+   "label": "Guardia Civil · 06/09/2025 · Pregunta 19",
+   "prompt": "¿Cuál de estos derechos pertenece a la sección constitucional de derechos fundamentales y libertades públicas?",
+   "options": [
+    "Libertad de cátedra",
+    "Propiedad y herencia",
+    "Protección de la salud",
+    "Un medio ambiente adecuado"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
+  },
+  {
+   "label": "Guardia Civil · 06/09/2025 · Pregunta 20",
+   "prompt": "¿Cuál de estos derechos queda fuera del ámbito del recurso de amparo constitucional?",
+   "options": [
+    "Fundar entidades de interés general",
+    "Crear obras literarias o científicas",
+    "Elegir residencia y circular por España",
+    "Recibir educación"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
+  },
+  {
+   "label": "Guardia Civil · 06/09/2025 · Pregunta 21",
+   "prompt": "¿Qué afirmación sobre los principios rectores contiene un error?",
+   "options": [
+    "Se debe promover la autonomía e inclusión de las personas con discapacidad",
+    "El artículo 41 destaca especialmente el acceso a la sanidad al regular las prestaciones de la Seguridad Social",
+    "Los hijos gozan de igual protección con independencia de su filiación",
+    "Las instituciones deben proteger a la familia en lo social, económico y jurídico"
+   ],
+   "right": "B",
+   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
+  },
+  {
+   "label": "Guardia Civil · 06/09/2025 · Pregunta 22",
+   "prompt": "¿Qué clase de norma exige el artículo 54 para regular al Defensor del Pueblo?",
+   "options": [
+    "Real decreto",
+    "Ley ordinaria",
+    "Decreto-ley",
+    "Ley orgánica"
+   ],
+   "right": "D",
+   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
+  },
+  {
+   "label": "Guardia Civil · 06/09/2025 · Pregunta 23",
+   "prompt": "¿Cuál de estas atribuciones corresponde al Gobierno según la Constitución?",
+   "options": [
+    "Convocar elecciones",
+    "Dirigir las administraciones civil y militar, así como la defensa estatal",
+    "Aprobar los Presupuestos Generales",
+    "Convocar referendos"
+   ],
+   "right": "B",
+   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
+  },
+  {
+   "label": "Guardia Civil · 06/09/2025 · Pregunta 24",
+   "prompt": "¿Quién puede iniciar en el Congreso una acusación por traición contra un miembro del Gobierno por hechos cometidos en el ejercicio de su cargo?",
+   "options": [
+    "Más de la mitad del Congreso",
+    "Una cuarta parte de las Cortes Generales",
+    "Más de la mitad del Senado",
+    "Una cuarta parte del Congreso"
+   ],
+   "right": "D",
+   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
+  },
+  {
+   "label": "Guardia Civil · 06/09/2025 · Pregunta 101",
+   "prompt": "¿Qué derecho queda fuera de los que pueden suspenderse al declarar el estado de excepción?",
+   "options": [
+    "Afiliarse libremente a un sindicato",
+    "Inviolabilidad del domicilio",
+    "Adoptar medidas de conflicto colectivo",
+    "Difundir opiniones públicamente"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
+  }
+ ],
+ [
+  {
+   "prompt": "En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:",
+   "options": [
+    "En la misma línea, el grado más lejano al más próximo.",
+    "En el mismo grado, la línea anterior a las posteriores.",
+    "En la misma línea, el grado más próximo al más remoto.",
+    "En el mismo grado, la línea posterior a las anteriores."
+   ],
+   "right": "C",
+   "label": "TAI · 23/05/2026 · Pregunta 1"
+  },
+  {
+   "prompt": "Indique cuál de los siguientes principios se garantiza en el artículo 9 de la Constitución Española de 1978:",
+   "options": [
+    "La retroactividad de disposiciones sancionadoras no favorables o restrictivas de derechos individuales.",
+    "La retroactividad de disposiciones sancionadoras favorables.",
+    "La interdicción de la arbitrariedad de los poderes públicos.",
+    "La irretroactividad de disposiciones sancionadoras favorables o restrictivas de derechos colectivos."
+   ],
+   "right": "C",
+   "label": "TAI · 23/05/2026 · Pregunta 2"
+  },
+  {
+   "prompt": "¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?",
+   "options": [
+    "Cada Cámara contará con una Diputación Permanente de al menos quince miembros, elegidos por sufragio directo de entre los parlamentarios de cada grupo.",
+    "La Diputación Permanente del Congreso será presidida por el Presidente del Senado, y la del Senado por el Presidente del Congreso.",
+    "En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.",
+    "La Diputación Permanente solo puede ejercer sus funciones durante los períodos entre sesiones ordinarias, quedando suspendidas en caso de disolución de las Cámaras."
+   ],
+   "right": "C",
+   "label": "TAI · 23/05/2026 · Pregunta 3"
+  },
+  {
+   "prompt": "¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?",
+   "options": [
+    "Ejercer la potestad legislativa del Estado, aprobar los Presupuestos y controlar la acción del Gobierno.",
+    "Elegir al Presidente del Gobierno, aprobar los Presupuestos y ratificar los tratados internacionales.",
+    "Dictar decretos-leyes, aprobar los Presupuestos y controlar la acción del Gobierno.",
+    "Ejercer la potestad legislativa del Estado, nombrar al Defensor del Pueblo y elegir a los magistrados del Tribunal Supremo."
+   ],
+   "right": "A",
+   "label": "TAI · 23/05/2026 · Pregunta 4"
+  },
+  {
+   "prompt": "Según establece el artículo 99 de la Constitución Española de 1978 que regula el proceso de investidura del Presidente del Gobierno, ¿qué mayoría se exige en la primera votación?",
+   "options": [
+    "Mayoría simple del Congreso de los Diputados.",
+    "Mayoría absoluta del Congreso de los Diputados.",
+    "Mayoría absoluta del Senado.",
+    "Mayoría de dos tercios del Congreso de los Diputados."
+   ],
+   "right": "B",
+   "label": "TAI · 23/05/2026 · Pregunta 6"
+  },
+  {
+   "prompt": "¿Cuántas veces se ha reformado la Constitución Española de 1978 desde su aprobación?",
+   "options": [
+    "Una vez.",
+    "Dos veces.",
+    "Tres veces.",
+    "Cuatro veces."
+   ],
+   "right": "D",
+   "label": "TAI · 24/07/2026 · Pregunta 1"
+  },
+  {
+   "prompt": "Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá ser suspendido?",
+   "options": [
+    "A comunicar o recibir libremente información veraz por cualquier medio de difusión.",
+    "A la libertad de cátedra.",
+    "A sindicarse libremente.",
+    "A participar en los asuntos públicos."
+   ],
+   "right": "A",
+   "label": "TAI · 24/07/2026 · Pregunta 2"
+  },
+  {
+   "prompt": "Según establece el artículo 66 de la Constitución Española de 1978, las Cortes Generales están formadas por:",
+   "options": [
+    "El Congreso de los Diputados y el Senado.",
+    "El Congreso de los Diputados, el Senado y el Gobierno.",
+    "El Congreso de los Senadores y Diputados.",
+    "El Congreso de los Diputados, el Senado y el Consejo de Estado."
+   ],
+   "right": "A",
+   "label": "TAI · 24/07/2026 · Pregunta 3"
+  },
+  {
+   "prompt": "¿Qué establece la Constitución Española de 1978 sobre el mandato imperativo de los miembros de las Cortes Generales?",
+   "options": [
+    "Los miembros de las Cortes Generales están ligados por el mandato imperativo de sus grupos parlamentarios.",
+    "El mandato imperativo es obligatorio en las votaciones sobre reformas constitucionales.",
+    "El mandato imperativo solo se prohíbe para los Senadores, no para los Diputados.",
+    "Los miembros de las Cortes Generales no estarán ligados por mandato imperativo."
+   ],
+   "right": "D",
+   "label": "TAI · 24/07/2026 · Pregunta 4"
+  },
+  {
+   "prompt": "Según el artículo 161 de la Constitución Española de 1978, cuando el Gobierno impugna ante el Tribunal Constitucional una disposición adoptada por los órganos de una Comunidad Autónoma, ¿qué efecto produce dicha impugnación y en qué plazo debe resolverla el Tribunal?",
+   "options": [
+    "Produce la suspensión automática de la disposición impugnada; el Tribunal Constitucional deberá ratificarla o levantarla en un plazo no superior a seis meses.",
+    "No produce suspensión automática; el Tribunal Constitucional puede acordarla cautelarmente a petición fundada del Gobierno.",
+    "Produce la suspensión de la disposición o resolución recurrida; el Tribunal Constitucional deberá ratificarla o levantarla en un plazo no superior a cinco meses.",
+    "Produce la suspensión cautelar solo si el Tribunal Constitucional la ratifica expresamente en el plazo de tres meses."
+   ],
+   "right": "C",
+   "label": "TAI · 24/07/2026 · Pregunta 5"
+  },
+  {
+   "prompt": "Según el artículo 101 de la Constitución Española de 1978, ¿cuál es causa de cese del Gobierno?",
+   "options": [
+    "Por dimisión de cualquier Ministro.",
+    "Por dimisión de su Presidente.",
+    "Por dimisión de un Vicepresidente.",
+    "Por dimisión de un tercio de sus miembros."
+   ],
+   "right": "B",
+   "label": "TAI · 24/07/2026 · Pregunta 6"
+  },
+  {
+   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 1",
+   "prompt": "Según el procedimiento ordinario del artículo 167.1, ¿qué mayoría se exige inicialmente para aprobar una reforma constitucional?",
+   "options": [
+    "Tres quintas partes solo del Congreso",
+    "Mayoría absoluta solo del Congreso",
+    "Mayoría absoluta en ambas Cámaras",
+    "Tres quintas partes en cada Cámara"
+   ],
+   "right": "D",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
+  },
+  {
+   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 2",
+   "prompt": "¿Qué función atribuye al Rey el artículo 62 en relación con las leyes?",
+   "options": [
+    "Aprobar decretos-leyes",
+    "Aprobar reglamentos",
+    "Votar la aprobación de las leyes",
+    "Sancionar y promulgar las leyes"
+   ],
+   "right": "D",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
+  },
+  {
+   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 3",
+   "prompt": "¿Permite el artículo 67.1 pertenecer al Congreso y al Senado a la vez?",
+   "options": [
+    "No, es incompatible",
+    "Sí, si se es ministro",
+    "Sí, solo para la presidencia del Gobierno",
+    "Sí, si lo autorizan las dos Cámaras"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
+  },
+  {
+   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 4",
+   "prompt": "¿Quién nombra a la presidencia del Tribunal Supremo y a propuesta de quién?",
+   "options": [
+    "El Rey a propuesta de la presidencia del Gobierno",
+    "La presidencia del Gobierno a propuesta del Rey",
+    "El CGPJ a propuesta del Rey",
+    "El Rey a propuesta del CGPJ"
+   ],
+   "right": "D",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
+  },
+  {
+   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 5",
+   "prompt": "¿Qué votación permite al presidente del Gobierno superar una cuestión de confianza?",
+   "options": [
+    "Mayoría simple en el Congreso",
+    "Mayoría simple en ambas Cámaras",
+    "Mayoría absoluta en el Congreso",
+    "Mayoría absoluta en las dos Cámaras"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
+  },
+  {
+   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 9",
+   "prompt": "¿A quién atribuye el artículo 152.1 la representación ordinaria del Estado en la comunidad autónoma?",
+   "options": [
+    "Al delegado del Gobierno",
+    "A la presidencia del Gobierno central",
+    "A la presidencia de la comunidad autónoma",
+    "Al ministerio encargado de política territorial"
+   ],
+   "right": "C",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
+  },
+  {
+   "label": "Administrativo del Estado · 24/07/2026 · Pregunta 3",
+   "prompt": "Según el artículo 68.1, ¿entre qué límites se puede fijar el número de miembros del Congreso?",
+   "options": [
+    "Entre 300 y 400",
+    "Entre 350 y 400",
+    "Entre 250 y 350",
+    "Tiene que ser exactamente 300"
+   ],
+   "right": "A",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e8_2026jul_extra/"
+  },
+  {
+   "label": "Administrativo del Estado · 24/07/2026 · Pregunta 4",
+   "prompt": "¿Cuántos años de ejercicio profesional deben superar los abogados y juristas de reconocido prestigio para acceder al CGPJ por el turno del artículo 122.3?",
+   "options": [
+    "Diez",
+    "Quince",
+    "Cinco",
+    "Dos"
+   ],
+   "right": "B",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e8_2026jul_extra/"
+  },
+  {
+   "label": "Administrativo del Estado · 24/07/2026 · Pregunta 5",
+   "prompt": "Según el artículo 98.1, ¿quiénes integran el Gobierno?",
+   "options": [
+    "Presidente, posibles vicepresidentes, ministros y todos los secretarios de Estado",
+    "Presidente, ministros y secretarios de Estado",
+    "Presidente, posibles vicepresidentes, ministros, secretarios de Estado y cualquier otro miembro previsto por ley",
+    "Presidente, posibles vicepresidentes, ministros y los demás miembros que determine la ley"
+   ],
+   "right": "D",
+   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e8_2026jul_extra/"
+  }
+ ]
+];
 let officialAttempt=null;
 function startOfficial(index){
  section='test';
  const exam=officialExams[index];
- const questions=officialData[index];
+ const questions=shuffle(officialData[index]);
  officialAttempt={exam,questions,position:0,answers:Array(questions.length).fill(null)};
  officialQuestion();
 }
@@ -1560,8 +2037,9 @@ function finishOfficial(){
   const answer=answers[i];
   return '<details class="panel '+answerStatus(answer,q.right)+'"><summary>'+escapeHtml(q.label+' · '+(answer===q.right?'Acierto':answer===null?'En blanco':'Fallo'))+'</summary>'+
   paragraph(q.prompt)+paragraph('Tu respuesta · '+(answer??'En blanco'))+
-  paragraph('Correcta · '+q.right+' · '+q.options['ABCD'.indexOf(q.right)])+'</details>';
- }).join(''))+'<p><a href="'+exam.key+'" target="_blank" rel="noopener">Consultar la plantilla definitiva del INAP</a></p>');
+  paragraph('Correcta · '+q.right+' · '+q.options['ABCD'.indexOf(q.right)])+
+  (q.source?'<p><a href="'+escapeHtml(q.source)+'" target="_blank" rel="noopener">Ver examen de origen</a></p>':'')+'</details>';
+ }).join('')));
 }
 const trapData=[
  ['La soberanía nacional reside en el Gobierno.','Gobierno','pueblo español',['Senado','Tribunal Constitucional']],
