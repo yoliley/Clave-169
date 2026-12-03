@@ -52,8 +52,8 @@ main[data-section="battle"],main[data-section] button.activity-battle{--section-
 main[data-section="matching"],main[data-section] button.activity-matching{--section-ink:#192e64;--section-paper:#f1f4ff;--section-wash:#dce5ff;--section-line:#a7b8e3}
 main[data-section="written"],main[data-section] button.activity-written{--section-ink:#5a317e;--section-paper:#f9f2ff;--section-wash:#edddff;--section-line:#cfabe9}
 main[data-section="practice"],main[data-section] button.activity-practice{--section-ink:#126065;--section-paper:#effbfc;--section-wash:#d3f1f3;--section-line:#90cdd1}
-main[data-section="cases"],.activity-cases{--section-ink:#653643;--section-paper:#fff6f5;--section-wash:#f5dcdf;--section-line:#dba7af}
-main[data-section] button.activity-cases:not(.correct,.incorrect,.achievement){color:var(--section-ink)}
+main[data-section="cases"],.activity-cases{--section-ink:#414750;--section-paper:#fff;--section-wash:#edf0f3;--section-line:#bac0c7}
+main[data-section] .activity-list button.menu-row.activity-cases{background:#fff;border-color:var(--section-line);color:var(--section-ink)}
 .literal-reference{margin:12px 0;padding:10px 12px;border:1px solid var(--section-line);border-radius:8px;background:var(--section-paper)}
 .literal-reference summary{cursor:pointer}
 .literal-reference blockquote{margin:8px 0 12px}
@@ -1213,7 +1213,7 @@ function studyTopic(openBlock=null){
   ['Detecta la trampa',"startSpecial('trap',",'trap','⌕'],
   ['Reto rápido','startGame','game','ϟ'],
   ['Batalla de conceptos',"startSpecial('battle',",'battle','♙'],
-  ['Une las frases','startMatching','matching','∞'],['Rellenar huecos','startWritten','written','✎'],['Test de práctica','startPractice','practice','☑']
+  ['Une las frases','startMatching','matching','∞'],['Casos prácticos','startCases','cases','⚖'],['Rellenar huecos','startWritten','written','✎'],['Test de práctica','startPractice','practice','☑']
  ];
  render(button('‹ Inicio','home()',false,'page-back')+heading('Tema 1')+
  '<p class="topic-subtitle">La Constitución Española</p>'+
@@ -1222,7 +1222,6 @@ function studyTopic(openBlock=null){
   const action=handler.startsWith('startSpecial')?handler+i+')':handler+'('+i+')';
   return menuRow(label,'rememberBlock('+i+');'+action,icon,'activity-'+tone);
  }).join('')+'</div></details>').join('')+
- menuRow('Casos prácticos','startCases()','⚖','activity-cases','10 situaciones para aplicar la Constitución')+
  (globalPassed()?menuRow('Tema 2 · Próximamente','studyNext()','▤'):'')+
  '<section class="panel"><h2>Reto final</h2>'+paragraph(doorsOpen()?'35 retos, cinco por bloque. Necesitas 32 aciertos.':'Supera los siete exámenes de ascenso para desbloquear los 35 retos del Tema 1.')+
  (doorsOpen()?button(finalPassed()?'Repetir reto final':'Empezar reto final','startFinal()',false,'game-action'):'')+'</section>');
@@ -2712,12 +2711,732 @@ const practicalCases=[
    "El presidente del Tribunal Constitucional"
   ],
   "note": "Artículo 56.1 · El artículo 56.1 atribuye al Rey la jefatura del Estado."
+ },
+ {
+  "id": "caso-b0-1",
+  "block": 0,
+  "prompt": "Una exposición quiere explicar qué buscaba la Constitución al hablar de convivencia. ¿Qué fin encaja?",
+  "right": "Convivir en democracia dentro de la Constitución y las leyes",
+  "wrong": [
+   "Sustituir la democracia por decisiones del Gobierno",
+   "Garantizar solo la estabilidad económica",
+   "Eliminar el pluralismo"
+  ],
+  "note": "Preámbulo · Convivir en democracia dentro de la Constitución y las leyes."
+ },
+ {
+  "id": "caso-b0-2",
+  "block": 0,
+  "prompt": "Una alumna identifica al Rey como quien ratificó el texto. ¿Quién lo ratificó realmente?",
+  "right": "El pueblo español",
+  "wrong": [
+   "El Rey",
+   "Las Cortes",
+   "El Consejo de Ministros"
+  ],
+  "note": "Preámbulo · El pueblo español."
+ },
+ {
+  "id": "caso-b0-3",
+  "block": 0,
+  "prompt": "Una placa conmemora el referéndum constitucional. ¿Qué fecha debe llevar?",
+  "right": "6 de diciembre de 1978",
+  "wrong": [
+   "31 de octubre de 1978",
+   "27 de diciembre de 1978",
+   "29 de diciembre de 1978"
+  ],
+  "note": "Cronología de 1978 · 6 de diciembre de 1978."
+ },
+ {
+  "id": "caso-b0-4",
+  "block": 0,
+  "prompt": "En un museo se ordenan la aprobación, la ratificación, la sanción y la publicación. ¿Qué ocurrió el 27 de diciembre de 1978?",
+  "right": "La sanción por el Rey",
+  "wrong": [
+   "La publicación en el BOE",
+   "La ratificación popular",
+   "La aprobación por las Cortes"
+  ],
+  "note": "Cronología de 1978 · La sanción por el Rey."
+ },
+ {
+  "id": "caso-b0-5",
+  "block": 0,
+  "prompt": "Un índice coloca el Preámbulo detrás del artículo 1. ¿Dónde debería situarlo?",
+  "right": "Antes del artículo 1",
+  "wrong": [
+   "Entre los artículos 1 y 2",
+   "Después del Título I",
+   "Tras el último artículo"
+  ],
+  "note": "Estructura · Antes del artículo 1."
+ },
+ {
+  "id": "caso-b0-6",
+  "block": 0,
+  "prompt": "Una edición escolar dice que el articulado acaba en el 170. ¿En qué artículo termina?",
+  "right": "169",
+  "wrong": [
+   "170",
+   "168",
+   "165"
+  ],
+  "note": "Estructura · 169."
+ },
+ {
+  "id": "caso-b0-7",
+  "block": 0,
+  "prompt": "En un concurso alguien añade seguridad a la lista de valores superiores. ¿Cuál de estas opciones sí está en esa lista?",
+  "right": "Pluralismo político",
+  "wrong": [
+   "Seguridad jurídica",
+   "Jerarquía normativa",
+   "Publicidad de las normas"
+  ],
+  "note": "Artículo 1.1 · Pluralismo político."
+ },
+ {
+  "id": "caso-b0-8",
+  "block": 0,
+  "prompt": "Una ficha llama a España república. ¿Qué forma política debería indicar?",
+  "right": "Monarquía parlamentaria",
+  "wrong": [
+   "República parlamentaria",
+   "Monarquía absoluta",
+   "República federal"
+  ],
+  "note": "Artículo 1.3 · Monarquía parlamentaria."
+ },
+ {
+  "id": "caso-b0-9",
+  "block": 0,
+  "prompt": "Un estudiante cree que reconocer la autonomía de las nacionalidades y regiones rompe la unidad de España. ¿Qué recoge el artículo 2?",
+  "right": "Unidad, autonomía y solidaridad",
+  "wrong": [
+   "Solo unidad, sin autonomía",
+   "Autonomía sin unidad",
+   "Autonomía exclusiva de las provincias"
+  ],
+  "note": "Artículo 2 · Unidad, autonomía y solidaridad."
+ },
+ {
+  "id": "caso-b1-1",
+  "block": 1,
+  "prompt": "En clase se debate qué protege la paz social. ¿Qué elemento menciona expresamente el artículo 10.1?",
+  "right": "La dignidad de la persona",
+  "wrong": [
+   "La riqueza nacional",
+   "La disciplina electoral",
+   "La jerarquía administrativa"
+  ],
+  "note": "Artículo 10.1 · La dignidad de la persona."
+ },
+ {
+  "id": "caso-b1-2",
+  "block": 1,
+  "prompt": "Alguien piensa que ejercer sus derechos le permite ignorar los de su vecino. ¿Qué exige el artículo 10.1?",
+  "right": "Respetar la ley y los derechos ajenos",
+  "wrong": [
+   "Respetar solo los derechos propios",
+   "Acatar solo normas municipales",
+   "Anteponer siempre el interés particular"
+  ],
+  "note": "Artículo 10.1 · Respetar la ley y los derechos ajenos."
+ },
+ {
+  "id": "caso-b1-3",
+  "block": 1,
+  "prompt": "En un informe hay dudas sobre cómo interpretar un derecho fundamental. ¿Qué referencia indica la Constitución?",
+  "right": "La Declaración Universal y los tratados ratificados por España sobre esa materia",
+  "wrong": [
+   "Cualquier tratado aunque España no lo haya ratificado",
+   "Solo la costumbre local",
+   "Únicamente decretos del Gobierno"
+  ],
+  "note": "Artículo 10.2 · La Declaración Universal y los tratados ratificados por España sobre esa materia."
+ },
+ {
+  "id": "caso-b1-4",
+  "block": 1,
+  "prompt": "Una persona quiere saber cómo se adquiere la nacionalidad española. ¿Qué fija sus condiciones según la Constitución?",
+  "right": "La ley",
+  "wrong": [
+   "Una circular municipal",
+   "El Registro Civil por decisión propia",
+   "Un acuerdo vecinal"
+  ],
+  "note": "Artículo 11.1 · La ley."
+ },
+ {
+  "id": "caso-b1-5",
+  "block": 1,
+  "prompt": "Se propone privar de su nacionalidad a una persona española de origen. ¿Qué límite establece la Constitución?",
+  "right": "No puede ser privada de ella",
+  "wrong": [
+   "Puede perderla por decreto",
+   "Puede perderla al mudarse al extranjero",
+   "Se la puede retirar el ayuntamiento"
+  ],
+  "note": "Artículo 11.2 · No puede ser privada de ella."
+ },
+ {
+  "id": "caso-b1-6",
+  "block": 1,
+  "prompt": "España negocia un tratado de doble nacionalidad. ¿Con qué países contempla expresamente esta posibilidad el artículo 11.3?",
+  "right": "Países iberoamericanos o con particular vinculación con España",
+  "wrong": [
+   "Solo países de la Unión Europea",
+   "Solo países fronterizos",
+   "Solo países cuya lengua oficial sea el castellano"
+  ],
+  "note": "Artículo 11.3 · Países iberoamericanos o con particular vinculación con España."
+ },
+ {
+  "id": "caso-b1-7",
+  "block": 1,
+  "prompt": "Un residente extranjero pregunta qué regula su disfrute de las libertades públicas del Título I. ¿Qué responde la Constitución?",
+  "right": "Los tratados y la ley",
+  "wrong": [
+   "Solo las ordenanzas municipales",
+   "Solo acuerdos verbales",
+   "Únicamente el permiso de residencia"
+  ],
+  "note": "Artículo 13.1 · Los tratados y la ley."
+ },
+ {
+  "id": "caso-b1-8",
+  "block": 1,
+  "prompt": "Un residente extranjero pregunta por la excepción constitucional para votar por reciprocidad. ¿A qué elecciones se refiere?",
+  "right": "Municipales",
+  "wrong": [
+   "Generales",
+   "Autonómicas",
+   "A todas por igual"
+  ],
+  "note": "Artículo 13.2 · Municipales."
+ },
+ {
+  "id": "caso-b1-9",
+  "block": 1,
+  "prompt": "Una norma trata peor a un grupo exclusivamente por su religión. ¿Qué garantía constitucional entra en juego?",
+  "right": "Igualdad ante la ley y prohibición de discriminación",
+  "wrong": [
+   "Derecho de petición",
+   "Libertad de empresa",
+   "Derecho a la propiedad"
+  ],
+  "note": "Artículo 14 · Igualdad ante la ley y prohibición de discriminación."
+ },
+ {
+  "id": "caso-b2-1",
+  "block": 2,
+  "prompt": "Una persona detenida denuncia un trato degradante. ¿Qué dice la Constitución sobre ese trato?",
+  "right": "Está prohibido en todo caso",
+  "wrong": [
+   "Se permite con autorización administrativa",
+   "Se permite ante delitos graves",
+   "Depende del tiempo de detención"
+  ],
+  "note": "Artículo 15 · Está prohibido en todo caso."
+ },
+ {
+  "id": "caso-b2-2",
+  "block": 2,
+  "prompt": "Una institución afirma que una confesión tiene carácter estatal. ¿Qué dispone la Constitución?",
+  "right": "Ninguna confesión tendrá carácter estatal",
+  "wrong": [
+   "La más practicada tendrá carácter estatal",
+   "El Gobierno designará una",
+   "Cada comunidad declarará una"
+  ],
+  "note": "Artículo 16.3 · Ninguna confesión tendrá carácter estatal."
+ },
+ {
+  "id": "caso-b2-3",
+  "block": 2,
+  "prompt": "La policía ya ha hecho todas las averiguaciones necesarias de una detención preventiva. ¿Puede agotar el plazo máximo por rutina?",
+  "right": "No, debe durar solo lo estrictamente necesario",
+  "wrong": [
+   "Sí, siempre puede completar 72 horas",
+   "Sí, si lo solicita el denunciante",
+   "Debe durar al menos 24 horas"
+  ],
+  "note": "Artículo 17.2 · No, debe durar solo lo estrictamente necesario."
+ },
+ {
+  "id": "caso-b2-4",
+  "block": 2,
+  "prompt": "Se alega que una persona está detenida ilegalmente. ¿Qué procedimiento permite ponerla de inmediato a disposición judicial?",
+  "right": "Habeas corpus",
+  "wrong": [
+   "Recurso de inconstitucionalidad",
+   "Cuestión de confianza",
+   "Derecho de petición"
+  ],
+  "note": "Artículo 17.4 · Habeas corpus."
+ },
+ {
+  "id": "caso-b2-5",
+  "block": 2,
+  "prompt": "Se quiere intervenir una comunicación telefónica amparada por el secreto de las comunicaciones. ¿Qué excepción cita el artículo 18.3?",
+  "right": "Resolución judicial",
+  "wrong": [
+   "Resolución de un alcalde",
+   "Permiso del proveedor de telefonía",
+   "Aviso a un familiar"
+  ],
+  "note": "Artículo 18.3 · Resolución judicial."
+ },
+ {
+  "id": "caso-b2-6",
+  "block": 2,
+  "prompt": "Una autoridad quiere revisar un artículo periodístico antes de publicarlo e impedir su publicación mediante censura previa. ¿Qué dice la Constitución?",
+  "right": "La censura previa no puede restringir estos derechos",
+  "wrong": [
+   "Se admite si el artículo critica al Gobierno",
+   "Se permite por orden municipal",
+   "Es obligatoria para toda publicación"
+  ],
+  "note": "Artículo 20.2 · La censura previa no puede restringir estos derechos."
+ },
+ {
+  "id": "caso-b2-7",
+  "block": 2,
+  "prompt": "Un grupo quiere constituirse como asociación secreta. ¿Qué dice la Constitución?",
+  "right": "Las asociaciones secretas están prohibidas",
+  "wrong": [
+   "Son válidas si se registran en secreto",
+   "Se permiten con autorización municipal",
+   "Están exentas del régimen general"
+  ],
+  "note": "Artículo 22.5 · Las asociaciones secretas están prohibidas."
+ },
+ {
+  "id": "caso-b3-1",
+  "block": 3,
+  "prompt": "En un examen se pregunta si defender a España es un deber o un derecho de los españoles. ¿Qué afirma la Constitución?",
+  "right": "Es un derecho y un deber",
+  "wrong": [
+   "Solo es un derecho",
+   "Solo es una obligación moral",
+   "Es un deber exclusivo del Gobierno"
+  ],
+  "note": "Artículo 30.1 · Es un derecho y un deber."
+ },
+ {
+  "id": "caso-b3-2",
+  "block": 3,
+  "prompt": "Un impuesto se diseña con un alcance confiscatorio. ¿Qué límite establece la Constitución?",
+  "right": "El sistema tributario no puede tener alcance confiscatorio",
+  "wrong": [
+   "Puede tenerlo si lo aprueba una ordenanza",
+   "Solo está prohibido para rentas altas",
+   "Es obligatorio por el principio de progresividad"
+  ],
+  "note": "Artículo 31.1 · El sistema tributario no puede tener alcance confiscatorio."
+ },
+ {
+  "id": "caso-b3-3",
+  "block": 3,
+  "prompt": "Un informe evalúa cómo se programan y ejecutan los gastos públicos. ¿Qué criterios debe revisar?",
+  "right": "Eficiencia y economía",
+  "wrong": [
+   "Publicidad y jerarquía",
+   "Antigüedad y necesidad electoral",
+   "Uniformidad y centralización"
+  ],
+  "note": "Artículo 31.2 · Eficiencia y economía."
+ },
+ {
+  "id": "caso-b3-4",
+  "block": 3,
+  "prompt": "Una pareja pregunta con qué garantía reconoce la Constitución el derecho a contraer matrimonio.",
+  "right": "Con plena igualdad jurídica",
+  "wrong": [
+   "Con distinta capacidad jurídica según el sexo",
+   "Con autorización parlamentaria",
+   "Con igualdad solo patrimonial"
+  ],
+  "note": "Artículo 32.1 · Con plena igualdad jurídica."
+ },
+ {
+  "id": "caso-b3-5",
+  "block": 3,
+  "prompt": "Alguien sostiene que la propiedad privada carece de límites derivados del interés colectivo. ¿Qué delimita su contenido según la Constitución?",
+  "right": "Su función social, de acuerdo con las leyes",
+  "wrong": [
+   "Solo lo que decida su propietario",
+   "La renta media del municipio",
+   "El precio de adquisición exclusivamente"
+  ],
+  "note": "Artículo 33.2 · Su función social, de acuerdo con las leyes."
+ },
+ {
+  "id": "caso-b3-6",
+  "block": 3,
+  "prompt": "Se priva a una persona de un bien por causa justificada de utilidad pública y conforme a la ley. ¿Qué requisito adicional exige la Constitución?",
+  "right": "La correspondiente indemnización",
+  "wrong": [
+   "El voto de los vecinos",
+   "El permiso de otros propietarios",
+   "Una consulta popular"
+  ],
+  "note": "Artículo 33.3 · La correspondiente indemnización."
+ },
+ {
+  "id": "caso-b3-7",
+  "block": 3,
+  "prompt": "Un grupo quiere crear una fundación. ¿Para qué clase de fines reconoce la Constitución ese derecho?",
+  "right": "Para fines de interés general",
+  "wrong": [
+   "Solo para fines patrimoniales privados",
+   "Solo para fines comerciales",
+   "Para cualquier fin sin condición"
+  ],
+  "note": "Artículo 34.1 · Para fines de interés general."
+ },
+ {
+  "id": "caso-b3-8",
+  "block": 3,
+  "prompt": "Dos personas realizan el mismo trabajo y la empresa fija una remuneración inferior a una de ellas exclusivamente por su sexo. ¿Qué prohíbe este artículo?",
+  "right": "La discriminación por razón de sexo en el trabajo",
+  "wrong": [
+   "Toda diferencia salarial con independencia del motivo",
+   "La remuneración suficiente",
+   "La libre elección de profesión"
+  ],
+  "note": "Artículo 35.1 · La discriminación por razón de sexo en el trabajo."
+ },
+ {
+  "id": "caso-b3-9",
+  "block": 3,
+  "prompt": "Una empresa sostiene que un convenio colectivo es una mera sugerencia. ¿Qué debe garantizar la ley?",
+  "right": "La fuerza vinculante de los convenios",
+  "wrong": [
+   "Su carácter meramente orientativo",
+   "Su aplicación solo si lo decide cada trabajador",
+   "Su publicación sin efectos"
+  ],
+  "note": "Artículo 37.1 · La fuerza vinculante de los convenios."
+ },
+ {
+  "id": "caso-b4-1",
+  "block": 4,
+  "prompt": "Una administración diseña medidas de apoyo a las familias. ¿Qué tres dimensiones de protección recoge la Constitución?",
+  "right": "Social, económica y jurídica",
+  "wrong": [
+   "Fiscal, militar y electoral",
+   "Administrativa, judicial y parlamentaria",
+   "Sanitaria, universitaria y deportiva"
+  ],
+  "note": "Artículo 39.1 · Social, económica y jurídica."
+ },
+ {
+  "id": "caso-b4-2",
+  "block": 4,
+  "prompt": "Una persona afirma que los hijos reciben distinta protección según su filiación. ¿Qué regla establece la Constitución?",
+  "right": "Son iguales ante la ley con independencia de su filiación",
+  "wrong": [
+   "La filiación determina su igualdad jurídica",
+   "Solo están protegidos si sus progenitores se casaron",
+   "Cada administración puede fijar la igualdad por separado"
+  ],
+  "note": "Artículo 39.2 · Son iguales ante la ley con independencia de su filiación."
+ },
+ {
+  "id": "caso-b4-3",
+  "block": 4,
+  "prompt": "Al diseñar una política económica se busca una meta laboral. ¿Cuál destaca la Constitución?",
+  "right": "El pleno empleo",
+  "wrong": [
+   "La contratación solo temporal",
+   "La desaparición de la negociación laboral",
+   "El empleo público exclusivo"
+  ],
+  "note": "Artículo 40.1 · El pleno empleo."
+ },
+ {
+  "id": "caso-b4-4",
+  "block": 4,
+  "prompt": "Un proyecto pretende eliminar por completo el régimen público de Seguridad Social. ¿Qué mandato constitucional debe tener en cuenta?",
+  "right": "Mantener un régimen público de Seguridad Social",
+  "wrong": [
+   "Mantener solo seguros privados",
+   "Suprimir las prestaciones por desempleo",
+   "Limitar el régimen a funcionarios"
+  ],
+  "note": "Artículo 41 · Mantener un régimen público de Seguridad Social."
+ },
+ {
+  "id": "caso-b4-5",
+  "block": 4,
+  "prompt": "Una comunidad prepara medidas preventivas para proteger la salud pública. ¿A quién corresponde organizarla y tutelarla?",
+  "right": "A los poderes públicos",
+  "wrong": [
+   "Solo a cada paciente",
+   "Solo a empresas privadas",
+   "Solo a asociaciones vecinales"
+  ],
+  "note": "Artículo 43.2 · A los poderes públicos."
+ },
+ {
+  "id": "caso-b4-6",
+  "block": 4,
+  "prompt": "Un municipio abre una biblioteca para facilitar el acceso a la cultura. ¿Qué encaja con el artículo 44.1?",
+  "right": "Los poderes públicos deben promover y tutelar el acceso a la cultura",
+  "wrong": [
+   "La cultura se reserva a centros privados",
+   "El acceso depende de tener empleo público",
+   "La Constitución solo menciona la investigación"
+  ],
+  "note": "Artículo 44.1 · Los poderes públicos deben promover y tutelar el acceso a la cultura."
+ },
+ {
+  "id": "caso-b4-7",
+  "block": 4,
+  "prompt": "Un grupo vecinal debate si el medio ambiente es solo una cuestión de derechos. ¿Qué deber cita también el artículo 45.1?",
+  "right": "Conservarlo",
+  "wrong": [
+   "Urbanizarlo",
+   "Explotarlo económicamente",
+   "Transferirlo al Estado"
+  ],
+  "note": "Artículo 45.1 · Conservarlo."
+ },
+ {
+  "id": "caso-b4-8",
+  "block": 4,
+  "prompt": "Un plan regula el uso del suelo de acuerdo con el interés general. ¿Qué práctica pretende impedir el artículo 47?",
+  "right": "La especulación",
+  "wrong": [
+   "La vivienda protegida",
+   "La planificación urbanística",
+   "La participación de la comunidad en las plusvalías"
+  ],
+  "note": "Artículo 47 · La especulación."
+ },
+ {
+  "id": "caso-b4-9",
+  "block": 4,
+  "prompt": "Se diseña un sistema de pensiones para la tercera edad. ¿Qué pide el artículo 50?",
+  "right": "Pensiones adecuadas y periódicamente actualizadas",
+  "wrong": [
+   "Pensiones sin revisión posible",
+   "Prestaciones exclusivamente privadas",
+   "Pensiones limitadas a una sola anualidad"
+  ],
+  "note": "Artículo 50 · Pensiones adecuadas y periódicamente actualizadas."
+ },
+ {
+  "id": "caso-b5-1",
+  "block": 5,
+  "prompt": "Un ayuntamiento alega que los derechos del capítulo segundo del Título I solo vinculan al Estado central. ¿A quién vinculan?",
+  "right": "A todos los poderes públicos",
+  "wrong": [
+   "Solo al Gobierno central",
+   "Solo a los tribunales",
+   "Solo al Congreso"
+  ],
+  "note": "Artículo 53.1 · A todos los poderes públicos."
+ },
+ {
+  "id": "caso-b5-2",
+  "block": 5,
+  "prompt": "Se redacta una ley para regular un derecho del capítulo segundo. ¿Qué límite debe respetar?",
+  "right": "Su contenido esencial",
+  "wrong": [
+   "La opinión de cada ayuntamiento",
+   "El calendario electoral",
+   "El criterio exclusivo de un ministerio"
+  ],
+  "note": "Artículo 53.1 · Su contenido esencial."
+ },
+ {
+  "id": "caso-b5-3",
+  "block": 5,
+  "prompt": "Un juzgado debe tramitar la tutela de un derecho comprendido en el artículo 53.2. ¿En qué principios se basa el procedimiento?",
+  "right": "Preferencia y sumariedad",
+  "wrong": [
+   "Jerarquía y publicidad",
+   "Reciprocidad y solidaridad",
+   "Igualdad y progresividad"
+  ],
+  "note": "Artículo 53.2 · Preferencia y sumariedad."
+ },
+ {
+  "id": "caso-b5-4",
+  "block": 5,
+  "prompt": "Una persona pretende alegar ante la jurisdicción ordinaria un principio rector del capítulo tercero. ¿En qué términos puede hacerlo?",
+  "right": "De acuerdo con lo que dispongan las leyes que lo desarrollen",
+  "wrong": [
+   "Siempre por amparo directo",
+   "Solo mediante referéndum",
+   "Sin atender a las leyes de desarrollo"
+  ],
+  "note": "Artículo 53.3 · De acuerdo con lo que dispongan las leyes que lo desarrollen."
+ },
+ {
+  "id": "caso-b5-5",
+  "block": 5,
+  "prompt": "Una persona denuncia una mala actuación administrativa ante el Defensor del Pueblo. ¿Qué función constitucional le permite intervenir?",
+  "right": "Supervisar la actividad de la Administración",
+  "wrong": [
+   "Dictar sentencias penales",
+   "Derogar leyes por sí mismo",
+   "Nombrar a los ministros"
+  ],
+  "note": "Artículo 54 · Supervisar la actividad de la Administración."
+ },
+ {
+  "id": "caso-b5-6",
+  "block": 5,
+  "prompt": "Se pregunta en qué estados puede acordarse la suspensión de los derechos que enumera el artículo 55.1. ¿Cuáles son?",
+  "right": "Excepción y sitio",
+  "wrong": [
+   "Alarma y excepción",
+   "Alarma y sitio",
+   "Solo alarma"
+  ],
+  "note": "Artículo 55.1 · Excepción y sitio."
+ },
+ {
+  "id": "caso-b5-7",
+  "block": 5,
+  "prompt": "El Gobierno quiere declarar el estado de excepción. ¿Qué autorización previa necesita?",
+  "right": "La del Congreso de los Diputados",
+  "wrong": [
+   "La del Senado",
+   "La del Tribunal Constitucional",
+   "La del Defensor del Pueblo"
+  ],
+  "note": "Artículo 116.3 · La del Congreso de los Diputados."
+ },
+ {
+  "id": "caso-b5-8",
+  "block": 5,
+  "prompt": "Se propone declarar el estado de sitio. ¿Quién lo declara y con qué mayoría?",
+  "right": "El Congreso por mayoría absoluta",
+  "wrong": [
+   "El Congreso por mayoría simple",
+   "El Senado por mayoría absoluta",
+   "El Consejo de Ministros por mayoría simple"
+  ],
+  "note": "Artículo 116.4 · El Congreso por mayoría absoluta."
+ },
+ {
+  "id": "caso-b6-1",
+  "block": 6,
+  "prompt": "En un acto oficial se explica qué simboliza el Rey. ¿Qué recoge la Constitución?",
+  "right": "La unidad y permanencia del Estado",
+  "wrong": [
+   "La dirección política del Gobierno",
+   "La soberanía nacional atribuida al Rey",
+   "La independencia de cada comunidad"
+  ],
+  "note": "Artículo 56.1 · La unidad y permanencia del Estado."
+ },
+ {
+  "id": "caso-b6-2",
+  "block": 6,
+  "prompt": "Dos personas de la misma línea tienen un grado distinto de parentesco. ¿Qué grado tiene preferencia según el orden sucesorio constitucional?",
+  "right": "El más próximo",
+  "wrong": [
+   "El más remoto",
+   "Se elige por votación",
+   "Ambos tienen siempre la misma preferencia"
+  ],
+  "note": "Artículo 57.1 · El más próximo."
+ },
+ {
+  "id": "caso-b6-3",
+  "block": 6,
+  "prompt": "Surge una duda jurídica sobre el orden de sucesión a la Corona. ¿Qué tipo de norma debe resolverla?",
+  "right": "Una ley orgánica",
+  "wrong": [
+   "Una orden ministerial",
+   "Una ley ordinaria",
+   "Un reglamento del Congreso"
+  ],
+  "note": "Artículo 57.5 · Una ley orgánica."
+ },
+ {
+  "id": "caso-b6-4",
+  "block": 6,
+  "prompt": "El Rey es menor de edad, su padre ha fallecido y su madre reúne los requisitos constitucionales. ¿Quién ejerce la Regencia?",
+  "right": "Su madre",
+  "wrong": [
+   "El presidente del Gobierno",
+   "El presidente del Senado",
+   "El Tribunal Constitucional"
+  ],
+  "note": "Artículo 59.1 · Su madre."
+ },
+ {
+  "id": "caso-b6-5",
+  "block": 6,
+  "prompt": "La persona heredera de la Corona alcanza la mayoría de edad. ¿Qué debe hacer según la Constitución?",
+  "right": "Prestar el juramento previsto y el de fidelidad al Rey",
+  "wrong": [
+   "Convocar elecciones",
+   "Sancionar su primera ley",
+   "Asumir automáticamente la Regencia"
+  ],
+  "note": "Artículo 61.2 · Prestar el juramento previsto y el de fidelidad al Rey."
+ },
+ {
+  "id": "caso-b6-6",
+  "block": 6,
+  "prompt": "Las Cortes aprueban una ley. ¿Qué función corresponde al Rey respecto de ella?",
+  "right": "Sancionarla y promulgarla",
+  "wrong": [
+   "Aprobarla en sustitución de las Cortes",
+   "Modificar su articulado",
+   "Aprobar su reglamento de desarrollo"
+  ],
+  "note": "Artículo 62.a · Sancionarla y promulgarla."
+ },
+ {
+  "id": "caso-b6-7",
+  "block": 6,
+  "prompt": "Se plantea quién puede declarar la guerra y hacer la paz. ¿Qué exige la Constitución?",
+  "right": "Que lo haga el Rey previa autorización de las Cortes Generales",
+  "wrong": [
+   "Que lo haga el Gobierno sin autorización",
+   "Que lo haga el Senado por decisión propia",
+   "Que lo decida el Tribunal Constitucional"
+  ],
+  "note": "Artículo 63.3 · Que lo haga el Rey previa autorización de las Cortes Generales."
+ },
+ {
+  "id": "caso-b6-8",
+  "block": 6,
+  "prompt": "Se discute quién responde de un acto del Rey sujeto a refrendo. ¿Quién asume la responsabilidad?",
+  "right": "Quien lo refrenda",
+  "wrong": [
+   "El Rey personalmente",
+   "El Congreso en pleno",
+   "El Tribunal Supremo"
+  ],
+  "note": "Artículo 64.2 · Quien lo refrenda."
+ },
+ {
+  "id": "caso-b6-9",
+  "block": 6,
+  "prompt": "Hay que nombrar a un miembro civil de la Casa del Rey. ¿Quién puede hacerlo libremente?",
+  "right": "El Rey",
+  "wrong": [
+   "El Congreso",
+   "El Consejo de Ministros",
+   "El ministro de Defensa"
+  ],
+  "note": "Artículo 65.2 · El Rey."
  }
 ];
-function startCases(){
+function startCases(block){
  mode='cases';
- selectedBlock=0;
- begin(shuffle(practicalCases));
+ selectedBlock=block;
+ begin(shuffle(practicalCases.filter(q=>q.block===block)));
 }
 function allPracticeItems(){
  return practicalCases.concat(blocks.flatMap((_,i)=>[...testPool(i),...gameItems(i,5),...writtenItems(i),...matchingItems(i),...specialItems('trap',i),...specialItems('battle',i)]));
