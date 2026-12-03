@@ -51,6 +51,7 @@ main[data-section="game"],main[data-section] button.activity-game{--section-ink:
 main[data-section="battle"],main[data-section] button.activity-battle{--section-ink:#115a43;--section-paper:#effaf5;--section-wash:#d6f3e6;--section-line:#9bd6bf}
 main[data-section="matching"],main[data-section] button.activity-matching{--section-ink:#192e64;--section-paper:#f1f4ff;--section-wash:#dce5ff;--section-line:#a7b8e3}
 main[data-section="written"],main[data-section] button.activity-written{--section-ink:#5a317e;--section-paper:#f9f2ff;--section-wash:#edddff;--section-line:#cfabe9}
+main[data-section="practice"],main[data-section] button.activity-practice{--section-ink:#126065;--section-paper:#effbfc;--section-wash:#d3f1f3;--section-line:#90cdd1}
 main[data-section] button[class*="activity-"]:not(.correct,.incorrect,.achievement){background:var(--section-wash);border-color:var(--section-line);color:var(--section-ink)}
 .official-navigation{display:flex;gap:10px}.official-option,.official-prompt{overflow-wrap:anywhere}
 body{background:#eaf5ff;color:#101e42}
@@ -1180,7 +1181,7 @@ function render(html,{keepScroll=false}={}){
  else screen.removeAttribute('data-section');
  screen.innerHTML=html;
  document.getElementById('level').textContent='Nivel '+levelNumber();
- const active=section==='test'?2:section==='progress'?3:['study','cards','trap','battle','matching','written','game'].includes(section)?1:0;
+ const active=section==='test'?2:section==='progress'?3:['study','cards','trap','battle','matching','written','game','practice'].includes(section)?1:0;
  document.getElementById('bottom-nav').innerHTML=navItems.map(([label,icon],i)=>
   '<button onclick="navigate('+i+')" '+(i===active?'aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+icon+'</span>'+label+'</button>').join('');
  if(!keepScroll)window.scrollTo(0,0);
@@ -1207,7 +1208,7 @@ function studyTopic(openBlock=null){
   ['Detecta la trampa',"startSpecial('trap',",'trap','⌕'],
   ['Reto rápido','startGame','game','ϟ'],
   ['Batalla de conceptos',"startSpecial('battle',",'battle','♙'],
-  ['Une las frases','startMatching','matching','∞'],['Rellenar huecos','startWritten','written','✎']
+  ['Une las frases','startMatching','matching','∞'],['Rellenar huecos','startWritten','written','✎'],['Test de práctica','startPractice','practice','☑']
  ];
  render(button('‹ Inicio','home()',false,'page-back')+heading('Tema 1')+
  '<p class="topic-subtitle">La Constitución Española</p>'+
@@ -1394,6 +1395,463 @@ function gameItems(block,count){
   ...shuffle(questionsFor(block)).slice(0,count-3).map(q=>({...q,prompt:q.prompts[0]}))
  ]);
 }
+const activityFacts=[
+ [
+  [
+   "La aprobación parlamentaria del texto fue en ___.",
+   "octubre",
+   "septiembre",
+   "noviembre",
+   "diciembre"
+  ],
+  [
+   "El pueblo ratificó la Constitución mediante un ___.",
+   "referéndum",
+   "decreto",
+   "tratado",
+   "reglamento"
+  ],
+  [
+   "La sanción de la Constitución correspondió al ___.",
+   "Rey",
+   "Senado",
+   "Gobierno",
+   "Congreso"
+  ],
+  [
+   "El texto se publicó en el ___.",
+   "BOE",
+   "BORME",
+   "DOUE",
+   "Diario de Sesiones"
+  ],
+  [
+   "El Título II regula la ___.",
+   "Corona",
+   "Justicia",
+   "Hacienda",
+   "Administración"
+  ],
+  [
+   "La reforma constitucional se regula en el Título ___.",
+   "X",
+   "VIII",
+   "IX",
+   "VI"
+  ],
+  [
+   "El texto comienza con el ___.",
+   "Preámbulo",
+   "Título I",
+   "artículo 10",
+   "Título X"
+  ],
+  [
+   "Las disposiciones adicionales son ___.",
+   "cuatro",
+   "dos",
+   "seis",
+   "nueve"
+  ],
+  [
+   "El Título III regula las ___.",
+   "Cortes Generales",
+   "Fuerzas Armadas",
+   "Comunidades Autónomas",
+   "Corporaciones Locales"
+  ]
+ ],
+ [
+  [
+   "La dignidad de la persona es fundamento del orden político y de la paz ___.",
+   "social",
+   "territorial",
+   "militar",
+   "económica"
+  ],
+  [
+   "El libre desarrollo de la ___ se menciona en el artículo 10.1.",
+   "personalidad",
+   "economía",
+   "industria",
+   "tecnología"
+  ],
+  [
+   "Las normas sobre derechos fundamentales se interpretan conforme a la Declaración Universal de ___.",
+   "Derechos Humanos",
+   "Derechos del Niño",
+   "Principios Democráticos",
+   "Derechos Laborales"
+  ],
+  [
+   "La nacionalidad española se adquiere conforme a lo establecido por la ___.",
+   "ley",
+   "costumbre",
+   "jurisprudencia",
+   "doctrina"
+  ],
+  [
+   "El Estado puede concertar tratados de doble ___.",
+   "nacionalidad",
+   "residencia",
+   "representación",
+   "jurisdicción"
+  ],
+  [
+   "Los extranjeros gozarán de las libertades públicas del Título I en los términos establecidos por los tratados y la ___.",
+   "ley",
+   "costumbre",
+   "doctrina",
+   "jurisprudencia"
+  ],
+  [
+   "La extradición se rige por el principio de ___.",
+   "reciprocidad",
+   "jerarquía",
+   "progresividad",
+   "subsidiariedad"
+  ],
+  [
+   "La ley establecerá los términos en que se gozará del derecho de ___ en España.",
+   "asilo",
+   "petición",
+   "huelga",
+   "reunión"
+  ],
+  [
+   "La igualdad ante la ley figura en el artículo ___.",
+   "14",
+   "11",
+   "12",
+   "13"
+  ]
+ ],
+ [
+  [
+   "El artículo 15 reconoce el derecho a la vida y a la integridad física y ___.",
+   "moral",
+   "patrimonial",
+   "territorial",
+   "laboral"
+  ],
+  [
+   "La libertad ideológica y religiosa se reconoce en el artículo ___.",
+   "16",
+   "15",
+   "17",
+   "18"
+  ],
+  [
+   "Ninguna confesión tendrá carácter ___.",
+   "estatal",
+   "privado",
+   "religioso",
+   "asociativo"
+  ],
+  [
+   "El domicilio es ___.",
+   "inviolable",
+   "público",
+   "registrable libremente",
+   "de acceso administrativo"
+  ],
+  [
+   "Se garantiza el secreto de las comunicaciones salvo resolución ___.",
+   "judicial",
+   "parlamentaria",
+   "ministerial",
+   "municipal"
+  ],
+  [
+   "El secuestro de publicaciones solo puede acordarse por resolución de un ___.",
+   "juez",
+   "ministro",
+   "alcalde",
+   "senador"
+  ],
+  [
+   "El derecho de reunión protege reuniones pacíficas y sin ___.",
+   "armas",
+   "convocatoria",
+   "manifestantes",
+   "organización"
+  ],
+  [
+   "Las asociaciones secretas están ___.",
+   "prohibidas",
+   "subvencionadas",
+   "autorizadas",
+   "exentas"
+  ],
+  [
+   "El derecho a la educación figura en el artículo ___.",
+   "27",
+   "24",
+   "25",
+   "29"
+  ]
+ ],
+ [
+  [
+   "Los españoles tienen el derecho y el deber de defender a ___.",
+   "España",
+   "la Unión Europea",
+   "su municipio",
+   "su provincia"
+  ],
+  [
+   "Todos contribuirán al sostenimiento de los gastos públicos según su capacidad ___.",
+   "económica",
+   "profesional",
+   "académica",
+   "física"
+  ],
+  [
+   "El sistema tributario no tendrá alcance ___.",
+   "confiscatorio",
+   "progresivo",
+   "general",
+   "legal"
+  ],
+  [
+   "El hombre y la mujer tienen derecho a contraer matrimonio con plena igualdad ___.",
+   "jurídica",
+   "económica",
+   "salarial",
+   "patrimonial"
+  ],
+  [
+   "La función social delimita el contenido de la propiedad y de la ___.",
+   "herencia",
+   "huelga",
+   "sindicación",
+   "reunión"
+  ],
+  [
+   "La expropiación exige la correspondiente ___.",
+   "indemnización",
+   "subvención",
+   "sanción",
+   "donación"
+  ],
+  [
+   "Se reconoce el derecho de fundación para fines de interés ___.",
+   "general",
+   "particular",
+   "privado",
+   "mercantil"
+  ],
+  [
+   "El trabajo da derecho a una remuneración ___.",
+   "suficiente",
+   "idéntica",
+   "voluntaria",
+   "simbólica"
+  ],
+  [
+   "La libertad de empresa se reconoce en el marco de la economía de ___.",
+   "mercado",
+   "subsistencia",
+   "trueque",
+   "planificación central"
+  ]
+ ],
+ [
+  [
+   "La protección social, económica y jurídica de la familia figura en el artículo ___.",
+   "39",
+   "40",
+   "42",
+   "44"
+  ],
+  [
+   "Los hijos son iguales ante la ley con independencia de su ___.",
+   "filiación",
+   "profesión",
+   "renta",
+   "residencia"
+  ],
+  [
+   "Los poderes públicos fomentarán una política que garantice la formación y readaptación ___.",
+   "profesionales",
+   "electorales",
+   "parlamentarias",
+   "militares"
+  ],
+  [
+   "La Seguridad Social se mantendrá como régimen ___.",
+   "público",
+   "privado",
+   "provincial",
+   "voluntario"
+  ],
+  [
+   "El derecho a la protección de la salud figura en el artículo ___.",
+   "43",
+   "41",
+   "44",
+   "46"
+  ],
+  [
+   "Los poderes públicos promoverán y tutelarán el acceso a la ___.",
+   "cultura",
+   "magistratura",
+   "propiedad privada",
+   "función pública"
+  ],
+  [
+   "Quien dañe el medio ambiente debe ___ el daño causado.",
+   "reparar",
+   "ignorar",
+   "agravar",
+   "ocultar"
+  ],
+  [
+   "El artículo 47 reconoce el derecho a una vivienda digna y ___.",
+   "adecuada",
+   "gratuita",
+   "pública",
+   "permanente"
+  ],
+  [
+   "Los poderes públicos garantizarán pensiones adecuadas y periódicamente ___.",
+   "actualizadas",
+   "reducidas",
+   "congeladas",
+   "suspendidas"
+  ]
+ ],
+ [
+  [
+   "Los derechos del capítulo segundo del Título I vinculan a todos los poderes ___.",
+   "públicos",
+   "privados",
+   "económicos",
+   "empresariales"
+  ],
+  [
+   "La ley que regule el ejercicio de un derecho debe respetar su contenido ___.",
+   "esencial",
+   "reglamentario",
+   "facultativo",
+   "procesal"
+  ],
+  [
+   "La tutela judicial del artículo 53.2 se basa en preferencia y ___.",
+   "sumariedad",
+   "reciprocidad",
+   "progresividad",
+   "subsidiariedad"
+  ],
+  [
+   "La institución del Defensor del Pueblo se regula mediante ley ___.",
+   "orgánica",
+   "ordinaria",
+   "autonómica",
+   "municipal"
+  ],
+  [
+   "El Defensor del Pueblo puede supervisar la actividad de la ___.",
+   "Administración",
+   "Corona",
+   "Junta Electoral",
+   "Fiscalía"
+  ],
+  [
+   "El artículo 55.1 prevé suspensiones de derechos en los estados de excepción o ___.",
+   "sitio",
+   "alarma",
+   "alerta",
+   "prevención"
+  ],
+  [
+   "La suspensión individual del artículo 55.2 exige intervención ___.",
+   "judicial",
+   "notarial",
+   "sindical",
+   "municipal"
+  ],
+  [
+   "La declaración del estado de excepción requiere autorización previa del ___.",
+   "Congreso",
+   "Senado",
+   "Rey",
+   "Tribunal Supremo"
+  ],
+  [
+   "El estado de sitio se declara a propuesta exclusiva del ___.",
+   "Gobierno",
+   "Senado",
+   "Rey",
+   "Consejo de Estado"
+  ]
+ ],
+ [
+  [
+   "El Rey simboliza la unidad y ___ del Estado.",
+   "permanencia",
+   "descentralización",
+   "separación",
+   "independencia"
+  ],
+  [
+   "El Rey asume la más alta representación del Estado en las relaciones ___.",
+   "internacionales",
+   "municipales",
+   "autonómicas",
+   "sindicales"
+  ],
+  [
+   "La persona del Rey es inviolable y no está sujeta a ___.",
+   "responsabilidad",
+   "protocolo",
+   "sucesión",
+   "regencia"
+  ],
+  [
+   "La sucesión sigue el orden regular de primogenitura y ___.",
+   "representación",
+   "rotación",
+   "elección",
+   "designación"
+  ],
+  [
+   "Las abdicaciones y renuncias se resuelven por ley ___.",
+   "orgánica",
+   "ordinaria",
+   "autonómica",
+   "municipal"
+  ],
+  [
+   "La Regencia se ejerce en nombre del ___.",
+   "Rey",
+   "Gobierno",
+   "Congreso",
+   "Senado"
+  ],
+  [
+   "El Rey acredita a los embajadores y otros representantes ___.",
+   "diplomáticos",
+   "sindicales",
+   "municipales",
+   "parlamentarios"
+  ],
+  [
+   "El Rey ostenta el mando supremo de las Fuerzas ___.",
+   "Armadas",
+   "Policiales",
+   "Judiciales",
+   "Parlamentarias"
+  ],
+  [
+   "El Rey distribuye libremente la cantidad global que recibe de los Presupuestos para su Familia y ___.",
+   "Casa",
+   "Gobierno",
+   "Partido",
+   "Ministerio"
+  ]
+ ]
+];
 const writtenPrompts=[
  [['Las Cortes aprobaron la Constitución el ___ de octubre de 1978.','31'],['La Constitución se ratificó el ___ de diciembre de 1978.','6'],['El Rey sancionó el texto el ___ de diciembre de 1978.','27'],['La Constitución se publicó el ___ de diciembre de 1978.','29']],
  [['Ningún español de ___ podrá ser privado de su nacionalidad.','origen'],['La excepción electoral del artículo 13.2 se refiere a elecciones ___.','municipales'],['La prohibición de discriminación del artículo 14 protege la ___ ante la ley.','igualdad']],
@@ -1415,7 +1873,8 @@ const gapDistractors=[
 function writtenItems(block){
  const [prompt,right,wrong,note]=fills[block];
  return [{prompt,right,wrong,note},...writtenPrompts[block].map(([prompt,right],i)=>({prompt,right,wrong:gapDistractors[block][i],note:prompt.replace('___',right)}))]
-  .map((q,i)=>({...q,id:'escrito-'+block+'-'+i,block}));
+  .map((q,i)=>({...q,id:'escrito-'+block+'-'+i,block})).concat(activityFacts[block]
+  .slice(0,9-writtenPrompts[block].length).map(([prompt,right,...wrong],i)=>({id:'hueco-extra-'+block+'-'+i,block,prompt,right,wrong,note:prompt.replace('___',right)})));
 }
 function startWritten(block){
  selectedBlock=block;mode='written';begin(shuffle(writtenItems(block)));
@@ -1430,7 +1889,11 @@ const phrasePairs=[
  [['El Rey es…','…el jefe del Estado.'],['Las leyes las sanciona y promulga…','…el Rey.'],['De los actos del Rey responden…','…quienes los refrendan.'],['Los indultos generales…','…no pueden autorizarse por ley.']]
 ];
 function matchingItems(block){
- const pairs=phrasePairs[block];
+ const pairs=[...phrasePairs[block]];
+ for(const [prompt,right] of activityFacts[block]){
+  if(pairs.length===10)break;
+  if(!pairs.some(pair=>pair[1]===right))pairs.push([prompt,right]);
+ }
  return pairs.map(([left,right],i)=>({
   id:'union-'+block+'-'+i,block,left,prompt:'Une: '+left,right,
   wrong:pairs.filter((_,j)=>j!==i).map(pair=>pair[1]),
@@ -1468,7 +1931,7 @@ function joinPhrase(i){
  matchLeft=-1;
  matchingBoard(true);
 }
-function startGame(block){selectedBlock=block;mode='game';begin(gameItems(block,8));}
+function startGame(block){selectedBlock=block;mode='game';begin(gameItems(block,10));}
 function startFinal(){if(!doorsOpen())return;mode='final';begin(shuffle(blocks.flatMap((_,i)=>gameItems(i,5))));}
 const globalPassed=()=>history.some(item=>item.mode==='global'&&item.misses+item.blanks<3);
 function experience(){return history.reduce((sum,item)=>sum+(item.mode==='official'?0:Math.max(0,item.hits??0)*5),0);}
@@ -2067,9 +2530,36 @@ function specialItem(kind,block){
  const [prompt,right,wrong,note]=battleData[block];
  return {id:'batalla-'+block,block,prompt,right,wrong:[wrong],note};
 }
-function startSpecial(kind,block){mode=kind;selectedBlock=block;begin([specialItem(kind,block)]);}
+function specialItems(kind,block){
+ const legacy=specialItem(kind,block);
+ const extra=activityFacts[block].map(([prompt,right,...wrong],i)=>{
+  const note=prompt.replace('___',right);
+  if(kind==='battle')return {id:'batalla-extra-'+block+'-'+i,block,prompt,right,wrong:[wrong[0]],note};
+  const trapWord=wrong[0];
+  const trap=prompt.replace('___',trapWord);
+  return {id:'trampa-extra-'+block+'-'+i,block,trap,trapWord,trapAt:prompt.indexOf('___'),prompt:legacy.prompt,right,wrong,note};
+ });
+ return [legacy,...extra];
+}
+function startSpecial(kind,block){mode=kind;selectedBlock=block;begin(shuffle(specialItems(kind,block)));}
+function startPractice(block){
+ mode='practice';
+ selectedBlock=block;
+ const storageKey='-ultimo-test-practica-'+block;
+ const pool=shuffle(questionsFor(block));
+ const memoryIds=previous[storageKey]??readStored(storageKey,[]);
+ const previousIds=new Set(Array.isArray(memoryIds)?memoryIds:[]);
+ let items=pool.slice(0,10);
+ if(items.every(q=>previousIds.has(q.id))){
+  const fresh=pool.find(q=>!previousIds.has(q.id));
+  if(fresh)items[items.length-1]=fresh;
+ }
+ previous[storageKey]=items.map(q=>q.id);
+ try{localStorage.setItem(key+storageKey,JSON.stringify(previous[storageKey]));}catch{}
+ begin(items.map(q=>({...q,prompt:shuffle(q.prompts)[0]})));
+}
 function allPracticeItems(){
- return blocks.flatMap((_,i)=>[...testPool(i),...gameItems(i,5),...writtenItems(i),...matchingItems(i),specialItem('trap',i),specialItem('battle',i)]);
+ return blocks.flatMap((_,i)=>[...testPool(i),...gameItems(i,5),...writtenItems(i),...matchingItems(i),...specialItems('trap',i),...specialItems('battle',i)]);
 }
 function startDaily(){
  const catalog=allPracticeItems();
@@ -2102,17 +2592,17 @@ function parrotCelebration(block,alias){
 }
 let trapFound=false,trapFeedback='';
 function trapTokens(q){
- const at=q.trap.indexOf(q.trapWord);
+ const at=q.trapAt??q.trap.indexOf(q.trapWord);
  return [...q.trap.slice(0,at).trim().split(/\s+/).filter(Boolean),q.trapWord,...q.trap.slice(at+q.trapWord.length).trim().split(/\s+/).filter(Boolean)];
 }
 function findTrap(index){
  const q=test[cursor];
- trapFound=trapTokens(q)[index]===q.trapWord;
+ trapFound=index===q.trap.slice(0,q.trapAt??q.trap.indexOf(q.trapWord)).trim().split(/\s+/).filter(Boolean).length;
  trapFeedback=trapFound?'¡Encontraste la trampa! Ahora elige la corrección.':'Esa parte está bien. Prueba con otra.';
  question();
 }
 function begin(items){
- section=['game','written','trap','battle'].includes(mode)?mode:mode==='daily'?'game':mode==='review'?'review':'test';
+ section=['practice','game','written','trap','battle'].includes(mode)?mode:mode==='daily'?'game':mode==='review'?'review':'test';
  test=items.map(q=>({...q,options:shuffle(q.steps??[q.right,...(q.wrong??[])])}));
  answers=Array(test.length).fill(null);cursor=0;checked=false;sequence=[];trapFound=false;trapFeedback='';
  question();
@@ -2120,7 +2610,7 @@ function begin(items){
 function answerStatus(answer,right){return answer===null?'':answer===right?'correct':'incorrect';}
 function question(){
  const q=test[cursor], selected=answers[cursor];
- const instant=['easy','game','review','written','daily','trap','battle'].includes(mode);
+ const instant=['easy','practice','game','review','written','daily','trap','battle'].includes(mode);
  const game=['game','final','written'].includes(mode);
  const order=q.steps;
  const revealOptions=mode!=='trap'||trapFound;
@@ -2155,7 +2645,7 @@ function selectAnswer(i){
 function clearAnswer(){answers[cursor]=null;sequence=[];question();}
 function check(){
  const q=test[cursor];
- if(['game','written','daily','battle'].includes(mode)&&answers[cursor]!==null&&answers[cursor]!==q.right&&!q.retry&&!q.steps){
+ if(mode==='daily'&&answers[cursor]!==null&&answers[cursor]!==q.right&&!q.retry&&!q.steps){
   const original=questionsFor(q.block).find(item=>item.id===q.id);
   const prompt=original?.prompts.find(text=>text!==q.prompt)??'Vuelve a pensar en esta regla. '+q.prompt;
   const at=Math.min(cursor+3,test.length);
@@ -2172,7 +2662,7 @@ function move(delta){
  sequence=test[cursor].steps&&answers[cursor]!==null?answers[cursor].split(' → '):[];
  question();
 }
-const modeNames={easy:'Fácil',normal:'Normal',hard:'Difícil',ascenso:'Ascenso',final:'Reto final',global:'Test global',game:'Reto rápido',written:'Rellenar huecos',matching:'Une las frases',daily:'Repaso de hoy',trap:'Detecta la trampa',battle:'Batalla de conceptos',official:'Simulacro oficial',review:'Repaso'};
+const modeNames={practice:'Test de práctica',easy:'Fácil',normal:'Normal',hard:'Difícil',ascenso:'Ascenso',final:'Reto final',global:'Test global',game:'Reto rápido',written:'Rellenar huecos',matching:'Une las frases',daily:'Repaso de hoy',trap:'Detecta la trampa',battle:'Batalla de conceptos',official:'Simulacro oficial',review:'Repaso'};
 function finish(){
  const results=test.map((q,i)=>({id:q.id,block:q.block,prompt:q.trap?q.prompt+' '+q.trap:q.prompt,right:q.right,note:q.note,answer:answers[i]}));
  const hits=results.filter(q=>q.answer===q.right).length;
