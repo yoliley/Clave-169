@@ -135,9 +135,9 @@ const bank = [
   ['¿Qué tipo de cooperación se pretende fortalecer entre los pueblos?', 'Eficaz', ['Exclusivamente económica','Exclusivamente militar','Limitada a los países vecinos'],5]
 ];
 const extra = [
-['¿En qué fecha aprobaron las Cortes la Constitución?','El texto constitucional fue aprobado en sesiones plenarias de Congreso y Senado. ¿Cuándo?','31 de octubre de 1978',['6 de diciembre de 1978','27 de diciembre de 1978','29 de diciembre de 1978'],'Aprobación por las Cortes · 31 de octubre de 1978.','Estructura'],
-['¿Cuándo se ratificó la Constitución en referéndum?','¿En qué fecha se celebró el referéndum constitucional de 1978?','6 de diciembre de 1978',['31 de octubre de 1978','27 de diciembre de 1978','29 de diciembre de 1978'],'Ratificación por el pueblo español · 6 de diciembre de 1978.','Estructura'],
-['¿Cuándo sancionó el Rey la Constitución?','Indique la fecha de sanción de la Constitución Española.','27 de diciembre de 1978',['31 de octubre de 1978','6 de diciembre de 1978','29 de diciembre de 1978'],'Sanción real · 27 de diciembre de 1978.','Estructura'],
+['¿En qué fecha aprobaron las Cortes la Constitución?','El texto constitucional fue aprobado en sesiones plenarias de Congreso y Senado. ¿Cuándo?','31 de octubre de 1978',['6 de diciembre de 1978','27 de diciembre de 1978','31 de diciembre de 1978'],'Aprobación por las Cortes · 31 de octubre de 1978.','Estructura'],
+['¿Cuándo se ratificó la Constitución en referéndum?','¿En qué fecha se celebró el referéndum constitucional de 1978?','6 de diciembre de 1978',['31 de octubre de 1978','27 de diciembre de 1978','31 de diciembre de 1978'],'Ratificación por el pueblo español · 6 de diciembre de 1978.','Estructura'],
+['¿Cuándo sancionó el Rey la Constitución?','Indique la fecha de sanción de la Constitución Española.','27 de diciembre de 1978',['31 de octubre de 1978','6 de diciembre de 1978','31 de diciembre de 1978'],'Sanción real · 27 de diciembre de 1978.','Estructura'],
 ['¿Cuándo se publicó la Constitución en el BOE?','¿Qué fecha lleva el BOE núm. 311 en el que se publicó la Constitución?','29 de diciembre de 1978',['31 de octubre de 1978','6 de diciembre de 1978','27 de diciembre de 1978'],'Publicación en el BOE · 29 de diciembre de 1978.','Estructura'],
 ['¿Cuántos artículos tiene la Constitución?','¿Cuál es el número del último artículo de la Constitución?','169',['167','168','170'],'El articulado termina en el artículo 169.','Estructura'],
 ['¿Cuántos títulos hay contando el Título Preliminar?','¿Cuántos títulos forman la serie del Preliminar al X, ambos incluidos?','11',['9','10','12'],'Hay un Título Preliminar y diez títulos numerados.','Estructura'],
@@ -1052,20 +1052,20 @@ const facts=[
  [
   7,
   "123.2",
-  "¿Quién nombra al presidente del Tribunal Supremo y a propuesta de quién?",
-  "El Rey, a propuesta del Consejo General del Poder Judicial"
+  "¿Quién nombra al presidente del Tribunal Supremo?",
+  "El Rey"
  ],
  [
   7,
   "159.1",
   "¿Quién nombra a los miembros del Tribunal Constitucional?",
-  "El Rey, a propuesta del Congreso, el Senado, el Gobierno y el Consejo General del Poder Judicial en el reparto constitucional"
+  "El Rey"
  ],
  [
   7,
   "160",
   "¿Quién nombra al presidente del Tribunal Constitucional?",
-  "El Rey, a propuesta del propio Tribunal en pleno"
+  "El Rey"
  ],
  [
   7,
@@ -1076,8 +1076,8 @@ const facts=[
  [
   7,
   "124.4",
-  "¿Quién propone el nombramiento del fiscal general del Estado al Rey?",
-  "El Gobierno, oído el Consejo General del Poder Judicial"
+  "¿Quién nombra al fiscal general del Estado?",
+  "El Rey"
  ],
  [
   6,
@@ -1111,12 +1111,13 @@ const facts=[
  ]
 ];
 const blocks = [
- 'Introducción a la Constitución','Dignidad, nacionalidad e igualdad',
- 'Derechos fundamentales y libertades','Derechos y deberes de la ciudadanía',
- 'Principios rectores','Garantías y suspensión de derechos','La Corona'
+ 'Estructura y artículos 1 y 2','Título I · Artículos 10–14',
+ 'Derechos fundamentales y libertades públicas · Artículos 15–29','Derechos y deberes de los ciudadanos · Artículos 30–38',
+ 'Principios rectores · Artículos 39–52','Garantías y suspensión · Artículos 53–55','Título II · La Corona'
 ];
+const pdfPages=['5–6','7–8','9–15','15–17','18–21','22–26','27–30'];
 const boe='https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229';
-const titles=['Principios generales del Estado','Derechos y deberes fundamentales','La Corona','Las Cortes Generales','Gobierno y Administración','Relaciones entre Gobierno y Cortes','Poder Judicial','Economía y Hacienda','Organización territorial','Tribunal Constitucional','Reforma constitucional'];
+const titles=['Título Preliminar','Derechos y deberes fundamentales','La Corona','Las Cortes Generales','Gobierno y Administración','Relaciones entre Gobierno y Cortes','Poder Judicial','Economía y Hacienda','Organización territorial','Tribunal Constitucional','Reforma constitucional'];
 const factsByBlock=blocks.map((_,i)=>facts.filter(row=>row[0]===i+1));
 const formatBlock=i=>'Bloque '+(i+1)+' · '+blocks[i];
 const readStored=(suffix,fallback)=>{try{return JSON.parse(localStorage.getItem(key+suffix))??fallback;}catch{return fallback;}};
@@ -1216,8 +1217,8 @@ function studyTopic(openBlock=null){
   ['Une las frases','startMatching','matching','∞'],['Casos prácticos','startCases','cases','⚖'],['Rellenar huecos','startWritten','written','✎'],['Test de práctica','startPractice','practice','☑']
  ];
  render(button('‹ Inicio','home()',false,'page-back')+heading('Tema 1')+
- '<p class="topic-subtitle">La Constitución Española</p>'+
- blocks.map((name,i)=>'<details name="study-blocks" class="panel topic-block" '+(i===openBlock?'open':'')+'><summary>'+escapeHtml(i===0?'Introducción':name)+'</summary><div class="activity-list">'+
+ '<p class="topic-subtitle">La Constitución Española · Derechos y deberes fundamentales · La Corona</p>'+
+ blocks.map((name,i)=>'<details name="study-blocks" class="panel topic-block" '+(i===openBlock?'open':'')+'><summary>'+escapeHtml(name+' · PDF '+pdfPages[i])+'</summary><div class="activity-list">'+
  activities.map(([label,handler,tone,icon])=>{
   const action=handler.startsWith('startSpecial')?handler+i+')':handler+'('+i+')';
   return menuRow(label,'rememberBlock('+i+');'+action,icon,'activity-'+tone);
@@ -1239,37 +1240,59 @@ function literalReference(label,text,anchor){
 function literalArticle(number){
  return literalReference('Artículo '+number,literalArticles[number],'a'+number);
 }
+const articleLabels={"10":"Dignidad de la persona","11":"Nacionalidad","12":"Mayoría de edad","13":"Derechos de los extranjeros","14":"Igualdad ante la ley","15":"Derecho a la vida","16":"Libertad ideológica y religiosa","17":"Libertad personal","18":"Intimidad, domicilio y comunicaciones","19":"Residencia y circulación","20":"Libertad de expresión","21":"Derecho de reunión","22":"Derecho de asociación","23":"Derecho de participación","24":"Tutela judicial","25":"Legalidad penal y reinserción","26":"Tribunales de Honor","27":"Educación","28":"Sindicación y huelga","29":"Derecho de petición","30":"Defensa y objeción de conciencia","31":"Sistema tributario","32":"Matrimonio","33":"Propiedad y herencia","34":"Fundación","35":"Trabajo","36":"Colegios profesionales","37":"Convenios y conflictos laborales","38":"Libertad de empresa","39":"Familia e infancia","40":"Renta, empleo y condiciones laborales","41":"Seguridad Social","42":"Emigrantes","43":"Salud y deporte","44":"Cultura","45":"Medio ambiente","46":"Patrimonio artístico","47":"Vivienda y urbanismo","48":"Juventud","49":"Personas con discapacidad","50":"Tercera edad","51":"Consumidores y usuarios","52":"Organizaciones profesionales","53":"Garantías y amparo","54":"Defensor del Pueblo","55":"Suspensión de derechos","56":"El Rey","62":"Funciones del Rey","63":"Relaciones internacionales","64":"Refrendo","65":"Casa del Rey","116":"Estados de alarma, excepción y sitio","81":"Ley orgánica","117":"Justicia","123":"Presidente del Tribunal Supremo","159":"Miembros del Tribunal Constitucional","160":"Presidente del Tribunal Constitucional","122":"Consejo General del Poder Judicial","124":"Fiscal General del Estado"};
 function reading(block){
  section='study';
- const indexReference=()=>literalReference('Encabezados de los 11 títulos',literalTitles,'tpreliminar')+
- literalArticle(169);
- const references=[
-  ()=>literalArticle(9)+literalReference('Promulgación · Norma fundamental del Estado',literalDates[3],'firma'),
-  ()=>literalReference('Preámbulo · Antes del artículo 1',literalPreamble.join('\n\n'),'preambulo'),
-  ()=>literalReference('Fórmula de aprobación y ratificación',literalDates[1],'preambulo')+
-   literalReference('Fecha de sanción',literalDates[4],'firma')+
-   literalReference('Disposición final · Publicación y entrada en vigor',literalPublication,'df')+
-   '<p><a href="https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229" target="_blank" rel="noopener">Ver la publicación del 29 de diciembre de 1978</a></p>',
-  indexReference,
-  ()=>literalArticle(66)+literalArticle(92),
-  ()=>literalArticle(1),
-  ()=>literalArticle(1)+literalArticle(56)+literalArticle(66),
-  ()=>literalArticle(1)+literalArticle(2)
- ];
- const intro=cardsIntro.map(([title,body],i)=>details(title,'<p class="lines">'+escapeHtml(body)+'</p>'+references[i]())).join('')+
- details('Mapa de los 11 títulos','<ol start="0">'+titles.map(title=>'<li>'+escapeHtml(title)+'</li>').join('')+'</ol>'+indexReference())+
- cards.map(([title,body],i)=>details(title,paragraph(body)+literalReference('Preámbulo · Objetivo '+(i+1),literalPreamble[i+1],'preambulo'))).join('');
+ const literal=(n)=>literalArticle(n);
+ const intro=details('Cronología de 1978',
+  '<p>31 de octubre: aprobación por las Cortes. 6 de diciembre: ratificación en referéndum. 27 de diciembre: sanción por el Rey.</p>'+
+  literalReference('Aprobación y ratificación',literalDates[1],'preambulo')+
+  literalReference('Fecha de sanción',literalDates[4],'firma'))+
+  details('Estructura de la Constitución',
+   '<p>Preámbulo; Título Preliminar y diez títulos numerados; 169 artículos; cuatro disposiciones adicionales, nueve transitorias, una derogatoria y una final.</p>'+
+   '<ol start="0">'+titles.map(title=>'<li>'+escapeHtml(title)+'</li>').join('')+'</ol>'+
+   literalReference('Encabezados de los títulos',literalTitles,'tpreliminar'))+
+  details('Artículo 1 · Estado, valores superiores y soberanía',
+   '<p>Estado social y democrático de Derecho. Valores: libertad, justicia, igualdad y pluralismo político.</p><p>La soberanía reside en el pueblo español. Poder legislativo: Cortes Generales; ejecutivo: Gobierno; judicial: jueces y magistrados. Forma política: monarquía parlamentaria.</p>'+literal(1))+
+  details('Artículo 2 · Unidad, autonomía y solidaridad',
+   '<p>Unidad indivisible de España, derecho a la autonomía de nacionalidades y regiones y solidaridad entre ellas.</p>'+literal(2));
  const sections=new Map();
  for(const [,ref,prompt,right] of factsByBlock[block]){
   const article=ref.match(/^\d+/)[0];
   if(!sections.has(article))sections.set(article,[]);
   sections.get(article).push([prompt,right]);
  }
- render(topicBack+heading(blocks[block])+(block===0?intro:[...sections].map(([article,rows])=>details('Artículo '+article,rows.map(([q,a])=>'<strong>'+escapeHtml(q)+'</strong>'+paragraph(a)).join('')+
- literalArticle(article))).join(''))+
- button('Practicar con tarjetas','startCards('+block+')',true));
+ const articleCard=(article)=>details('Artículo '+article+' · '+articleLabels[article],(sections.get(String(article))??[]).map(([q,a])=>'<strong>'+escapeHtml(q)+'</strong>'+paragraph(a)).join('')+literal(article));
+ let content=intro;
+ if(block>0){
+  const mainArticles=[...sections.keys()].filter(n=>block===5?['53','54','55'].includes(n):block===6?['56','62','63','64','65'].includes(n):true).sort((a,b)=>Number(a)-Number(b));
+  content=mainArticles.map(n=>{
+   let prefix='';
+   if(block===1&&n==='10')prefix='<h2>Título I · Derechos y deberes fundamentales</h2>'+paragraph('Artículos 11–13: españoles y extranjeros; 14–38: derechos y libertades; 39–52: principios rectores; 53–54: garantías; 55: suspensión.');
+   if(block===1&&n==='11')prefix='<h2>Capítulo I · Españoles y extranjeros</h2>';
+   if(block===1&&n==='14')prefix='<h2>Capítulo II · Derechos y libertades</h2>';
+   if(block===5&&n==='55')prefix=details('Resumen de garantías (p. 23)',
+    '<p>Arts. 14–38: vinculan a todos los poderes públicos; su regulación por ley debe respetar su contenido esencial.</p><p>Arts. 15–29: desarrollo de derechos fundamentales por ley orgánica.</p><p>Arts. 14–29: tutela preferente y sumaria y, en su caso, amparo. El amparo también se extiende a la objeción de conciencia del art. 30.</p><p>Arts. 39–52: informan la legislación, la práctica judicial y la actuación pública; su alegación ordinaria se ajusta a las leyes de desarrollo.</p>'+literal(53)+literalReference('Artículo 81.1 · Ley orgánica',literalArticles['81'].split('\n\n')[0],'a81'))+'<h2>Capítulo V · Suspensión</h2>';
+   return prefix+articleCard(n);
+  }).join('');
+  if(block===5)content+=details('Suspensión general · Alarma, excepción y sitio (p. 25)',
+   '<p>Alarma: Gobierno, informa al Congreso; hasta 15 días, prórroga autorizada por el Congreso. No suspende los derechos del art. 55.</p><p>Excepción: Gobierno previa autorización del Congreso; hasta 30 días, prorrogables otros 30; se exceptúa el art. 17.3 de la suspensión.</p><p>Sitio: Congreso por mayoría absoluta, a propuesta exclusiva del Gobierno; el Congreso fija duración y condiciones.</p>'+literal(55)+literal(116))+
+   details('Suspensión individual (p. 26)','<p>Arts. 17.2 y 18.2–3, en investigaciones de bandas armadas o elementos terroristas, con intervención judicial y control parlamentario según ley orgánica.</p>'+literal(55));
+  if(block===6)content+=details('Resumen de funciones del Rey · pp. 29–30',
+   '<p><strong>Legislativo:</strong> sanciona y promulga leyes; convoca y disuelve Cortes, convoca elecciones y referéndum.</p><p><strong>Ejecutivo:</strong> propone y nombra al presidente del Gobierno, nombra y separa ministros a propuesta del presidente, expide decretos, concede empleos y honores; preside el Consejo de Ministros en las condiciones del artículo 62.</p><p><strong>Justicia:</strong> la justicia se administra en nombre del Rey; derecho de gracia y nombramientos judiciales previstos por la Constitución.</p><p><strong>Relaciones internacionales:</strong> representación, acreditación diplomática, tratados y declaración de guerra y paz previa autorización de las Cortes.</p><p><strong>Refrendo:</strong> responde quien refrenda; excepción de la Casa del Rey conforme al art. 65.2.</p>'+literal(62)+literal(63)+literal(64)+literal(65)+[117,122,123,124,159,160].map(n=>details('Nombramientos y justicia · Art. '+n,(sections.get(String(n))??[]).map(([q,a])=>paragraph(q+' '+a)).join('')+'<a href="'+boe+'#a'+n+'" target="_blank" rel="noopener">Referencia constitucional</a>')).join(''));
+ }
+ render(topicBack+heading(blocks[block])+paragraph('Temario PDF · páginas '+pdfPages[block])+content+button('Practicar con tarjetas','startCards('+block+')',true));
 }
-const introQuestions=pool.map(q=>({...q,block:0}));
+const introQuestions=pool.filter(q=>q.id>=10&&q.id!==13).map(q=>({...q,block:0}));
+introQuestions.push(...[
+ ['¿Qué poder corresponde a las Cortes Generales?','Legislativo',['Ejecutivo','Judicial','Constituyente permanente'],'Cuadro de poderes · PDF p. 6'],
+ ['¿Qué poder corresponde al Gobierno?','Ejecutivo',['Legislativo','Judicial','Electoral'],'Cuadro de poderes · PDF p. 6'],
+ ['¿Quién ejerce el poder judicial según el esquema del PDF?','Jueces y magistrados',['Cortes Generales','Gobierno','Consejo de Ministros'],'Cuadro de poderes · PDF p. 6'],
+ ['¿Qué disposición cierra el texto?','Disposición final',['Disposición transitoria','Disposición adicional','Título XI'],'Estructura · p. 5'],
+ ['¿Cuántas disposiciones derogatorias contiene la Constitución?','Una',['Dos','Cuatro','Nueve'],'Estructura · p. 5'],
+ ['¿Qué título trata de las Cortes Generales?','III',['II','IV','VI'],'Estructura · p. 5'],
+ ['¿Qué título trata del Tribunal Constitucional?','IX',['VI','VII','X'],'Estructura · p. 5']
+].map(([prompt,right,wrong,note],i)=>({id:'pdf-intro-'+i,block:0,prompts:[prompt],right,wrong,note})));
 const knownAlternatives={
  'A los 18 años':['A los 16 años','A los 20 años','A los 21 años'],
  'La ley':['Las Cortes por acuerdo sin rango de ley','El Gobierno mediante instrucciones','El Tribunal Constitucional mediante sentencia'],
@@ -1282,7 +1305,7 @@ const knownAlternatives={
 const allQuestions=[...introQuestions,...facts.map(([number,ref,prompt,right],i)=>{
  const block=number-1;
  const related=[...new Set(factsByBlock[block].map(row=>row[3]))].filter(answer=>answer!==right);
- return {id:'fact-'+i,block,ref,prompts:[prompt,'Según el artículo '+ref+', '+prompt.charAt(0).toLowerCase()+prompt.slice(1)],right,
+ return {id:([142,143,144,146].includes(i)?'pdf-fact-':'fact-')+i,block,ref,prompts:[prompt,'Según el artículo '+ref+', '+prompt.charAt(0).toLowerCase()+prompt.slice(1)],right,
  wrong:knownAlternatives[right]??related.slice(i%related.length).concat(related).slice(0,3),note:'Artículo '+ref+' · '+right+'.'};
 })];
 const questionsFor=block=>allQuestions.filter(q=>q.block===block);
@@ -1391,7 +1414,7 @@ function startTest(kind){
  })));
 }
 const orderChallenges=[
- {prompt:'Ordena los pasos de la Constitución de 1978 del más antiguo al más reciente.',steps:['31 de octubre de 1978','6 de diciembre de 1978','27 de diciembre de 1978','29 de diciembre de 1978'],note:'31 de octubre: aprobación. 6 de diciembre: ratificación. 27 de diciembre: sanción. 29 de diciembre: publicación.'},
+ {prompt:'Ordena los pasos de la Constitución de 1978 del más antiguo al más reciente.',steps:['31 de octubre de 1978','6 de diciembre de 1978','27 de diciembre de 1978'],note:'31 de octubre: aprobación. 6 de diciembre: ratificación. 27 de diciembre: sanción.'},
  {prompt:'Coloca estos artículos del menor al mayor.',steps:['Dignidad y derechos inviolables','Nacionalidad','Mayoría de edad','Igualdad ante la ley'],note:'Artículos 10, 11, 12 y 14.'},
  {prompt:'Ordena estos derechos por número de artículo.',steps:['Vida','Libertad personal','Reunión','Educación'],note:'Artículos 15, 17, 21 y 27.'},
  {prompt:'Ordena estos derechos y deberes por número de artículo.',steps:['Defensa de España','Contribución a gastos públicos','Matrimonio','Libertad de empresa'],note:'Artículos 30, 31, 32 y 38.'},
@@ -1409,7 +1432,7 @@ const fills=[
  ['El Rey es el jefe del ___.','Estado',['Gobierno','Congreso','Senado'],'Artículo 56.1 · El Rey simboliza la unidad y permanencia del Estado.']
 ];
 const pairs=[
- ['Toca la pareja correcta para «ratificación».','6 de diciembre de 1978',['31 de octubre de 1978','27 de diciembre de 1978','29 de diciembre de 1978'],'La ratificación se hizo en referéndum.'],
+ ['Toca la pareja correcta para «ratificación».','6 de diciembre de 1978',['31 de octubre de 1978','27 de diciembre de 1978','31 de diciembre de 1978'],'La ratificación se hizo en referéndum.'],
  ['Toca la pareja correcta para «igualdad ante la ley».','Artículo 14',['Artículo 10','Artículo 12','Artículo 13'],'El artículo 14 recoge la igualdad y la prohibición de discriminación.'],
  ['Toca la pareja correcta para «inviolabilidad del domicilio».','Artículo 18.2',['Artículo 17.2','Artículo 18.3','Artículo 20.5'],'El 18.2 protege el domicilio; el 18.3, el secreto de las comunicaciones.'],
  ['Toca la pareja correcta para «negociación colectiva laboral».','Artículo 37.1',['Artículo 31.1','Artículo 35.1','Artículo 38'],'El artículo 37.1 protege la negociación colectiva y la fuerza vinculante del convenio.'],
@@ -1428,465 +1451,9 @@ function gameItems(block,count){
   ...shuffle(questionsFor(block)).slice(0,count-3).map(q=>({...q,prompt:q.prompts[0]}))
  ]);
 }
-const activityFacts=[
- [
-  [
-   "La aprobación parlamentaria del texto fue en ___.",
-   "octubre",
-   "septiembre",
-   "noviembre",
-   "diciembre"
-  ],
-  [
-   "El pueblo ratificó la Constitución mediante un ___.",
-   "referéndum",
-   "decreto",
-   "tratado",
-   "reglamento"
-  ],
-  [
-   "La sanción de la Constitución correspondió al ___.",
-   "Rey",
-   "Senado",
-   "Gobierno",
-   "Congreso"
-  ],
-  [
-   "El texto se publicó en el ___.",
-   "BOE",
-   "BORME",
-   "DOUE",
-   "Diario de Sesiones"
-  ],
-  [
-   "El Título II regula la ___.",
-   "Corona",
-   "Justicia",
-   "Hacienda",
-   "Administración"
-  ],
-  [
-   "La reforma constitucional se regula en el Título ___.",
-   "X",
-   "VIII",
-   "IX",
-   "VI"
-  ],
-  [
-   "El texto comienza con el ___.",
-   "Preámbulo",
-   "Título I",
-   "artículo 10",
-   "Título X"
-  ],
-  [
-   "Las disposiciones adicionales son ___.",
-   "cuatro",
-   "dos",
-   "seis",
-   "nueve"
-  ],
-  [
-   "El Título III regula las ___.",
-   "Cortes Generales",
-   "Fuerzas Armadas",
-   "Comunidades Autónomas",
-   "Corporaciones Locales"
-  ]
- ],
- [
-  [
-   "La dignidad de la persona es fundamento del orden político y de la paz ___.",
-   "social",
-   "territorial",
-   "militar",
-   "económica"
-  ],
-  [
-   "El libre desarrollo de la ___ se menciona en el artículo 10.1.",
-   "personalidad",
-   "economía",
-   "industria",
-   "tecnología"
-  ],
-  [
-   "Las normas sobre derechos fundamentales se interpretan conforme a la Declaración Universal de ___.",
-   "Derechos Humanos",
-   "Derechos del Niño",
-   "Principios Democráticos",
-   "Derechos Laborales"
-  ],
-  [
-   "La nacionalidad española se adquiere conforme a lo establecido por la ___.",
-   "ley",
-   "costumbre",
-   "jurisprudencia",
-   "doctrina"
-  ],
-  [
-   "El Estado puede concertar tratados de doble ___.",
-   "nacionalidad",
-   "residencia",
-   "representación",
-   "jurisdicción"
-  ],
-  [
-   "Los extranjeros gozarán de las libertades públicas del Título I en los términos establecidos por los tratados y la ___.",
-   "ley",
-   "costumbre",
-   "doctrina",
-   "jurisprudencia"
-  ],
-  [
-   "La extradición se rige por el principio de ___.",
-   "reciprocidad",
-   "jerarquía",
-   "progresividad",
-   "subsidiariedad"
-  ],
-  [
-   "La ley establecerá los términos en que se gozará del derecho de ___ en España.",
-   "asilo",
-   "petición",
-   "huelga",
-   "reunión"
-  ],
-  [
-   "La igualdad ante la ley figura en el artículo ___.",
-   "14",
-   "11",
-   "12",
-   "13"
-  ]
- ],
- [
-  [
-   "El artículo 15 reconoce el derecho a la vida y a la integridad física y ___.",
-   "moral",
-   "patrimonial",
-   "territorial",
-   "laboral"
-  ],
-  [
-   "La libertad ideológica y religiosa se reconoce en el artículo ___.",
-   "16",
-   "15",
-   "17",
-   "18"
-  ],
-  [
-   "Ninguna confesión tendrá carácter ___.",
-   "estatal",
-   "privado",
-   "religioso",
-   "asociativo"
-  ],
-  [
-   "El domicilio es ___.",
-   "inviolable",
-   "público",
-   "registrable libremente",
-   "de acceso administrativo"
-  ],
-  [
-   "Se garantiza el secreto de las comunicaciones salvo resolución ___.",
-   "judicial",
-   "parlamentaria",
-   "ministerial",
-   "municipal"
-  ],
-  [
-   "El secuestro de publicaciones solo puede acordarse por resolución de un ___.",
-   "juez",
-   "ministro",
-   "alcalde",
-   "senador"
-  ],
-  [
-   "El derecho de reunión protege reuniones pacíficas y sin ___.",
-   "armas",
-   "convocatoria",
-   "manifestantes",
-   "organización"
-  ],
-  [
-   "Las asociaciones secretas están ___.",
-   "prohibidas",
-   "subvencionadas",
-   "autorizadas",
-   "exentas"
-  ],
-  [
-   "El derecho a la educación figura en el artículo ___.",
-   "27",
-   "24",
-   "25",
-   "29"
-  ]
- ],
- [
-  [
-   "Los españoles tienen el derecho y el deber de defender a ___.",
-   "España",
-   "la Unión Europea",
-   "su municipio",
-   "su provincia"
-  ],
-  [
-   "Todos contribuirán al sostenimiento de los gastos públicos según su capacidad ___.",
-   "económica",
-   "profesional",
-   "académica",
-   "física"
-  ],
-  [
-   "El sistema tributario no tendrá alcance ___.",
-   "confiscatorio",
-   "progresivo",
-   "general",
-   "legal"
-  ],
-  [
-   "El hombre y la mujer tienen derecho a contraer matrimonio con plena igualdad ___.",
-   "jurídica",
-   "económica",
-   "salarial",
-   "patrimonial"
-  ],
-  [
-   "La función social delimita el contenido de la propiedad y de la ___.",
-   "herencia",
-   "huelga",
-   "sindicación",
-   "reunión"
-  ],
-  [
-   "La expropiación exige la correspondiente ___.",
-   "indemnización",
-   "subvención",
-   "sanción",
-   "donación"
-  ],
-  [
-   "Se reconoce el derecho de fundación para fines de interés ___.",
-   "general",
-   "particular",
-   "privado",
-   "mercantil"
-  ],
-  [
-   "El trabajo da derecho a una remuneración ___.",
-   "suficiente",
-   "idéntica",
-   "voluntaria",
-   "simbólica"
-  ],
-  [
-   "La libertad de empresa se reconoce en el marco de la economía de ___.",
-   "mercado",
-   "subsistencia",
-   "trueque",
-   "planificación central"
-  ]
- ],
- [
-  [
-   "La protección social, económica y jurídica de la familia figura en el artículo ___.",
-   "39",
-   "40",
-   "42",
-   "44"
-  ],
-  [
-   "Los hijos son iguales ante la ley con independencia de su ___.",
-   "filiación",
-   "profesión",
-   "renta",
-   "residencia"
-  ],
-  [
-   "Los poderes públicos fomentarán una política que garantice la formación y readaptación ___.",
-   "profesionales",
-   "electorales",
-   "parlamentarias",
-   "militares"
-  ],
-  [
-   "La Seguridad Social se mantendrá como régimen ___.",
-   "público",
-   "privado",
-   "provincial",
-   "voluntario"
-  ],
-  [
-   "El derecho a la protección de la salud figura en el artículo ___.",
-   "43",
-   "41",
-   "44",
-   "46"
-  ],
-  [
-   "Los poderes públicos promoverán y tutelarán el acceso a la ___.",
-   "cultura",
-   "magistratura",
-   "propiedad privada",
-   "función pública"
-  ],
-  [
-   "Quien dañe el medio ambiente debe ___ el daño causado.",
-   "reparar",
-   "ignorar",
-   "agravar",
-   "ocultar"
-  ],
-  [
-   "El artículo 47 reconoce el derecho a una vivienda digna y ___.",
-   "adecuada",
-   "gratuita",
-   "pública",
-   "permanente"
-  ],
-  [
-   "Los poderes públicos garantizarán pensiones adecuadas y periódicamente ___.",
-   "actualizadas",
-   "reducidas",
-   "congeladas",
-   "suspendidas"
-  ]
- ],
- [
-  [
-   "Los derechos del capítulo segundo del Título I vinculan a todos los poderes ___.",
-   "públicos",
-   "privados",
-   "económicos",
-   "empresariales"
-  ],
-  [
-   "La ley que regule el ejercicio de un derecho debe respetar su contenido ___.",
-   "esencial",
-   "reglamentario",
-   "facultativo",
-   "procesal"
-  ],
-  [
-   "La tutela judicial del artículo 53.2 se basa en preferencia y ___.",
-   "sumariedad",
-   "reciprocidad",
-   "progresividad",
-   "subsidiariedad"
-  ],
-  [
-   "La institución del Defensor del Pueblo se regula mediante ley ___.",
-   "orgánica",
-   "ordinaria",
-   "autonómica",
-   "municipal"
-  ],
-  [
-   "El Defensor del Pueblo puede supervisar la actividad de la ___.",
-   "Administración",
-   "Corona",
-   "Junta Electoral",
-   "Fiscalía"
-  ],
-  [
-   "El artículo 55.1 prevé suspensiones de derechos en los estados de excepción o ___.",
-   "sitio",
-   "alarma",
-   "alerta",
-   "prevención"
-  ],
-  [
-   "La suspensión individual del artículo 55.2 exige intervención ___.",
-   "judicial",
-   "notarial",
-   "sindical",
-   "municipal"
-  ],
-  [
-   "La declaración del estado de excepción requiere autorización previa del ___.",
-   "Congreso",
-   "Senado",
-   "Rey",
-   "Tribunal Supremo"
-  ],
-  [
-   "El estado de sitio se declara a propuesta exclusiva del ___.",
-   "Gobierno",
-   "Senado",
-   "Rey",
-   "Consejo de Estado"
-  ]
- ],
- [
-  [
-   "El Rey simboliza la unidad y ___ del Estado.",
-   "permanencia",
-   "descentralización",
-   "separación",
-   "independencia"
-  ],
-  [
-   "El Rey asume la más alta representación del Estado en las relaciones ___.",
-   "internacionales",
-   "municipales",
-   "autonómicas",
-   "sindicales"
-  ],
-  [
-   "La persona del Rey es inviolable y no está sujeta a ___.",
-   "responsabilidad",
-   "protocolo",
-   "sucesión",
-   "regencia"
-  ],
-  [
-   "La sucesión sigue el orden regular de primogenitura y ___.",
-   "representación",
-   "rotación",
-   "elección",
-   "designación"
-  ],
-  [
-   "Las abdicaciones y renuncias se resuelven por ley ___.",
-   "orgánica",
-   "ordinaria",
-   "autonómica",
-   "municipal"
-  ],
-  [
-   "La Regencia se ejerce en nombre del ___.",
-   "Rey",
-   "Gobierno",
-   "Congreso",
-   "Senado"
-  ],
-  [
-   "El Rey acredita a los embajadores y otros representantes ___.",
-   "diplomáticos",
-   "sindicales",
-   "municipales",
-   "parlamentarios"
-  ],
-  [
-   "El Rey ostenta el mando supremo de las Fuerzas ___.",
-   "Armadas",
-   "Policiales",
-   "Judiciales",
-   "Parlamentarias"
-  ],
-  [
-   "El Rey distribuye libremente la cantidad global que recibe de los Presupuestos para su Familia y ___.",
-   "Casa",
-   "Gobierno",
-   "Partido",
-   "Ministerio"
-  ]
- ]
-];
+const activityFacts=[[["La aprobación parlamentaria del texto fue en ___.","octubre","septiembre","noviembre","diciembre"],["El pueblo ratificó la Constitución mediante un ___.","referéndum","decreto","tratado","reglamento"],["La sanción de la Constitución correspondió al ___.","Rey","Senado","Gobierno","Congreso"],["El poder ejecutivo corresponde al ___.","Gobierno","Congreso","Senado","Tribunal Constitucional"],["El Título II regula la ___.","Corona","Justicia","Hacienda","Administración"],["La reforma constitucional se regula en el Título ___.","X","VIII","IX","VI"],["El texto comienza con el ___.","Preámbulo","Título I","artículo 10","Título X"],["Las disposiciones adicionales son ___.","cuatro","dos","seis","nueve"],["El Título III regula las ___.","Cortes Generales","Fuerzas Armadas","Comunidades Autónomas","Corporaciones Locales"]],[["La dignidad de la persona es fundamento del orden político y de la paz ___.","social","territorial","militar","económica"],["El libre desarrollo de la ___ se menciona en el artículo 10.1.","personalidad","economía","industria","tecnología"],["Las normas sobre derechos fundamentales se interpretan conforme a la Declaración Universal de ___.","Derechos Humanos","Derechos del Niño","Principios Democráticos","Derechos Laborales"],["La nacionalidad española se adquiere conforme a lo establecido por la ___.","ley","costumbre","jurisprudencia","doctrina"],["El Estado puede concertar tratados de doble ___.","nacionalidad","residencia","representación","jurisdicción"],["Los extranjeros gozarán de las libertades públicas del Título I en los términos establecidos por los tratados y la ___.","ley","costumbre","doctrina","jurisprudencia"],["La extradición se rige por el principio de ___.","reciprocidad","jerarquía","progresividad","subsidiariedad"],["La ley establecerá los términos en que se gozará del derecho de ___ en España.","asilo","petición","huelga","reunión"],["La igualdad ante la ley figura en el artículo ___.","14","11","12","13"]],[["El artículo 15 reconoce el derecho a la vida y a la integridad física y ___.","moral","patrimonial","territorial","laboral"],["La libertad ideológica y religiosa se reconoce en el artículo ___.","16","15","17","18"],["Ninguna confesión tendrá carácter ___.","estatal","privado","religioso","asociativo"],["El domicilio es ___.","inviolable","público","registrable libremente","de acceso administrativo"],["Se garantiza el secreto de las comunicaciones salvo resolución ___.","judicial","parlamentaria","ministerial","municipal"],["El secuestro de publicaciones solo puede acordarse por resolución de un ___.","juez","ministro","alcalde","senador"],["El derecho de reunión protege reuniones pacíficas y sin ___.","armas","convocatoria","manifestantes","organización"],["Las asociaciones secretas están ___.","prohibidas","subvencionadas","autorizadas","exentas"],["El derecho a la educación figura en el artículo ___.","27","24","25","29"]],[["Los españoles tienen el derecho y el deber de defender a ___.","España","la Unión Europea","su municipio","su provincia"],["Todos contribuirán al sostenimiento de los gastos públicos según su capacidad ___.","económica","profesional","académica","física"],["El sistema tributario no tendrá alcance ___.","confiscatorio","progresivo","general","legal"],["El hombre y la mujer tienen derecho a contraer matrimonio con plena igualdad ___.","jurídica","económica","salarial","patrimonial"],["La función social delimita el contenido de la propiedad y de la ___.","herencia","huelga","sindicación","reunión"],["La expropiación exige la correspondiente ___.","indemnización","subvención","sanción","donación"],["Se reconoce el derecho de fundación para fines de interés ___.","general","particular","privado","mercantil"],["El trabajo da derecho a una remuneración ___.","suficiente","idéntica","voluntaria","simbólica"],["La libertad de empresa se reconoce en el marco de la economía de ___.","mercado","subsistencia","trueque","planificación central"]],[["La protección social, económica y jurídica de la familia figura en el artículo ___.","39","40","42","44"],["Los hijos son iguales ante la ley con independencia de su ___.","filiación","profesión","renta","residencia"],["Los poderes públicos fomentarán una política que garantice la formación y readaptación ___.","profesionales","electorales","parlamentarias","militares"],["La Seguridad Social se mantendrá como régimen ___.","público","privado","provincial","voluntario"],["El derecho a la protección de la salud figura en el artículo ___.","43","41","44","46"],["Los poderes públicos promoverán y tutelarán el acceso a la ___.","cultura","magistratura","propiedad privada","función pública"],["Quien dañe el medio ambiente debe ___ el daño causado.","reparar","ignorar","agravar","ocultar"],["El artículo 47 reconoce el derecho a una vivienda digna y ___.","adecuada","gratuita","pública","permanente"],["Los poderes públicos garantizarán pensiones adecuadas y periódicamente ___.","actualizadas","reducidas","congeladas","suspendidas"]],[["Los derechos del capítulo segundo del Título I vinculan a todos los poderes ___.","públicos","privados","económicos","empresariales"],["La ley que regule el ejercicio de un derecho debe respetar su contenido ___.","esencial","reglamentario","facultativo","procesal"],["La tutela judicial del artículo 53.2 se basa en preferencia y ___.","sumariedad","reciprocidad","progresividad","subsidiariedad"],["La institución del Defensor del Pueblo se regula mediante ley ___.","orgánica","ordinaria","autonómica","municipal"],["El Defensor del Pueblo puede supervisar la actividad de la ___.","Administración","Corona","Junta Electoral","Fiscalía"],["El artículo 55.1 prevé suspensiones de derechos en los estados de excepción o ___.","sitio","alarma","alerta","prevención"],["La suspensión individual del artículo 55.2 exige intervención ___.","judicial","notarial","sindical","municipal"],["La declaración del estado de excepción requiere autorización previa del ___.","Congreso","Senado","Rey","Tribunal Supremo"],["El estado de sitio se declara a propuesta exclusiva del ___.","Gobierno","Senado","Rey","Consejo de Estado"]],[["El Rey simboliza la unidad y ___ del Estado.","permanencia","descentralización","separación","independencia"],["El Rey asume la más alta representación del Estado en las relaciones ___.","internacionales","municipales","autonómicas","sindicales"],["La persona del Rey es inviolable y no está sujeta a ___.","responsabilidad","protocolo","sucesión","regencia"],["El Rey convoca ___ en los casos previstos en la Constitución.","referéndum","consejos autonómicos","juicios","oposiciones"],["El Rey expide los decretos acordados en el ___.","Consejo de Ministros","Congreso","Senado","Tribunal Constitucional"],["El Rey concede honores y distinciones con arreglo a las ___.","leyes","costumbres","ordenanzas","instrucciones"],["El Rey acredita a los embajadores y otros representantes ___.","diplomáticos","sindicales","municipales","parlamentarios"],["El Rey ostenta el mando supremo de las Fuerzas ___.","Armadas","Policiales","Judiciales","Parlamentarias"],["El Rey distribuye libremente la cantidad global que recibe de los Presupuestos para su Familia y ___.","Casa","Gobierno","Partido","Ministerio"]]];
 const writtenPrompts=[
- [['Las Cortes aprobaron la Constitución el ___ de octubre de 1978.','31'],['La Constitución se ratificó el ___ de diciembre de 1978.','6'],['El Rey sancionó el texto el ___ de diciembre de 1978.','27'],['La Constitución se publicó el ___ de diciembre de 1978.','29']],
+ [['Las Cortes aprobaron la Constitución el ___ de octubre de 1978.','31'],['La Constitución se ratificó el ___ de diciembre de 1978.','6'],['El Rey sancionó el texto el ___ de diciembre de 1978.','27'],['El poder legislativo corresponde a las Cortes ___.','Generales']],
  [['Ningún español de ___ podrá ser privado de su nacionalidad.','origen'],['La excepción electoral del artículo 13.2 se refiere a elecciones ___.','municipales'],['La prohibición de discriminación del artículo 14 protege la ___ ante la ley.','igualdad']],
  [['El procedimiento de habeas ___ lleva ante un juez a la persona detenida ilegalmente.','corpus'],['El artículo 20.2 prohíbe la censura ___.','previa'],['La enseñanza básica es obligatoria y ___.','gratuita']],
  [['El artículo 33 reconoce la propiedad privada y la ___.','herencia'],['Los convenios colectivos tienen fuerza ___.','vinculante'],['El artículo 38 reconoce la libertad de empresa en la economía de ___.','mercado']],
@@ -1895,7 +1462,7 @@ const writtenPrompts=[
  [['El Rey sanciona y ___ las leyes.','promulga'],['La ley no puede autorizar indultos ___.','generales'],['El Rey nombra y releva libremente a los miembros civiles y militares de su ___.','Casa']]
 ];
 const gapDistractors=[
- [['30','27','29'],['8','12','16'],['26','28','29'],['27','30','31']],
+ [['30','27','29'],['8','12','16'],['26','28','29'],['Autonómicas','Municipales','Judiciales']],
  [['nacimiento extranjero','adopción','residencia'],['autonómicas','generales','europeas'],['jerarquía','reciprocidad','preferencia']],
  [['iuris','civile','sapiens'],['posterior','judicial','parlamentaria'],['privada','voluntaria','selectiva']],
  [['posesión','donación','ocupación'],['consultiva','orientativa','provisional'],['subsistencia','trueque','planificación central']],
@@ -1913,7 +1480,7 @@ function startWritten(block){
  selectedBlock=block;mode='written';begin(shuffle(writtenItems(block)));
 }
 const phrasePairs=[
- [['Aprobación por las Cortes','31 de octubre de 1978'],['Ratificación en referéndum','6 de diciembre de 1978'],['Sanción por el Rey','27 de diciembre de 1978'],['Publicación en el BOE','29 de diciembre de 1978']],
+ [['Aprobación por las Cortes','31 de octubre de 1978'],['Ratificación en referéndum','6 de diciembre de 1978'],['Sanción por el Rey','27 de diciembre de 1978'],['Poder judicial','Jueces y magistrados']],
  [['Dignidad de la persona','Artículo 10'],['Nacionalidad española','Artículo 11'],['Mayoría de edad','Artículo 12'],['Igualdad ante la ley','Artículo 14']],
  [['La enseñanza básica es…','…obligatoria y gratuita.'],['Una reunión pacífica y sin armas…','…no necesita autorización previa.'],['Las asociaciones secretas…','…están prohibidas.'],['La detención preventiva…','…tiene un máximo constitucional de 72 horas.']],
  [['Defensa de España','Artículo 30'],['Contribución a los gastos públicos','Artículo 31'],['Propiedad privada y herencia','Artículo 33'],['Libertad de empresa','Artículo 38']],
@@ -1980,509 +1547,16 @@ const officialExams=[2024,2025,2026].map(year=>({title:'Examen '+year}));
 function officialMenu(){
  section='test';
  render(back+heading('Exámenes de Constitución')+
- paragraph('Practica con preguntas de exámenes oficiales agrupadas por año. Al entregar verás el porcentaje de aciertos y la corrección.')+
+ paragraph('Practica con preguntas de exámenes anteriores agrupadas por año y filtradas según el temario del PDF. Al entregar verás el porcentaje de aciertos y la corrección.')+
  officialExams.map((exam,i)=>button(exam.title,'chooseOfficial('+i+')')).join(''));
 }
 function chooseOfficial(index){
  const exam=officialExams[index];
  render(button('Volver a simulacros','officialMenu()')+heading(exam.title)+
- paragraph(officialData[index].length+' preguntas de Constitución Española procedentes de exámenes oficiales.')+
+ paragraph(officialData[index].length+' preguntas de exámenes anteriores vinculadas al contenido del PDF.')+
  button('Empezar test','startOfficial('+index+')',true));
 }
-const officialData=[
- [
-  {
-   "prompt": "¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?",
-   "options": [
-    "Derecho a sindicarse libremente.",
-    "Derecho a la propiedad privada.",
-    "Derecho a la producción y creación literaria, artística, científica y técnica.",
-    "Derecho a elegir libremente su residencia."
-   ],
-   "right": "B",
-   "label": "TAI · 14/12/2024 · Pregunta 1"
-  },
-  {
-   "prompt": "Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señale la opción correcta:",
-   "options": [
-    "Los derechos y libertades reconocidos no vinculan a todas las Administraciones Públicas.",
-    "Sólo por ley orgánica podrá regularse el ejercicio de tales derechos y libertades.",
-    "Una ley orgánica regulará la institución del Defensor del Pueblo.",
-    "El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero, informará la judicialización positiva, la práctica legislativa y la actuación de los poderes públicos."
-   ],
-   "right": "C",
-   "label": "TAI · 14/12/2024 · Pregunta 2"
-  },
-  {
-   "prompt": "Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:",
-   "options": [
-    "Convocar a referéndum en los casos previstos en la Constitución, previa autorización de las Cortes Generales.",
-    "Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.",
-    "Proponer el candidato a Presidente de Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.",
-    "Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente."
-   ],
-   "right": "A",
-   "label": "TAI · 14/12/2024 · Pregunta 3"
-  },
-  {
-   "prompt": "Según el artículo 71 de la Constitución Española de 1978, ¿quién es el competente en las causas contra Diputados y Senadores?",
-   "options": [
-    "Sala de lo Penal del Tribunal Constitucional.",
-    "Sala de lo Contencioso Administrativo del Tribunal Supremo.",
-    "Sala de lo Penal del Tribunal Supremo.",
-    "Sala de lo Civil del Tribunal Supremo."
-   ],
-   "right": "C",
-   "label": "TAI · 14/12/2024 · Pregunta 5"
-  },
-  {
-   "prompt": "Según el Título III \"De las Cortes Generales\" de la Constitución Española de 1978, las Cámaras podrán:",
-   "options": [
-    "Recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas.",
-    "Delegar en las Comisiones Legislativas Permanentes la aprobación de proyectos o proposiciones de ley relativas a los Presupuestos Generales del Estado.",
-    "Reunirse en sesión extraordinaria a petición de la mayoría simple de los miembros de cualquiera de las Cámaras.",
-    "Nombrar conjuntamente Comisiones de Investigación sobre asuntos de interés público. Sus conclusiones serán vinculantes para los Tribunales."
-   ],
-   "right": "A",
-   "label": "TAI · 14/12/2024 · Pregunta 6"
-  },
-  {
-   "prompt": "Según lo establecido en el artículo 159 de la Constitución Española de 1978, los miembros del Tribunal Constitucional serán designados por períodos de:",
-   "options": [
-    "9 años y se renovarán por terceras partes cada 3.",
-    "9 años y se renovarán por terceras partes cada 2.",
-    "6 años y se renovarán por terceras partes cada 3.",
-    "6 años y se renovarán por terceras partes cada 2."
-   ],
-   "right": "A",
-   "label": "TAI · 14/12/2024 · Pregunta 7"
-  },
-  {
-   "prompt": "La Constitución Española de 1978 en su artículo 113 establece que:",
-   "options": [
-    "El Congreso de los Diputados puede exigir la responsabilidad jurídica del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.",
-    "El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría simple de la moción de censura.",
-    "El Congreso de los Diputados puede exigir la responsabilidad civil del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.",
-    "El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura."
-   ],
-   "right": "D",
-   "label": "TAI · 14/12/2024 · Pregunta 9"
-  },
-  {
-   "label": "Administrativo del Estado · 14/12/2024 · Pregunta 2",
-   "prompt": "¿Cómo se distribuyen los títulos de la Constitución de 1978?",
-   "options": [
-    "Preliminar y diez numerados",
-    "Cinco títulos con dos subtítulos cada uno",
-    "Solo apartados",
-    "Dos títulos con diez artículos en total"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e5_2024dic_A/"
-  },
-  {
-   "label": "Administrativo del Estado · 14/12/2024 · Pregunta 3",
-   "prompt": "Según el artículo 63.3, ¿quién declara la guerra y hace la paz y qué autorización necesita?",
-   "options": [
-    "El Gobierno, con autorización real",
-    "El Congreso, con autorización real",
-    "El Rey, con autorización de las Cortes Generales",
-    "El Rey, con autorización solo del Congreso"
-   ],
-   "right": "C",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e5_2024dic_A/"
-  },
-  {
-   "label": "Administrativo del Estado · 14/12/2024 · Pregunta 6",
-   "prompt": "Según el artículo 124.4, ¿cómo se nombra al fiscal general del Estado?",
-   "options": [
-    "Lo elige el Tribunal Constitucional",
-    "Lo designa el Gobierno a propuesta del CGPJ",
-    "Lo designa el CGPJ a propuesta del Gobierno",
-    "Lo nombra el Rey a propuesta del Gobierno, tras oír al CGPJ"
-   ],
-   "right": "D",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e5_2024dic_A/"
-  }
- ],
- [
-  {
-   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 1",
-   "prompt": "¿Qué dice el artículo 17.4 sobre el límite temporal de la prisión provisional?",
-   "options": [
-    "Lo fija en tres días",
-    "Lo fija en doce meses",
-    "Encomienda a la ley fijarlo",
-    "Encomienda al reglamento fijarlo"
-   ],
-   "right": "C",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
-  },
-  {
-   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 2",
-   "prompt": "¿Quién decide el nombramiento y el relevo de los integrantes civiles y militares de la Casa del Rey?",
-   "options": [
-    "El monarca libremente",
-    "El Consejo de Ministros",
-    "Los titulares de Presidencia y Defensa",
-    "Las Cortes a iniciativa del Ejecutivo"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
-  },
-  {
-   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 3",
-   "prompt": "Según el artículo 67.1, ¿qué incompatibilidades se aplican a los parlamentarios?",
-   "options": [
-    "Se prohíben tanto pertenecer a ambas Cámaras como compaginar un escaño autonómico con uno en el Congreso",
-    "El Ejecutivo queda exento de la primera prohibición",
-    "Se permite compaginar un escaño autonómico con uno en el Congreso",
-    "Los miembros del Gobierno pueden pertenecer a ambas Cámaras"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
-  },
-  {
-   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 4",
-   "prompt": "¿Cuántos senadores elige cada una de las ciudades de Ceuta y Melilla según el artículo 69.4?",
-   "options": [
-    "Tres",
-    "Dos",
-    "Ninguno",
-    "Uno"
-   ],
-   "right": "B",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
-  },
-  {
-   "label": "Administrativo del Estado · 07/02/2025 · Pregunta 5",
-   "prompt": "¿A qué órganos reserva el artículo 117.3 la potestad de juzgar y ejecutar lo juzgado?",
-   "options": [
-    "A los juzgados y tribunales",
-    "Al Ministerio Fiscal",
-    "A los magistrados y al Consejo de Estado",
-    "Al Consejo General del Poder Judicial"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"
-  },
-  {
-   "label": "Guardia Civil · 06/09/2025 · Pregunta 19",
-   "prompt": "¿Cuál de estos derechos pertenece a la sección constitucional de derechos fundamentales y libertades públicas?",
-   "options": [
-    "Libertad de cátedra",
-    "Propiedad y herencia",
-    "Protección de la salud",
-    "Un medio ambiente adecuado"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
-  },
-  {
-   "label": "Guardia Civil · 06/09/2025 · Pregunta 20",
-   "prompt": "¿Cuál de estos derechos queda fuera del ámbito del recurso de amparo constitucional?",
-   "options": [
-    "Fundar entidades de interés general",
-    "Crear obras literarias o científicas",
-    "Elegir residencia y circular por España",
-    "Recibir educación"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
-  },
-  {
-   "label": "Guardia Civil · 06/09/2025 · Pregunta 21",
-   "prompt": "¿Qué afirmación sobre los principios rectores contiene un error?",
-   "options": [
-    "Se debe promover la autonomía e inclusión de las personas con discapacidad",
-    "El artículo 41 destaca especialmente el acceso a la sanidad al regular las prestaciones de la Seguridad Social",
-    "Los hijos gozan de igual protección con independencia de su filiación",
-    "Las instituciones deben proteger a la familia en lo social, económico y jurídico"
-   ],
-   "right": "B",
-   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
-  },
-  {
-   "label": "Guardia Civil · 06/09/2025 · Pregunta 22",
-   "prompt": "¿Qué clase de norma exige el artículo 54 para regular al Defensor del Pueblo?",
-   "options": [
-    "Real decreto",
-    "Ley ordinaria",
-    "Decreto-ley",
-    "Ley orgánica"
-   ],
-   "right": "D",
-   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
-  },
-  {
-   "label": "Guardia Civil · 06/09/2025 · Pregunta 23",
-   "prompt": "¿Cuál de estas atribuciones corresponde al Gobierno según la Constitución?",
-   "options": [
-    "Convocar elecciones",
-    "Dirigir las administraciones civil y militar, así como la defensa estatal",
-    "Aprobar los Presupuestos Generales",
-    "Convocar referendos"
-   ],
-   "right": "B",
-   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
-  },
-  {
-   "label": "Guardia Civil · 06/09/2025 · Pregunta 24",
-   "prompt": "¿Quién puede iniciar en el Congreso una acusación por traición contra un miembro del Gobierno por hechos cometidos en el ejercicio de su cargo?",
-   "options": [
-    "Más de la mitad del Congreso",
-    "Una cuarta parte de las Cortes Generales",
-    "Más de la mitad del Senado",
-    "Una cuarta parte del Congreso"
-   ],
-   "right": "D",
-   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
-  },
-  {
-   "label": "Guardia Civil · 06/09/2025 · Pregunta 101",
-   "prompt": "¿Qué derecho queda fuera de los que pueden suspenderse al declarar el estado de excepción?",
-   "options": [
-    "Afiliarse libremente a un sindicato",
-    "Inviolabilidad del domicilio",
-    "Adoptar medidas de conflicto colectivo",
-    "Difundir opiniones públicamente"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"
-  }
- ],
- [
-  {
-   "prompt": "En la Constitución Española de 1978, en relación con la sucesión al trono se prefiere siempre:",
-   "options": [
-    "En la misma línea, el grado más lejano al más próximo.",
-    "En el mismo grado, la línea anterior a las posteriores.",
-    "En la misma línea, el grado más próximo al más remoto.",
-    "En el mismo grado, la línea posterior a las anteriores."
-   ],
-   "right": "C",
-   "label": "TAI · 23/05/2026 · Pregunta 1"
-  },
-  {
-   "prompt": "Indique cuál de los siguientes principios se garantiza en el artículo 9 de la Constitución Española de 1978:",
-   "options": [
-    "La retroactividad de disposiciones sancionadoras no favorables o restrictivas de derechos individuales.",
-    "La retroactividad de disposiciones sancionadoras favorables.",
-    "La interdicción de la arbitrariedad de los poderes públicos.",
-    "La irretroactividad de disposiciones sancionadoras favorables o restrictivas de derechos colectivos."
-   ],
-   "right": "C",
-   "label": "TAI · 23/05/2026 · Pregunta 2"
-  },
-  {
-   "prompt": "¿Cuál de las siguientes afirmaciones sobre la Diputación Permanente es correcta, según el artículo 78 de la Constitución Española de 1978?",
-   "options": [
-    "Cada Cámara contará con una Diputación Permanente de al menos quince miembros, elegidos por sufragio directo de entre los parlamentarios de cada grupo.",
-    "La Diputación Permanente del Congreso será presidida por el Presidente del Senado, y la del Senado por el Presidente del Congreso.",
-    "En cada Cámara habrá una Diputación Permanente compuesta de un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica.",
-    "La Diputación Permanente solo puede ejercer sus funciones durante los períodos entre sesiones ordinarias, quedando suspendidas en caso de disolución de las Cámaras."
-   ],
-   "right": "C",
-   "label": "TAI · 23/05/2026 · Pregunta 3"
-  },
-  {
-   "prompt": "¿Cuáles son las funciones que el artículo 66 de la Constitución Española de 1978 atribuye directamente a las Cortes Generales?",
-   "options": [
-    "Ejercer la potestad legislativa del Estado, aprobar los Presupuestos y controlar la acción del Gobierno.",
-    "Elegir al Presidente del Gobierno, aprobar los Presupuestos y ratificar los tratados internacionales.",
-    "Dictar decretos-leyes, aprobar los Presupuestos y controlar la acción del Gobierno.",
-    "Ejercer la potestad legislativa del Estado, nombrar al Defensor del Pueblo y elegir a los magistrados del Tribunal Supremo."
-   ],
-   "right": "A",
-   "label": "TAI · 23/05/2026 · Pregunta 4"
-  },
-  {
-   "prompt": "Según establece el artículo 99 de la Constitución Española de 1978 que regula el proceso de investidura del Presidente del Gobierno, ¿qué mayoría se exige en la primera votación?",
-   "options": [
-    "Mayoría simple del Congreso de los Diputados.",
-    "Mayoría absoluta del Congreso de los Diputados.",
-    "Mayoría absoluta del Senado.",
-    "Mayoría de dos tercios del Congreso de los Diputados."
-   ],
-   "right": "B",
-   "label": "TAI · 23/05/2026 · Pregunta 6"
-  },
-  {
-   "prompt": "¿Cuántas veces se ha reformado la Constitución Española de 1978 desde su aprobación?",
-   "options": [
-    "Una vez.",
-    "Dos veces.",
-    "Tres veces.",
-    "Cuatro veces."
-   ],
-   "right": "D",
-   "label": "TAI · 24/07/2026 · Pregunta 1"
-  },
-  {
-   "prompt": "Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá ser suspendido?",
-   "options": [
-    "A comunicar o recibir libremente información veraz por cualquier medio de difusión.",
-    "A la libertad de cátedra.",
-    "A sindicarse libremente.",
-    "A participar en los asuntos públicos."
-   ],
-   "right": "A",
-   "label": "TAI · 24/07/2026 · Pregunta 2"
-  },
-  {
-   "prompt": "Según establece el artículo 66 de la Constitución Española de 1978, las Cortes Generales están formadas por:",
-   "options": [
-    "El Congreso de los Diputados y el Senado.",
-    "El Congreso de los Diputados, el Senado y el Gobierno.",
-    "El Congreso de los Senadores y Diputados.",
-    "El Congreso de los Diputados, el Senado y el Consejo de Estado."
-   ],
-   "right": "A",
-   "label": "TAI · 24/07/2026 · Pregunta 3"
-  },
-  {
-   "prompt": "¿Qué establece la Constitución Española de 1978 sobre el mandato imperativo de los miembros de las Cortes Generales?",
-   "options": [
-    "Los miembros de las Cortes Generales están ligados por el mandato imperativo de sus grupos parlamentarios.",
-    "El mandato imperativo es obligatorio en las votaciones sobre reformas constitucionales.",
-    "El mandato imperativo solo se prohíbe para los Senadores, no para los Diputados.",
-    "Los miembros de las Cortes Generales no estarán ligados por mandato imperativo."
-   ],
-   "right": "D",
-   "label": "TAI · 24/07/2026 · Pregunta 4"
-  },
-  {
-   "prompt": "Según el artículo 161 de la Constitución Española de 1978, cuando el Gobierno impugna ante el Tribunal Constitucional una disposición adoptada por los órganos de una Comunidad Autónoma, ¿qué efecto produce dicha impugnación y en qué plazo debe resolverla el Tribunal?",
-   "options": [
-    "Produce la suspensión automática de la disposición impugnada; el Tribunal Constitucional deberá ratificarla o levantarla en un plazo no superior a seis meses.",
-    "No produce suspensión automática; el Tribunal Constitucional puede acordarla cautelarmente a petición fundada del Gobierno.",
-    "Produce la suspensión de la disposición o resolución recurrida; el Tribunal Constitucional deberá ratificarla o levantarla en un plazo no superior a cinco meses.",
-    "Produce la suspensión cautelar solo si el Tribunal Constitucional la ratifica expresamente en el plazo de tres meses."
-   ],
-   "right": "C",
-   "label": "TAI · 24/07/2026 · Pregunta 5"
-  },
-  {
-   "prompt": "Según el artículo 101 de la Constitución Española de 1978, ¿cuál es causa de cese del Gobierno?",
-   "options": [
-    "Por dimisión de cualquier Ministro.",
-    "Por dimisión de su Presidente.",
-    "Por dimisión de un Vicepresidente.",
-    "Por dimisión de un tercio de sus miembros."
-   ],
-   "right": "B",
-   "label": "TAI · 24/07/2026 · Pregunta 6"
-  },
-  {
-   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 1",
-   "prompt": "Según el procedimiento ordinario del artículo 167.1, ¿qué mayoría se exige inicialmente para aprobar una reforma constitucional?",
-   "options": [
-    "Tres quintas partes solo del Congreso",
-    "Mayoría absoluta solo del Congreso",
-    "Mayoría absoluta en ambas Cámaras",
-    "Tres quintas partes en cada Cámara"
-   ],
-   "right": "D",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
-  },
-  {
-   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 2",
-   "prompt": "¿Qué función atribuye al Rey el artículo 62 en relación con las leyes?",
-   "options": [
-    "Aprobar decretos-leyes",
-    "Aprobar reglamentos",
-    "Votar la aprobación de las leyes",
-    "Sancionar y promulgar las leyes"
-   ],
-   "right": "D",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
-  },
-  {
-   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 3",
-   "prompt": "¿Permite el artículo 67.1 pertenecer al Congreso y al Senado a la vez?",
-   "options": [
-    "No, es incompatible",
-    "Sí, si se es ministro",
-    "Sí, solo para la presidencia del Gobierno",
-    "Sí, si lo autorizan las dos Cámaras"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
-  },
-  {
-   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 4",
-   "prompt": "¿Quién nombra a la presidencia del Tribunal Supremo y a propuesta de quién?",
-   "options": [
-    "El Rey a propuesta de la presidencia del Gobierno",
-    "La presidencia del Gobierno a propuesta del Rey",
-    "El CGPJ a propuesta del Rey",
-    "El Rey a propuesta del CGPJ"
-   ],
-   "right": "D",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
-  },
-  {
-   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 5",
-   "prompt": "¿Qué votación permite al presidente del Gobierno superar una cuestión de confianza?",
-   "options": [
-    "Mayoría simple en el Congreso",
-    "Mayoría simple en ambas Cámaras",
-    "Mayoría absoluta en el Congreso",
-    "Mayoría absoluta en las dos Cámaras"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
-  },
-  {
-   "label": "Administrativo del Estado · 23/05/2026 · Pregunta 9",
-   "prompt": "¿A quién atribuye el artículo 152.1 la representación ordinaria del Estado en la comunidad autónoma?",
-   "options": [
-    "Al delegado del Gobierno",
-    "A la presidencia del Gobierno central",
-    "A la presidencia de la comunidad autónoma",
-    "Al ministerio encargado de política territorial"
-   ],
-   "right": "C",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"
-  },
-  {
-   "label": "Administrativo del Estado · 24/07/2026 · Pregunta 3",
-   "prompt": "Según el artículo 68.1, ¿entre qué límites se puede fijar el número de miembros del Congreso?",
-   "options": [
-    "Entre 300 y 400",
-    "Entre 350 y 400",
-    "Entre 250 y 350",
-    "Tiene que ser exactamente 300"
-   ],
-   "right": "A",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e8_2026jul_extra/"
-  },
-  {
-   "label": "Administrativo del Estado · 24/07/2026 · Pregunta 4",
-   "prompt": "¿Cuántos años de ejercicio profesional deben superar los abogados y juristas de reconocido prestigio para acceder al CGPJ por el turno del artículo 122.3?",
-   "options": [
-    "Diez",
-    "Quince",
-    "Cinco",
-    "Dos"
-   ],
-   "right": "B",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e8_2026jul_extra/"
-  },
-  {
-   "label": "Administrativo del Estado · 24/07/2026 · Pregunta 5",
-   "prompt": "Según el artículo 98.1, ¿quiénes integran el Gobierno?",
-   "options": [
-    "Presidente, posibles vicepresidentes, ministros y todos los secretarios de Estado",
-    "Presidente, ministros y secretarios de Estado",
-    "Presidente, posibles vicepresidentes, ministros, secretarios de Estado y cualquier otro miembro previsto por ley",
-    "Presidente, posibles vicepresidentes, ministros y los demás miembros que determine la ley"
-   ],
-   "right": "D",
-   "source": "https://testmiopo.com/examenes-oficiales/administrativo-estado/e8_2026jul_extra/"
-  }
- ]
-];
+const officialData=[[{"prompt":"¿Cuál de los siguientes derechos recogidos en el Capítulo Segundo del Título I de la Constitución Española NO forma parte de los Derechos Fundamentales y Libertades Públicas (Artículos 15 a 29)?","options":["Derecho a sindicarse libremente.","Derecho a la propiedad privada.","Derecho a la producción y creación literaria, artística, científica y técnica.","Derecho a elegir libremente su residencia."],"right":"B","label":"TAI · 14/12/2024 · Pregunta 1"},{"prompt":"Según el Título I, Capítulo Cuarto, “De las garantías de las libertades y derechos fundamentales” de la Constitución Española de 1978, señale la opción correcta:","options":["Los derechos y libertades reconocidos no vinculan a todas las Administraciones Públicas.","Sólo por ley orgánica podrá regularse el ejercicio de tales derechos y libertades.","Una ley orgánica regulará la institución del Defensor del Pueblo.","El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero, informará la judicialización positiva, la práctica legislativa y la actuación de los poderes públicos."],"right":"C","label":"TAI · 14/12/2024 · Pregunta 2"},{"prompt":"Señale la respuesta INCORRECTA de acuerdo con el Título II, artículo 62 de la Constitución Española de 1978. Corresponde al Rey:","options":["Convocar a referéndum en los casos previstos en la Constitución, previa autorización de las Cortes Generales.","Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.","Proponer el candidato a Presidente de Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.","Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente."],"right":"A","label":"TAI · 14/12/2024 · Pregunta 3"},{"label":"Administrativo del Estado · 14/12/2024 · Pregunta 2","prompt":"¿Cómo se distribuyen los títulos de la Constitución de 1978?","options":["Preliminar y diez numerados","Cinco títulos con dos subtítulos cada uno","Solo apartados","Dos títulos con diez artículos en total"],"right":"A","source":"https://testmiopo.com/examenes-oficiales/administrativo-estado/e5_2024dic_A/"},{"label":"Administrativo del Estado · 14/12/2024 · Pregunta 3","prompt":"Según el artículo 63.3, ¿quién declara la guerra y hace la paz y qué autorización necesita?","options":["El Gobierno, con autorización real","El Congreso, con autorización real","El Rey, con autorización de las Cortes Generales","El Rey, con autorización solo del Congreso"],"right":"C","source":"https://testmiopo.com/examenes-oficiales/administrativo-estado/e5_2024dic_A/"}],[{"label":"Administrativo del Estado · 07/02/2025 · Pregunta 1","prompt":"¿Qué dice el artículo 17.4 sobre el límite temporal de la prisión provisional?","options":["Lo fija en tres días","Lo fija en doce meses","Encomienda a la ley fijarlo","Encomienda al reglamento fijarlo"],"right":"C","source":"https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"},{"label":"Administrativo del Estado · 07/02/2025 · Pregunta 2","prompt":"¿Quién decide el nombramiento y el relevo de los integrantes civiles y militares de la Casa del Rey?","options":["El monarca libremente","El Consejo de Ministros","Los titulares de Presidencia y Defensa","Las Cortes a iniciativa del Ejecutivo"],"right":"A","source":"https://testmiopo.com/examenes-oficiales/administrativo-estado/e6_2025feb_extra/"},{"label":"Guardia Civil · 06/09/2025 · Pregunta 19","prompt":"¿Cuál de estos derechos pertenece a la sección constitucional de derechos fundamentales y libertades públicas?","options":["Libertad de cátedra","Propiedad y herencia","Protección de la salud","Un medio ambiente adecuado"],"right":"A","source":"https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"},{"label":"Guardia Civil · 06/09/2025 · Pregunta 20","prompt":"¿Cuál de estos derechos queda fuera del ámbito del recurso de amparo constitucional?","options":["Fundar entidades de interés general","Crear obras literarias o científicas","Elegir residencia y circular por España","Recibir educación"],"right":"A","source":"https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"},{"label":"Guardia Civil · 06/09/2025 · Pregunta 21","prompt":"¿Qué afirmación sobre los principios rectores contiene un error?","options":["Se debe promover la autonomía e inclusión de las personas con discapacidad","El artículo 41 destaca especialmente el acceso a la sanidad al regular las prestaciones de la Seguridad Social","Los hijos gozan de igual protección con independencia de su filiación","Las instituciones deben proteger a la familia en lo social, económico y jurídico"],"right":"B","source":"https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"},{"label":"Guardia Civil · 06/09/2025 · Pregunta 22","prompt":"¿Qué clase de norma exige el artículo 54 para regular al Defensor del Pueblo?","options":["Real decreto","Ley ordinaria","Decreto-ley","Ley orgánica"],"right":"D","source":"https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"},{"label":"Guardia Civil · 06/09/2025 · Pregunta 101","prompt":"¿Qué derecho queda fuera de los que pueden suspenderse al declarar el estado de excepción?","options":["Afiliarse libremente a un sindicato","Inviolabilidad del domicilio","Adoptar medidas de conflicto colectivo","Difundir opiniones públicamente"],"right":"A","source":"https://testmiopo.com/examenes-oficiales/guardia-civil/gc2025_A/"}],[{"prompt":"Según el artículo 55 de la Constitución Española de 1978, cuando se acuerde declarado el estado de excepción, ¿qué derecho reconocido podrá ser suspendido?","options":["A comunicar o recibir libremente información veraz por cualquier medio de difusión.","A la libertad de cátedra.","A sindicarse libremente.","A participar en los asuntos públicos."],"right":"A","label":"TAI · 24/07/2026 · Pregunta 2"},{"label":"Administrativo del Estado · 23/05/2026 · Pregunta 2","prompt":"¿Qué función atribuye al Rey el artículo 62 en relación con las leyes?","options":["Aprobar decretos-leyes","Aprobar reglamentos","Votar la aprobación de las leyes","Sancionar y promulgar las leyes"],"right":"D","source":"https://testmiopo.com/examenes-oficiales/administrativo-estado/e7_2026may_A/"}]];
 let officialAttempt=null;
 function startOfficial(index){
  section='test';
@@ -2591,855 +1665,14 @@ function startPractice(block){
  try{localStorage.setItem(key+storageKey,JSON.stringify(previous[storageKey]));}catch{}
  begin(items.map(q=>({...q,prompt:shuffle(q.prompts)[0]})));
 }
-const practicalCases=[
- {
-  "id": "caso-1",
-  "block": 0,
-  "prompt": "En un debate alguien dice que la soberanía nacional pertenece al Gobierno porque dirige el país. ¿En quién reside según la Constitución?",
-  "right": "En el pueblo español",
-  "wrong": [
-   "En el Gobierno",
-   "En el Rey",
-   "En el Senado"
-  ],
-  "note": "Artículo 1.2 · Los poderes del Estado emanan del pueblo español."
- },
- {
-  "id": "caso-2",
-  "block": 1,
-  "prompt": "Ana cumple 18 años hoy y se pregunta si ya es mayor de edad. ¿Qué dice la Constitución?",
-  "right": "Es mayor de edad desde que cumple 18",
-  "wrong": [
-   "Debe cumplir 21",
-   "Depende de la comunidad autónoma",
-   "Debe solicitar la mayoría de edad"
-  ],
-  "note": "Artículo 12 · La Constitución fija la mayoría de edad de los españoles en 18 años."
- },
- {
-  "id": "caso-3",
-  "block": 2,
-  "prompt": "Un agente quiere entrar en una vivienda. No hay consentimiento ni delito flagrante. ¿Qué necesita según la Constitución?",
-  "right": "Una resolución judicial",
-  "wrong": [
-   "Una orden municipal",
-   "El permiso de un vecino",
-   "Un aviso escrito del agente"
-  ],
-  "note": "Artículo 18.2 · El domicilio es inviolable: la entrada requiere consentimiento o resolución judicial, salvo delito flagrante."
- },
- {
-  "id": "caso-4",
-  "block": 2,
-  "prompt": "Un grupo prepara una manifestación pacífica en una plaza pública. ¿Qué trámite exige el artículo 21.2?",
-  "right": "Comunicarla previamente a la autoridad",
-  "wrong": [
-   "Pedir siempre autorización previa",
-   "Informar solo después",
-   "Pedir permiso al juzgado"
-  ],
-  "note": "Artículo 21.2 · En lugares de tránsito público se exige comunicación previa. Solo puede prohibirse por razones fundadas de alteración del orden público con peligro para personas o bienes."
- },
- {
-  "id": "caso-5",
-  "block": 2,
-  "prompt": "Un centro afirma que toda enseñanza básica es voluntaria. ¿Qué dice la Constitución?",
-  "right": "Es obligatoria y gratuita",
-  "wrong": [
-   "Es voluntaria y gratuita",
-   "Es obligatoria y de pago",
-   "Cada centro decide si es obligatoria"
-  ],
-  "note": "Artículo 27.4 · El artículo 27.4 reúne las dos condiciones."
- },
- {
-  "id": "caso-6",
-  "block": 3,
-  "prompt": "Se propone un impuesto que ignore la capacidad económica de quienes deben pagarlo. ¿Qué criterio establece la Constitución?",
-  "right": "Contribuir según la capacidad económica",
-  "wrong": [
-   "Pagar siempre la misma cantidad",
-   "Contribuir solo de forma voluntaria",
-   "Contribuir según el municipio de residencia"
-  ],
-  "note": "Artículo 31.1 · El sistema tributario debe ser justo e inspirarse en igualdad y progresividad."
- },
- {
-  "id": "caso-7",
-  "block": 4,
-  "prompt": "Una empresa causa daños ambientales. Además de las sanciones que marque la ley, ¿qué obligación contempla la Constitución?",
-  "right": "Reparar el daño causado",
-  "wrong": [
-   "Trasladar la actividad a otro municipio",
-   "Avisar únicamente a sus clientes",
-   "Esperar a que el Estado repare el daño"
-  ],
-  "note": "Artículo 45.3 · El artículo 45.3 recoge la obligación de reparar el daño causado."
- },
- {
-  "id": "caso-8",
-  "block": 5,
-  "prompt": "Tras agotar la vía judicial procedente, una persona plantea un recurso de amparo constitucional por vulneración de un derecho fundamental protegido. ¿Ante qué órgano se presenta?",
-  "right": "Tribunal Constitucional",
-  "wrong": [
-   "Tribunal Supremo",
-   "Consejo de Estado",
-   "Defensor del Pueblo"
-  ],
-  "note": "Artículo 53.2 · El artículo 53.2 prevé el recurso de amparo ante el Tribunal Constitucional."
- },
- {
-  "id": "caso-9",
-  "block": 5,
-  "prompt": "El Gobierno declara el estado de alarma. ¿Cuál es su plazo máximo inicial?",
-  "right": "15 días",
-  "wrong": [
-   "10 días",
-   "30 días",
-   "60 días"
-  ],
-  "note": "Artículo 116.2 · El plazo inicial es de 15 días como máximo. Para prorrogarlo se requiere autorización del Congreso."
- },
- {
-  "id": "caso-10",
-  "block": 6,
-  "prompt": "En clase se confunden la jefatura del Estado y la presidencia del Gobierno. ¿Quién es el jefe del Estado según la Constitución?",
-  "right": "El Rey",
-  "wrong": [
-   "El presidente del Gobierno",
-   "El presidente del Congreso",
-   "El presidente del Tribunal Constitucional"
-  ],
-  "note": "Artículo 56.1 · El artículo 56.1 atribuye al Rey la jefatura del Estado."
- },
- {
-  "id": "caso-b0-1",
-  "block": 0,
-  "prompt": "Una exposición quiere explicar qué buscaba la Constitución al hablar de convivencia. ¿Qué fin encaja?",
-  "right": "Convivir en democracia dentro de la Constitución y las leyes",
-  "wrong": [
-   "Sustituir la democracia por decisiones del Gobierno",
-   "Garantizar solo la estabilidad económica",
-   "Eliminar el pluralismo"
-  ],
-  "note": "Preámbulo · Convivir en democracia dentro de la Constitución y las leyes."
- },
- {
-  "id": "caso-b0-2",
-  "block": 0,
-  "prompt": "Una alumna identifica al Rey como quien ratificó el texto. ¿Quién lo ratificó realmente?",
-  "right": "El pueblo español",
-  "wrong": [
-   "El Rey",
-   "Las Cortes",
-   "El Consejo de Ministros"
-  ],
-  "note": "Preámbulo · El pueblo español."
- },
- {
-  "id": "caso-b0-3",
-  "block": 0,
-  "prompt": "Una placa conmemora el referéndum constitucional. ¿Qué fecha debe llevar?",
-  "right": "6 de diciembre de 1978",
-  "wrong": [
-   "31 de octubre de 1978",
-   "27 de diciembre de 1978",
-   "29 de diciembre de 1978"
-  ],
-  "note": "Cronología de 1978 · 6 de diciembre de 1978."
- },
- {
-  "id": "caso-b0-4",
-  "block": 0,
-  "prompt": "En un museo se ordenan la aprobación, la ratificación, la sanción y la publicación. ¿Qué ocurrió el 27 de diciembre de 1978?",
-  "right": "La sanción por el Rey",
-  "wrong": [
-   "La publicación en el BOE",
-   "La ratificación popular",
-   "La aprobación por las Cortes"
-  ],
-  "note": "Cronología de 1978 · La sanción por el Rey."
- },
- {
-  "id": "caso-b0-5",
-  "block": 0,
-  "prompt": "Un índice coloca el Preámbulo detrás del artículo 1. ¿Dónde debería situarlo?",
-  "right": "Antes del artículo 1",
-  "wrong": [
-   "Entre los artículos 1 y 2",
-   "Después del Título I",
-   "Tras el último artículo"
-  ],
-  "note": "Estructura · Antes del artículo 1."
- },
- {
-  "id": "caso-b0-6",
-  "block": 0,
-  "prompt": "Una edición escolar dice que el articulado acaba en el 170. ¿En qué artículo termina?",
-  "right": "169",
-  "wrong": [
-   "170",
-   "168",
-   "165"
-  ],
-  "note": "Estructura · 169."
- },
- {
-  "id": "caso-b0-7",
-  "block": 0,
-  "prompt": "En un concurso alguien añade seguridad a la lista de valores superiores. ¿Cuál de estas opciones sí está en esa lista?",
-  "right": "Pluralismo político",
-  "wrong": [
-   "Seguridad jurídica",
-   "Jerarquía normativa",
-   "Publicidad de las normas"
-  ],
-  "note": "Artículo 1.1 · Pluralismo político."
- },
- {
-  "id": "caso-b0-8",
-  "block": 0,
-  "prompt": "Una ficha llama a España república. ¿Qué forma política debería indicar?",
-  "right": "Monarquía parlamentaria",
-  "wrong": [
-   "República parlamentaria",
-   "Monarquía absoluta",
-   "República federal"
-  ],
-  "note": "Artículo 1.3 · Monarquía parlamentaria."
- },
- {
-  "id": "caso-b0-9",
-  "block": 0,
-  "prompt": "Un estudiante cree que reconocer la autonomía de las nacionalidades y regiones rompe la unidad de España. ¿Qué recoge el artículo 2?",
-  "right": "Unidad, autonomía y solidaridad",
-  "wrong": [
-   "Solo unidad, sin autonomía",
-   "Autonomía sin unidad",
-   "Autonomía exclusiva de las provincias"
-  ],
-  "note": "Artículo 2 · Unidad, autonomía y solidaridad."
- },
- {
-  "id": "caso-b1-1",
-  "block": 1,
-  "prompt": "En clase se debate qué protege la paz social. ¿Qué elemento menciona expresamente el artículo 10.1?",
-  "right": "La dignidad de la persona",
-  "wrong": [
-   "La riqueza nacional",
-   "La disciplina electoral",
-   "La jerarquía administrativa"
-  ],
-  "note": "Artículo 10.1 · La dignidad de la persona."
- },
- {
-  "id": "caso-b1-2",
-  "block": 1,
-  "prompt": "Alguien piensa que ejercer sus derechos le permite ignorar los de su vecino. ¿Qué exige el artículo 10.1?",
-  "right": "Respetar la ley y los derechos ajenos",
-  "wrong": [
-   "Respetar solo los derechos propios",
-   "Acatar solo normas municipales",
-   "Anteponer siempre el interés particular"
-  ],
-  "note": "Artículo 10.1 · Respetar la ley y los derechos ajenos."
- },
- {
-  "id": "caso-b1-3",
-  "block": 1,
-  "prompt": "En un informe hay dudas sobre cómo interpretar un derecho fundamental. ¿Qué referencia indica la Constitución?",
-  "right": "La Declaración Universal y los tratados ratificados por España sobre esa materia",
-  "wrong": [
-   "Cualquier tratado aunque España no lo haya ratificado",
-   "Solo la costumbre local",
-   "Únicamente decretos del Gobierno"
-  ],
-  "note": "Artículo 10.2 · La Declaración Universal y los tratados ratificados por España sobre esa materia."
- },
- {
-  "id": "caso-b1-4",
-  "block": 1,
-  "prompt": "Una persona quiere saber cómo se adquiere la nacionalidad española. ¿Qué fija sus condiciones según la Constitución?",
-  "right": "La ley",
-  "wrong": [
-   "Una circular municipal",
-   "El Registro Civil por decisión propia",
-   "Un acuerdo vecinal"
-  ],
-  "note": "Artículo 11.1 · La ley."
- },
- {
-  "id": "caso-b1-5",
-  "block": 1,
-  "prompt": "Se propone privar de su nacionalidad a una persona española de origen. ¿Qué límite establece la Constitución?",
-  "right": "No puede ser privada de ella",
-  "wrong": [
-   "Puede perderla por decreto",
-   "Puede perderla al mudarse al extranjero",
-   "Se la puede retirar el ayuntamiento"
-  ],
-  "note": "Artículo 11.2 · No puede ser privada de ella."
- },
- {
-  "id": "caso-b1-6",
-  "block": 1,
-  "prompt": "España negocia un tratado de doble nacionalidad. ¿Con qué países contempla expresamente esta posibilidad el artículo 11.3?",
-  "right": "Países iberoamericanos o con particular vinculación con España",
-  "wrong": [
-   "Solo países de la Unión Europea",
-   "Solo países fronterizos",
-   "Solo países cuya lengua oficial sea el castellano"
-  ],
-  "note": "Artículo 11.3 · Países iberoamericanos o con particular vinculación con España."
- },
- {
-  "id": "caso-b1-7",
-  "block": 1,
-  "prompt": "Un residente extranjero pregunta qué regula su disfrute de las libertades públicas del Título I. ¿Qué responde la Constitución?",
-  "right": "Los tratados y la ley",
-  "wrong": [
-   "Solo las ordenanzas municipales",
-   "Solo acuerdos verbales",
-   "Únicamente el permiso de residencia"
-  ],
-  "note": "Artículo 13.1 · Los tratados y la ley."
- },
- {
-  "id": "caso-b1-8",
-  "block": 1,
-  "prompt": "Un residente extranjero pregunta por la excepción constitucional para votar por reciprocidad. ¿A qué elecciones se refiere?",
-  "right": "Municipales",
-  "wrong": [
-   "Generales",
-   "Autonómicas",
-   "A todas por igual"
-  ],
-  "note": "Artículo 13.2 · Municipales."
- },
- {
-  "id": "caso-b1-9",
-  "block": 1,
-  "prompt": "Una norma trata peor a un grupo exclusivamente por su religión. ¿Qué garantía constitucional entra en juego?",
-  "right": "Igualdad ante la ley y prohibición de discriminación",
-  "wrong": [
-   "Derecho de petición",
-   "Libertad de empresa",
-   "Derecho a la propiedad"
-  ],
-  "note": "Artículo 14 · Igualdad ante la ley y prohibición de discriminación."
- },
- {
-  "id": "caso-b2-1",
-  "block": 2,
-  "prompt": "Una persona detenida denuncia un trato degradante. ¿Qué dice la Constitución sobre ese trato?",
-  "right": "Está prohibido en todo caso",
-  "wrong": [
-   "Se permite con autorización administrativa",
-   "Se permite ante delitos graves",
-   "Depende del tiempo de detención"
-  ],
-  "note": "Artículo 15 · Está prohibido en todo caso."
- },
- {
-  "id": "caso-b2-2",
-  "block": 2,
-  "prompt": "Una institución afirma que una confesión tiene carácter estatal. ¿Qué dispone la Constitución?",
-  "right": "Ninguna confesión tendrá carácter estatal",
-  "wrong": [
-   "La más practicada tendrá carácter estatal",
-   "El Gobierno designará una",
-   "Cada comunidad declarará una"
-  ],
-  "note": "Artículo 16.3 · Ninguna confesión tendrá carácter estatal."
- },
- {
-  "id": "caso-b2-3",
-  "block": 2,
-  "prompt": "La policía ya ha hecho todas las averiguaciones necesarias de una detención preventiva. ¿Puede agotar el plazo máximo por rutina?",
-  "right": "No, debe durar solo lo estrictamente necesario",
-  "wrong": [
-   "Sí, siempre puede completar 72 horas",
-   "Sí, si lo solicita el denunciante",
-   "Debe durar al menos 24 horas"
-  ],
-  "note": "Artículo 17.2 · No, debe durar solo lo estrictamente necesario."
- },
- {
-  "id": "caso-b2-4",
-  "block": 2,
-  "prompt": "Se alega que una persona está detenida ilegalmente. ¿Qué procedimiento permite ponerla de inmediato a disposición judicial?",
-  "right": "Habeas corpus",
-  "wrong": [
-   "Recurso de inconstitucionalidad",
-   "Cuestión de confianza",
-   "Derecho de petición"
-  ],
-  "note": "Artículo 17.4 · Habeas corpus."
- },
- {
-  "id": "caso-b2-5",
-  "block": 2,
-  "prompt": "Se quiere intervenir una comunicación telefónica amparada por el secreto de las comunicaciones. ¿Qué excepción cita el artículo 18.3?",
-  "right": "Resolución judicial",
-  "wrong": [
-   "Resolución de un alcalde",
-   "Permiso del proveedor de telefonía",
-   "Aviso a un familiar"
-  ],
-  "note": "Artículo 18.3 · Resolución judicial."
- },
- {
-  "id": "caso-b2-6",
-  "block": 2,
-  "prompt": "Una autoridad quiere revisar un artículo periodístico antes de publicarlo e impedir su publicación mediante censura previa. ¿Qué dice la Constitución?",
-  "right": "La censura previa no puede restringir estos derechos",
-  "wrong": [
-   "Se admite si el artículo critica al Gobierno",
-   "Se permite por orden municipal",
-   "Es obligatoria para toda publicación"
-  ],
-  "note": "Artículo 20.2 · La censura previa no puede restringir estos derechos."
- },
- {
-  "id": "caso-b2-7",
-  "block": 2,
-  "prompt": "Un grupo quiere constituirse como asociación secreta. ¿Qué dice la Constitución?",
-  "right": "Las asociaciones secretas están prohibidas",
-  "wrong": [
-   "Son válidas si se registran en secreto",
-   "Se permiten con autorización municipal",
-   "Están exentas del régimen general"
-  ],
-  "note": "Artículo 22.5 · Las asociaciones secretas están prohibidas."
- },
- {
-  "id": "caso-b3-1",
-  "block": 3,
-  "prompt": "En un examen se pregunta si defender a España es un deber o un derecho de los españoles. ¿Qué afirma la Constitución?",
-  "right": "Es un derecho y un deber",
-  "wrong": [
-   "Solo es un derecho",
-   "Solo es una obligación moral",
-   "Es un deber exclusivo del Gobierno"
-  ],
-  "note": "Artículo 30.1 · Es un derecho y un deber."
- },
- {
-  "id": "caso-b3-2",
-  "block": 3,
-  "prompt": "Un impuesto se diseña con un alcance confiscatorio. ¿Qué límite establece la Constitución?",
-  "right": "El sistema tributario no puede tener alcance confiscatorio",
-  "wrong": [
-   "Puede tenerlo si lo aprueba una ordenanza",
-   "Solo está prohibido para rentas altas",
-   "Es obligatorio por el principio de progresividad"
-  ],
-  "note": "Artículo 31.1 · El sistema tributario no puede tener alcance confiscatorio."
- },
- {
-  "id": "caso-b3-3",
-  "block": 3,
-  "prompt": "Un informe evalúa cómo se programan y ejecutan los gastos públicos. ¿Qué criterios debe revisar?",
-  "right": "Eficiencia y economía",
-  "wrong": [
-   "Publicidad y jerarquía",
-   "Antigüedad y necesidad electoral",
-   "Uniformidad y centralización"
-  ],
-  "note": "Artículo 31.2 · Eficiencia y economía."
- },
- {
-  "id": "caso-b3-4",
-  "block": 3,
-  "prompt": "Una pareja pregunta con qué garantía reconoce la Constitución el derecho a contraer matrimonio.",
-  "right": "Con plena igualdad jurídica",
-  "wrong": [
-   "Con distinta capacidad jurídica según el sexo",
-   "Con autorización parlamentaria",
-   "Con igualdad solo patrimonial"
-  ],
-  "note": "Artículo 32.1 · Con plena igualdad jurídica."
- },
- {
-  "id": "caso-b3-5",
-  "block": 3,
-  "prompt": "Alguien sostiene que la propiedad privada carece de límites derivados del interés colectivo. ¿Qué delimita su contenido según la Constitución?",
-  "right": "Su función social, de acuerdo con las leyes",
-  "wrong": [
-   "Solo lo que decida su propietario",
-   "La renta media del municipio",
-   "El precio de adquisición exclusivamente"
-  ],
-  "note": "Artículo 33.2 · Su función social, de acuerdo con las leyes."
- },
- {
-  "id": "caso-b3-6",
-  "block": 3,
-  "prompt": "Se priva a una persona de un bien por causa justificada de utilidad pública y conforme a la ley. ¿Qué requisito adicional exige la Constitución?",
-  "right": "La correspondiente indemnización",
-  "wrong": [
-   "El voto de los vecinos",
-   "El permiso de otros propietarios",
-   "Una consulta popular"
-  ],
-  "note": "Artículo 33.3 · La correspondiente indemnización."
- },
- {
-  "id": "caso-b3-7",
-  "block": 3,
-  "prompt": "Un grupo quiere crear una fundación. ¿Para qué clase de fines reconoce la Constitución ese derecho?",
-  "right": "Para fines de interés general",
-  "wrong": [
-   "Solo para fines patrimoniales privados",
-   "Solo para fines comerciales",
-   "Para cualquier fin sin condición"
-  ],
-  "note": "Artículo 34.1 · Para fines de interés general."
- },
- {
-  "id": "caso-b3-8",
-  "block": 3,
-  "prompt": "Dos personas realizan el mismo trabajo y la empresa fija una remuneración inferior a una de ellas exclusivamente por su sexo. ¿Qué prohíbe este artículo?",
-  "right": "La discriminación por razón de sexo en el trabajo",
-  "wrong": [
-   "Toda diferencia salarial con independencia del motivo",
-   "La remuneración suficiente",
-   "La libre elección de profesión"
-  ],
-  "note": "Artículo 35.1 · La discriminación por razón de sexo en el trabajo."
- },
- {
-  "id": "caso-b3-9",
-  "block": 3,
-  "prompt": "Una empresa sostiene que un convenio colectivo es una mera sugerencia. ¿Qué debe garantizar la ley?",
-  "right": "La fuerza vinculante de los convenios",
-  "wrong": [
-   "Su carácter meramente orientativo",
-   "Su aplicación solo si lo decide cada trabajador",
-   "Su publicación sin efectos"
-  ],
-  "note": "Artículo 37.1 · La fuerza vinculante de los convenios."
- },
- {
-  "id": "caso-b4-1",
-  "block": 4,
-  "prompt": "Una administración diseña medidas de apoyo a las familias. ¿Qué tres dimensiones de protección recoge la Constitución?",
-  "right": "Social, económica y jurídica",
-  "wrong": [
-   "Fiscal, militar y electoral",
-   "Administrativa, judicial y parlamentaria",
-   "Sanitaria, universitaria y deportiva"
-  ],
-  "note": "Artículo 39.1 · Social, económica y jurídica."
- },
- {
-  "id": "caso-b4-2",
-  "block": 4,
-  "prompt": "Una persona afirma que los hijos reciben distinta protección según su filiación. ¿Qué regla establece la Constitución?",
-  "right": "Son iguales ante la ley con independencia de su filiación",
-  "wrong": [
-   "La filiación determina su igualdad jurídica",
-   "Solo están protegidos si sus progenitores se casaron",
-   "Cada administración puede fijar la igualdad por separado"
-  ],
-  "note": "Artículo 39.2 · Son iguales ante la ley con independencia de su filiación."
- },
- {
-  "id": "caso-b4-3",
-  "block": 4,
-  "prompt": "Al diseñar una política económica se busca una meta laboral. ¿Cuál destaca la Constitución?",
-  "right": "El pleno empleo",
-  "wrong": [
-   "La contratación solo temporal",
-   "La desaparición de la negociación laboral",
-   "El empleo público exclusivo"
-  ],
-  "note": "Artículo 40.1 · El pleno empleo."
- },
- {
-  "id": "caso-b4-4",
-  "block": 4,
-  "prompt": "Un proyecto pretende eliminar por completo el régimen público de Seguridad Social. ¿Qué mandato constitucional debe tener en cuenta?",
-  "right": "Mantener un régimen público de Seguridad Social",
-  "wrong": [
-   "Mantener solo seguros privados",
-   "Suprimir las prestaciones por desempleo",
-   "Limitar el régimen a funcionarios"
-  ],
-  "note": "Artículo 41 · Mantener un régimen público de Seguridad Social."
- },
- {
-  "id": "caso-b4-5",
-  "block": 4,
-  "prompt": "Una comunidad prepara medidas preventivas para proteger la salud pública. ¿A quién corresponde organizarla y tutelarla?",
-  "right": "A los poderes públicos",
-  "wrong": [
-   "Solo a cada paciente",
-   "Solo a empresas privadas",
-   "Solo a asociaciones vecinales"
-  ],
-  "note": "Artículo 43.2 · A los poderes públicos."
- },
- {
-  "id": "caso-b4-6",
-  "block": 4,
-  "prompt": "Un municipio abre una biblioteca para facilitar el acceso a la cultura. ¿Qué encaja con el artículo 44.1?",
-  "right": "Los poderes públicos deben promover y tutelar el acceso a la cultura",
-  "wrong": [
-   "La cultura se reserva a centros privados",
-   "El acceso depende de tener empleo público",
-   "La Constitución solo menciona la investigación"
-  ],
-  "note": "Artículo 44.1 · Los poderes públicos deben promover y tutelar el acceso a la cultura."
- },
- {
-  "id": "caso-b4-7",
-  "block": 4,
-  "prompt": "Un grupo vecinal debate si el medio ambiente es solo una cuestión de derechos. ¿Qué deber cita también el artículo 45.1?",
-  "right": "Conservarlo",
-  "wrong": [
-   "Urbanizarlo",
-   "Explotarlo económicamente",
-   "Transferirlo al Estado"
-  ],
-  "note": "Artículo 45.1 · Conservarlo."
- },
- {
-  "id": "caso-b4-8",
-  "block": 4,
-  "prompt": "Un plan regula el uso del suelo de acuerdo con el interés general. ¿Qué práctica pretende impedir el artículo 47?",
-  "right": "La especulación",
-  "wrong": [
-   "La vivienda protegida",
-   "La planificación urbanística",
-   "La participación de la comunidad en las plusvalías"
-  ],
-  "note": "Artículo 47 · La especulación."
- },
- {
-  "id": "caso-b4-9",
-  "block": 4,
-  "prompt": "Se diseña un sistema de pensiones para la tercera edad. ¿Qué pide el artículo 50?",
-  "right": "Pensiones adecuadas y periódicamente actualizadas",
-  "wrong": [
-   "Pensiones sin revisión posible",
-   "Prestaciones exclusivamente privadas",
-   "Pensiones limitadas a una sola anualidad"
-  ],
-  "note": "Artículo 50 · Pensiones adecuadas y periódicamente actualizadas."
- },
- {
-  "id": "caso-b5-1",
-  "block": 5,
-  "prompt": "Un ayuntamiento alega que los derechos del capítulo segundo del Título I solo vinculan al Estado central. ¿A quién vinculan?",
-  "right": "A todos los poderes públicos",
-  "wrong": [
-   "Solo al Gobierno central",
-   "Solo a los tribunales",
-   "Solo al Congreso"
-  ],
-  "note": "Artículo 53.1 · A todos los poderes públicos."
- },
- {
-  "id": "caso-b5-2",
-  "block": 5,
-  "prompt": "Se redacta una ley para regular un derecho del capítulo segundo. ¿Qué límite debe respetar?",
-  "right": "Su contenido esencial",
-  "wrong": [
-   "La opinión de cada ayuntamiento",
-   "El calendario electoral",
-   "El criterio exclusivo de un ministerio"
-  ],
-  "note": "Artículo 53.1 · Su contenido esencial."
- },
- {
-  "id": "caso-b5-3",
-  "block": 5,
-  "prompt": "Un juzgado debe tramitar la tutela de un derecho comprendido en el artículo 53.2. ¿En qué principios se basa el procedimiento?",
-  "right": "Preferencia y sumariedad",
-  "wrong": [
-   "Jerarquía y publicidad",
-   "Reciprocidad y solidaridad",
-   "Igualdad y progresividad"
-  ],
-  "note": "Artículo 53.2 · Preferencia y sumariedad."
- },
- {
-  "id": "caso-b5-4",
-  "block": 5,
-  "prompt": "Una persona pretende alegar ante la jurisdicción ordinaria un principio rector del capítulo tercero. ¿En qué términos puede hacerlo?",
-  "right": "De acuerdo con lo que dispongan las leyes que lo desarrollen",
-  "wrong": [
-   "Siempre por amparo directo",
-   "Solo mediante referéndum",
-   "Sin atender a las leyes de desarrollo"
-  ],
-  "note": "Artículo 53.3 · De acuerdo con lo que dispongan las leyes que lo desarrollen."
- },
- {
-  "id": "caso-b5-5",
-  "block": 5,
-  "prompt": "Una persona denuncia una mala actuación administrativa ante el Defensor del Pueblo. ¿Qué función constitucional le permite intervenir?",
-  "right": "Supervisar la actividad de la Administración",
-  "wrong": [
-   "Dictar sentencias penales",
-   "Derogar leyes por sí mismo",
-   "Nombrar a los ministros"
-  ],
-  "note": "Artículo 54 · Supervisar la actividad de la Administración."
- },
- {
-  "id": "caso-b5-6",
-  "block": 5,
-  "prompt": "Se pregunta en qué estados puede acordarse la suspensión de los derechos que enumera el artículo 55.1. ¿Cuáles son?",
-  "right": "Excepción y sitio",
-  "wrong": [
-   "Alarma y excepción",
-   "Alarma y sitio",
-   "Solo alarma"
-  ],
-  "note": "Artículo 55.1 · Excepción y sitio."
- },
- {
-  "id": "caso-b5-7",
-  "block": 5,
-  "prompt": "El Gobierno quiere declarar el estado de excepción. ¿Qué autorización previa necesita?",
-  "right": "La del Congreso de los Diputados",
-  "wrong": [
-   "La del Senado",
-   "La del Tribunal Constitucional",
-   "La del Defensor del Pueblo"
-  ],
-  "note": "Artículo 116.3 · La del Congreso de los Diputados."
- },
- {
-  "id": "caso-b5-8",
-  "block": 5,
-  "prompt": "Se propone declarar el estado de sitio. ¿Quién lo declara y con qué mayoría?",
-  "right": "El Congreso por mayoría absoluta",
-  "wrong": [
-   "El Congreso por mayoría simple",
-   "El Senado por mayoría absoluta",
-   "El Consejo de Ministros por mayoría simple"
-  ],
-  "note": "Artículo 116.4 · El Congreso por mayoría absoluta."
- },
- {
-  "id": "caso-b6-1",
-  "block": 6,
-  "prompt": "En un acto oficial se explica qué simboliza el Rey. ¿Qué recoge la Constitución?",
-  "right": "La unidad y permanencia del Estado",
-  "wrong": [
-   "La dirección política del Gobierno",
-   "La soberanía nacional atribuida al Rey",
-   "La independencia de cada comunidad"
-  ],
-  "note": "Artículo 56.1 · La unidad y permanencia del Estado."
- },
- {
-  "id": "caso-b6-2",
-  "block": 6,
-  "prompt": "Dos personas de la misma línea tienen un grado distinto de parentesco. ¿Qué grado tiene preferencia según el orden sucesorio constitucional?",
-  "right": "El más próximo",
-  "wrong": [
-   "El más remoto",
-   "Se elige por votación",
-   "Ambos tienen siempre la misma preferencia"
-  ],
-  "note": "Artículo 57.1 · El más próximo."
- },
- {
-  "id": "caso-b6-3",
-  "block": 6,
-  "prompt": "Surge una duda jurídica sobre el orden de sucesión a la Corona. ¿Qué tipo de norma debe resolverla?",
-  "right": "Una ley orgánica",
-  "wrong": [
-   "Una orden ministerial",
-   "Una ley ordinaria",
-   "Un reglamento del Congreso"
-  ],
-  "note": "Artículo 57.5 · Una ley orgánica."
- },
- {
-  "id": "caso-b6-4",
-  "block": 6,
-  "prompt": "El Rey es menor de edad, su padre ha fallecido y su madre reúne los requisitos constitucionales. ¿Quién ejerce la Regencia?",
-  "right": "Su madre",
-  "wrong": [
-   "El presidente del Gobierno",
-   "El presidente del Senado",
-   "El Tribunal Constitucional"
-  ],
-  "note": "Artículo 59.1 · Su madre."
- },
- {
-  "id": "caso-b6-5",
-  "block": 6,
-  "prompt": "La persona heredera de la Corona alcanza la mayoría de edad. ¿Qué debe hacer según la Constitución?",
-  "right": "Prestar el juramento previsto y el de fidelidad al Rey",
-  "wrong": [
-   "Convocar elecciones",
-   "Sancionar su primera ley",
-   "Asumir automáticamente la Regencia"
-  ],
-  "note": "Artículo 61.2 · Prestar el juramento previsto y el de fidelidad al Rey."
- },
- {
-  "id": "caso-b6-6",
-  "block": 6,
-  "prompt": "Las Cortes aprueban una ley. ¿Qué función corresponde al Rey respecto de ella?",
-  "right": "Sancionarla y promulgarla",
-  "wrong": [
-   "Aprobarla en sustitución de las Cortes",
-   "Modificar su articulado",
-   "Aprobar su reglamento de desarrollo"
-  ],
-  "note": "Artículo 62.a · Sancionarla y promulgarla."
- },
- {
-  "id": "caso-b6-7",
-  "block": 6,
-  "prompt": "Se plantea quién puede declarar la guerra y hacer la paz. ¿Qué exige la Constitución?",
-  "right": "Que lo haga el Rey previa autorización de las Cortes Generales",
-  "wrong": [
-   "Que lo haga el Gobierno sin autorización",
-   "Que lo haga el Senado por decisión propia",
-   "Que lo decida el Tribunal Constitucional"
-  ],
-  "note": "Artículo 63.3 · Que lo haga el Rey previa autorización de las Cortes Generales."
- },
- {
-  "id": "caso-b6-8",
-  "block": 6,
-  "prompt": "Se discute quién responde de un acto del Rey sujeto a refrendo. ¿Quién asume la responsabilidad?",
-  "right": "Quien lo refrenda",
-  "wrong": [
-   "El Rey personalmente",
-   "El Congreso en pleno",
-   "El Tribunal Supremo"
-  ],
-  "note": "Artículo 64.2 · Quien lo refrenda."
- },
- {
-  "id": "caso-b6-9",
-  "block": 6,
-  "prompt": "Hay que nombrar a un miembro civil de la Casa del Rey. ¿Quién puede hacerlo libremente?",
-  "right": "El Rey",
-  "wrong": [
-   "El Congreso",
-   "El Consejo de Ministros",
-   "El ministro de Defensa"
-  ],
-  "note": "Artículo 65.2 · El Rey."
- }
-];
+const practicalCases=[{"id":"caso-1","block":0,"prompt":"En un debate alguien dice que la soberanía nacional pertenece al Gobierno porque dirige el país. ¿En quién reside según la Constitución?","right":"En el pueblo español","wrong":["En el Gobierno","En el Rey","En el Senado"],"note":"Artículo 1.2 · Los poderes del Estado emanan del pueblo español."},{"id":"caso-2","block":1,"prompt":"Ana cumple 18 años hoy y se pregunta si ya es mayor de edad. ¿Qué dice la Constitución?","right":"Es mayor de edad desde que cumple 18","wrong":["Debe cumplir 21","Depende de la comunidad autónoma","Debe solicitar la mayoría de edad"],"note":"Artículo 12 · La Constitución fija la mayoría de edad de los españoles en 18 años."},{"id":"caso-3","block":2,"prompt":"Un agente quiere entrar en una vivienda. No hay consentimiento ni delito flagrante. ¿Qué necesita según la Constitución?","right":"Una resolución judicial","wrong":["Una orden municipal","El permiso de un vecino","Un aviso escrito del agente"],"note":"Artículo 18.2 · El domicilio es inviolable: la entrada requiere consentimiento o resolución judicial, salvo delito flagrante."},{"id":"caso-4","block":2,"prompt":"Un grupo prepara una manifestación pacífica en una plaza pública. ¿Qué trámite exige el artículo 21.2?","right":"Comunicarla previamente a la autoridad","wrong":["Pedir siempre autorización previa","Informar solo después","Pedir permiso al juzgado"],"note":"Artículo 21.2 · En lugares de tránsito público se exige comunicación previa. Solo puede prohibirse por razones fundadas de alteración del orden público con peligro para personas o bienes."},{"id":"caso-5","block":2,"prompt":"Un centro afirma que toda enseñanza básica es voluntaria. ¿Qué dice la Constitución?","right":"Es obligatoria y gratuita","wrong":["Es voluntaria y gratuita","Es obligatoria y de pago","Cada centro decide si es obligatoria"],"note":"Artículo 27.4 · El artículo 27.4 reúne las dos condiciones."},{"id":"caso-6","block":3,"prompt":"Se propone un impuesto que ignore la capacidad económica de quienes deben pagarlo. ¿Qué criterio establece la Constitución?","right":"Contribuir según la capacidad económica","wrong":["Pagar siempre la misma cantidad","Contribuir solo de forma voluntaria","Contribuir según el municipio de residencia"],"note":"Artículo 31.1 · El sistema tributario debe ser justo e inspirarse en igualdad y progresividad."},{"id":"caso-7","block":4,"prompt":"Una empresa causa daños ambientales. Además de las sanciones que marque la ley, ¿qué obligación contempla la Constitución?","right":"Reparar el daño causado","wrong":["Trasladar la actividad a otro municipio","Avisar únicamente a sus clientes","Esperar a que el Estado repare el daño"],"note":"Artículo 45.3 · El artículo 45.3 recoge la obligación de reparar el daño causado."},{"id":"caso-8","block":5,"prompt":"Tras agotar la vía judicial procedente, una persona plantea un recurso de amparo constitucional por vulneración de un derecho fundamental protegido. ¿Ante qué órgano se presenta?","right":"Tribunal Constitucional","wrong":["Tribunal Supremo","Consejo de Estado","Defensor del Pueblo"],"note":"Artículo 53.2 · El artículo 53.2 prevé el recurso de amparo ante el Tribunal Constitucional."},{"id":"caso-9","block":5,"prompt":"El Gobierno declara el estado de alarma. ¿Cuál es su plazo máximo inicial?","right":"15 días","wrong":["10 días","30 días","60 días"],"note":"Artículo 116.2 · El plazo inicial es de 15 días como máximo. Para prorrogarlo se requiere autorización del Congreso."},{"id":"caso-10","block":6,"prompt":"En clase se confunden la jefatura del Estado y la presidencia del Gobierno. ¿Quién es el jefe del Estado según la Constitución?","right":"El Rey","wrong":["El presidente del Gobierno","El presidente del Congreso","El presidente del Tribunal Constitucional"],"note":"Artículo 56.1 · El artículo 56.1 atribuye al Rey la jefatura del Estado."},{"id":"caso-b0-1-pdf","block":0,"prompt":"En una exposición se quiere ordenar los bloques constitucionales. ¿Qué elemento va antes del Título Preliminar?","right":"El Preámbulo","wrong":["Título I","Título II","Disposición final"],"note":"Estructura · El Preámbulo."},{"id":"caso-b0-2","block":0,"prompt":"Una alumna identifica al Rey como quien ratificó el texto. ¿Quién lo ratificó realmente?","right":"El pueblo español","wrong":["El Rey","Las Cortes","El Consejo de Ministros"],"note":"Preámbulo · El pueblo español."},{"id":"caso-b0-3","block":0,"prompt":"Una placa conmemora el referéndum constitucional. ¿Qué fecha debe llevar?","right":"6 de diciembre de 1978","wrong":["31 de octubre de 1978","27 de diciembre de 1978","29 de diciembre de 1978"],"note":"Cronología de 1978 · 6 de diciembre de 1978."},{"id":"caso-b0-4","block":0,"prompt":"En un museo se ordenan la aprobación, la ratificación, la sanción y la publicación. ¿Qué ocurrió el 27 de diciembre de 1978?","right":"La sanción por el Rey","wrong":["La publicación en el BOE","La ratificación popular","La aprobación por las Cortes"],"note":"Cronología de 1978 · La sanción por el Rey."},{"id":"caso-b0-5","block":0,"prompt":"Un índice coloca el Preámbulo detrás del artículo 1. ¿Dónde debería situarlo?","right":"Antes del artículo 1","wrong":["Entre los artículos 1 y 2","Después del Título I","Tras el último artículo"],"note":"Estructura · Antes del artículo 1."},{"id":"caso-b0-6","block":0,"prompt":"Una edición escolar dice que el articulado acaba en el 170. ¿En qué artículo termina?","right":"169","wrong":["170","168","165"],"note":"Estructura · 169."},{"id":"caso-b0-7","block":0,"prompt":"En un concurso alguien añade seguridad a la lista de valores superiores. ¿Cuál de estas opciones sí está en esa lista?","right":"Pluralismo político","wrong":["Seguridad jurídica","Jerarquía normativa","Publicidad de las normas"],"note":"Artículo 1.1 · Pluralismo político."},{"id":"caso-b0-8","block":0,"prompt":"Una ficha llama a España república. ¿Qué forma política debería indicar?","right":"Monarquía parlamentaria","wrong":["República parlamentaria","Monarquía absoluta","República federal"],"note":"Artículo 1.3 · Monarquía parlamentaria."},{"id":"caso-b0-9","block":0,"prompt":"Un estudiante cree que reconocer la autonomía de las nacionalidades y regiones rompe la unidad de España. ¿Qué recoge el artículo 2?","right":"Unidad, autonomía y solidaridad","wrong":["Solo unidad, sin autonomía","Autonomía sin unidad","Autonomía exclusiva de las provincias"],"note":"Artículo 2 · Unidad, autonomía y solidaridad."},{"id":"caso-b1-1","block":1,"prompt":"En clase se debate qué protege la paz social. ¿Qué elemento menciona expresamente el artículo 10.1?","right":"La dignidad de la persona","wrong":["La riqueza nacional","La disciplina electoral","La jerarquía administrativa"],"note":"Artículo 10.1 · La dignidad de la persona."},{"id":"caso-b1-2","block":1,"prompt":"Alguien piensa que ejercer sus derechos le permite ignorar los de su vecino. ¿Qué exige el artículo 10.1?","right":"Respetar la ley y los derechos ajenos","wrong":["Respetar solo los derechos propios","Acatar solo normas municipales","Anteponer siempre el interés particular"],"note":"Artículo 10.1 · Respetar la ley y los derechos ajenos."},{"id":"caso-b1-3","block":1,"prompt":"En un informe hay dudas sobre cómo interpretar un derecho fundamental. ¿Qué referencia indica la Constitución?","right":"La Declaración Universal y los tratados ratificados por España sobre esa materia","wrong":["Cualquier tratado aunque España no lo haya ratificado","Solo la costumbre local","Únicamente decretos del Gobierno"],"note":"Artículo 10.2 · La Declaración Universal y los tratados ratificados por España sobre esa materia."},{"id":"caso-b1-4","block":1,"prompt":"Una persona quiere saber cómo se adquiere la nacionalidad española. ¿Qué fija sus condiciones según la Constitución?","right":"La ley","wrong":["Una circular municipal","El Registro Civil por decisión propia","Un acuerdo vecinal"],"note":"Artículo 11.1 · La ley."},{"id":"caso-b1-5","block":1,"prompt":"Se propone privar de su nacionalidad a una persona española de origen. ¿Qué límite establece la Constitución?","right":"No puede ser privada de ella","wrong":["Puede perderla por decreto","Puede perderla al mudarse al extranjero","Se la puede retirar el ayuntamiento"],"note":"Artículo 11.2 · No puede ser privada de ella."},{"id":"caso-b1-6","block":1,"prompt":"España negocia un tratado de doble nacionalidad. ¿Con qué países contempla expresamente esta posibilidad el artículo 11.3?","right":"Países iberoamericanos o con particular vinculación con España","wrong":["Solo países de la Unión Europea","Solo países fronterizos","Solo países cuya lengua oficial sea el castellano"],"note":"Artículo 11.3 · Países iberoamericanos o con particular vinculación con España."},{"id":"caso-b1-7","block":1,"prompt":"Un residente extranjero pregunta qué regula su disfrute de las libertades públicas del Título I. ¿Qué responde la Constitución?","right":"Los tratados y la ley","wrong":["Solo las ordenanzas municipales","Solo acuerdos verbales","Únicamente el permiso de residencia"],"note":"Artículo 13.1 · Los tratados y la ley."},{"id":"caso-b1-8","block":1,"prompt":"Un residente extranjero pregunta por la excepción constitucional para votar por reciprocidad. ¿A qué elecciones se refiere?","right":"Municipales","wrong":["Generales","Autonómicas","A todas por igual"],"note":"Artículo 13.2 · Municipales."},{"id":"caso-b1-9","block":1,"prompt":"Una norma trata peor a un grupo exclusivamente por su religión. ¿Qué garantía constitucional entra en juego?","right":"Igualdad ante la ley y prohibición de discriminación","wrong":["Derecho de petición","Libertad de empresa","Derecho a la propiedad"],"note":"Artículo 14 · Igualdad ante la ley y prohibición de discriminación."},{"id":"caso-b2-1","block":2,"prompt":"Una persona detenida denuncia un trato degradante. ¿Qué dice la Constitución sobre ese trato?","right":"Está prohibido en todo caso","wrong":["Se permite con autorización administrativa","Se permite ante delitos graves","Depende del tiempo de detención"],"note":"Artículo 15 · Está prohibido en todo caso."},{"id":"caso-b2-2","block":2,"prompt":"Una institución afirma que una confesión tiene carácter estatal. ¿Qué dispone la Constitución?","right":"Ninguna confesión tendrá carácter estatal","wrong":["La más practicada tendrá carácter estatal","El Gobierno designará una","Cada comunidad declarará una"],"note":"Artículo 16.3 · Ninguna confesión tendrá carácter estatal."},{"id":"caso-b2-3","block":2,"prompt":"La policía ya ha hecho todas las averiguaciones necesarias de una detención preventiva. ¿Puede agotar el plazo máximo por rutina?","right":"No, debe durar solo lo estrictamente necesario","wrong":["Sí, siempre puede completar 72 horas","Sí, si lo solicita el denunciante","Debe durar al menos 24 horas"],"note":"Artículo 17.2 · No, debe durar solo lo estrictamente necesario."},{"id":"caso-b2-4","block":2,"prompt":"Se alega que una persona está detenida ilegalmente. ¿Qué procedimiento permite ponerla de inmediato a disposición judicial?","right":"Habeas corpus","wrong":["Recurso de inconstitucionalidad","Cuestión de confianza","Derecho de petición"],"note":"Artículo 17.4 · Habeas corpus."},{"id":"caso-b2-5","block":2,"prompt":"Se quiere intervenir una comunicación telefónica amparada por el secreto de las comunicaciones. ¿Qué excepción cita el artículo 18.3?","right":"Resolución judicial","wrong":["Resolución de un alcalde","Permiso del proveedor de telefonía","Aviso a un familiar"],"note":"Artículo 18.3 · Resolución judicial."},{"id":"caso-b2-6","block":2,"prompt":"Una autoridad quiere revisar un artículo periodístico antes de publicarlo e impedir su publicación mediante censura previa. ¿Qué dice la Constitución?","right":"La censura previa no puede restringir estos derechos","wrong":["Se admite si el artículo critica al Gobierno","Se permite por orden municipal","Es obligatoria para toda publicación"],"note":"Artículo 20.2 · La censura previa no puede restringir estos derechos."},{"id":"caso-b2-7","block":2,"prompt":"Un grupo quiere constituirse como asociación secreta. ¿Qué dice la Constitución?","right":"Las asociaciones secretas están prohibidas","wrong":["Son válidas si se registran en secreto","Se permiten con autorización municipal","Están exentas del régimen general"],"note":"Artículo 22.5 · Las asociaciones secretas están prohibidas."},{"id":"caso-b3-1","block":3,"prompt":"En un examen se pregunta si defender a España es un deber o un derecho de los españoles. ¿Qué afirma la Constitución?","right":"Es un derecho y un deber","wrong":["Solo es un derecho","Solo es una obligación moral","Es un deber exclusivo del Gobierno"],"note":"Artículo 30.1 · Es un derecho y un deber."},{"id":"caso-b3-2","block":3,"prompt":"Un impuesto se diseña con un alcance confiscatorio. ¿Qué límite establece la Constitución?","right":"El sistema tributario no puede tener alcance confiscatorio","wrong":["Puede tenerlo si lo aprueba una ordenanza","Solo está prohibido para rentas altas","Es obligatorio por el principio de progresividad"],"note":"Artículo 31.1 · El sistema tributario no puede tener alcance confiscatorio."},{"id":"caso-b3-3","block":3,"prompt":"Un informe evalúa cómo se programan y ejecutan los gastos públicos. ¿Qué criterios debe revisar?","right":"Eficiencia y economía","wrong":["Publicidad y jerarquía","Antigüedad y necesidad electoral","Uniformidad y centralización"],"note":"Artículo 31.2 · Eficiencia y economía."},{"id":"caso-b3-4","block":3,"prompt":"Una pareja pregunta con qué garantía reconoce la Constitución el derecho a contraer matrimonio.","right":"Con plena igualdad jurídica","wrong":["Con distinta capacidad jurídica según el sexo","Con autorización parlamentaria","Con igualdad solo patrimonial"],"note":"Artículo 32.1 · Con plena igualdad jurídica."},{"id":"caso-b3-5","block":3,"prompt":"Alguien sostiene que la propiedad privada carece de límites derivados del interés colectivo. ¿Qué delimita su contenido según la Constitución?","right":"Su función social, de acuerdo con las leyes","wrong":["Solo lo que decida su propietario","La renta media del municipio","El precio de adquisición exclusivamente"],"note":"Artículo 33.2 · Su función social, de acuerdo con las leyes."},{"id":"caso-b3-6","block":3,"prompt":"Se priva a una persona de un bien por causa justificada de utilidad pública y conforme a la ley. ¿Qué requisito adicional exige la Constitución?","right":"La correspondiente indemnización","wrong":["El voto de los vecinos","El permiso de otros propietarios","Una consulta popular"],"note":"Artículo 33.3 · La correspondiente indemnización."},{"id":"caso-b3-7","block":3,"prompt":"Un grupo quiere crear una fundación. ¿Para qué clase de fines reconoce la Constitución ese derecho?","right":"Para fines de interés general","wrong":["Solo para fines patrimoniales privados","Solo para fines comerciales","Para cualquier fin sin condición"],"note":"Artículo 34.1 · Para fines de interés general."},{"id":"caso-b3-8","block":3,"prompt":"Dos personas realizan el mismo trabajo y la empresa fija una remuneración inferior a una de ellas exclusivamente por su sexo. ¿Qué prohíbe este artículo?","right":"La discriminación por razón de sexo en el trabajo","wrong":["Toda diferencia salarial con independencia del motivo","La remuneración suficiente","La libre elección de profesión"],"note":"Artículo 35.1 · La discriminación por razón de sexo en el trabajo."},{"id":"caso-b3-9","block":3,"prompt":"Una empresa sostiene que un convenio colectivo es una mera sugerencia. ¿Qué debe garantizar la ley?","right":"La fuerza vinculante de los convenios","wrong":["Su carácter meramente orientativo","Su aplicación solo si lo decide cada trabajador","Su publicación sin efectos"],"note":"Artículo 37.1 · La fuerza vinculante de los convenios."},{"id":"caso-b4-1","block":4,"prompt":"Una administración diseña medidas de apoyo a las familias. ¿Qué tres dimensiones de protección recoge la Constitución?","right":"Social, económica y jurídica","wrong":["Fiscal, militar y electoral","Administrativa, judicial y parlamentaria","Sanitaria, universitaria y deportiva"],"note":"Artículo 39.1 · Social, económica y jurídica."},{"id":"caso-b4-2","block":4,"prompt":"Una persona afirma que los hijos reciben distinta protección según su filiación. ¿Qué regla establece la Constitución?","right":"Son iguales ante la ley con independencia de su filiación","wrong":["La filiación determina su igualdad jurídica","Solo están protegidos si sus progenitores se casaron","Cada administración puede fijar la igualdad por separado"],"note":"Artículo 39.2 · Son iguales ante la ley con independencia de su filiación."},{"id":"caso-b4-3","block":4,"prompt":"Al diseñar una política económica se busca una meta laboral. ¿Cuál destaca la Constitución?","right":"El pleno empleo","wrong":["La contratación solo temporal","La desaparición de la negociación laboral","El empleo público exclusivo"],"note":"Artículo 40.1 · El pleno empleo."},{"id":"caso-b4-4","block":4,"prompt":"Un proyecto pretende eliminar por completo el régimen público de Seguridad Social. ¿Qué mandato constitucional debe tener en cuenta?","right":"Mantener un régimen público de Seguridad Social","wrong":["Mantener solo seguros privados","Suprimir las prestaciones por desempleo","Limitar el régimen a funcionarios"],"note":"Artículo 41 · Mantener un régimen público de Seguridad Social."},{"id":"caso-b4-5","block":4,"prompt":"Una comunidad prepara medidas preventivas para proteger la salud pública. ¿A quién corresponde organizarla y tutelarla?","right":"A los poderes públicos","wrong":["Solo a cada paciente","Solo a empresas privadas","Solo a asociaciones vecinales"],"note":"Artículo 43.2 · A los poderes públicos."},{"id":"caso-b4-6","block":4,"prompt":"Un municipio abre una biblioteca para facilitar el acceso a la cultura. ¿Qué encaja con el artículo 44.1?","right":"Los poderes públicos deben promover y tutelar el acceso a la cultura","wrong":["La cultura se reserva a centros privados","El acceso depende de tener empleo público","La Constitución solo menciona la investigación"],"note":"Artículo 44.1 · Los poderes públicos deben promover y tutelar el acceso a la cultura."},{"id":"caso-b4-7","block":4,"prompt":"Un grupo vecinal debate si el medio ambiente es solo una cuestión de derechos. ¿Qué deber cita también el artículo 45.1?","right":"Conservarlo","wrong":["Urbanizarlo","Explotarlo económicamente","Transferirlo al Estado"],"note":"Artículo 45.1 · Conservarlo."},{"id":"caso-b4-8","block":4,"prompt":"Un plan regula el uso del suelo de acuerdo con el interés general. ¿Qué práctica pretende impedir el artículo 47?","right":"La especulación","wrong":["La vivienda protegida","La planificación urbanística","La participación de la comunidad en las plusvalías"],"note":"Artículo 47 · La especulación."},{"id":"caso-b4-9","block":4,"prompt":"Se diseña un sistema de pensiones para la tercera edad. ¿Qué pide el artículo 50?","right":"Pensiones adecuadas y periódicamente actualizadas","wrong":["Pensiones sin revisión posible","Prestaciones exclusivamente privadas","Pensiones limitadas a una sola anualidad"],"note":"Artículo 50 · Pensiones adecuadas y periódicamente actualizadas."},{"id":"caso-b5-1","block":5,"prompt":"Un ayuntamiento alega que los derechos del capítulo segundo del Título I solo vinculan al Estado central. ¿A quién vinculan?","right":"A todos los poderes públicos","wrong":["Solo al Gobierno central","Solo a los tribunales","Solo al Congreso"],"note":"Artículo 53.1 · A todos los poderes públicos."},{"id":"caso-b5-2","block":5,"prompt":"Se redacta una ley para regular un derecho del capítulo segundo. ¿Qué límite debe respetar?","right":"Su contenido esencial","wrong":["La opinión de cada ayuntamiento","El calendario electoral","El criterio exclusivo de un ministerio"],"note":"Artículo 53.1 · Su contenido esencial."},{"id":"caso-b5-3","block":5,"prompt":"Un juzgado debe tramitar la tutela de un derecho comprendido en el artículo 53.2. ¿En qué principios se basa el procedimiento?","right":"Preferencia y sumariedad","wrong":["Jerarquía y publicidad","Reciprocidad y solidaridad","Igualdad y progresividad"],"note":"Artículo 53.2 · Preferencia y sumariedad."},{"id":"caso-b5-4","block":5,"prompt":"Una persona pretende alegar ante la jurisdicción ordinaria un principio rector del capítulo tercero. ¿En qué términos puede hacerlo?","right":"De acuerdo con lo que dispongan las leyes que lo desarrollen","wrong":["Siempre por amparo directo","Solo mediante referéndum","Sin atender a las leyes de desarrollo"],"note":"Artículo 53.3 · De acuerdo con lo que dispongan las leyes que lo desarrollen."},{"id":"caso-b5-5","block":5,"prompt":"Una persona denuncia una mala actuación administrativa ante el Defensor del Pueblo. ¿Qué función constitucional le permite intervenir?","right":"Supervisar la actividad de la Administración","wrong":["Dictar sentencias penales","Derogar leyes por sí mismo","Nombrar a los ministros"],"note":"Artículo 54 · Supervisar la actividad de la Administración."},{"id":"caso-b5-6","block":5,"prompt":"Se pregunta en qué estados puede acordarse la suspensión de los derechos que enumera el artículo 55.1. ¿Cuáles son?","right":"Excepción y sitio","wrong":["Alarma y excepción","Alarma y sitio","Solo alarma"],"note":"Artículo 55.1 · Excepción y sitio."},{"id":"caso-b5-7","block":5,"prompt":"El Gobierno quiere declarar el estado de excepción. ¿Qué autorización previa necesita?","right":"La del Congreso de los Diputados","wrong":["La del Senado","La del Tribunal Constitucional","La del Defensor del Pueblo"],"note":"Artículo 116.3 · La del Congreso de los Diputados."},{"id":"caso-b5-8","block":5,"prompt":"Se propone declarar el estado de sitio. ¿Quién lo declara y con qué mayoría?","right":"El Congreso por mayoría absoluta","wrong":["El Congreso por mayoría simple","El Senado por mayoría absoluta","El Consejo de Ministros por mayoría simple"],"note":"Artículo 116.4 · El Congreso por mayoría absoluta."},{"id":"caso-b6-1","block":6,"prompt":"En un acto oficial se explica qué simboliza el Rey. ¿Qué recoge la Constitución?","right":"La unidad y permanencia del Estado","wrong":["La dirección política del Gobierno","La soberanía nacional atribuida al Rey","La independencia de cada comunidad"],"note":"Artículo 56.1 · La unidad y permanencia del Estado."},{"id":"caso-b6-2-pdf","block":6,"prompt":"Se convocan elecciones generales conforme a la Constitución. ¿A quién corresponde convocarlas?","right":"Al Rey","wrong":["Al Tribunal Constitucional","Al Defensor del Pueblo","Al Consejo General del Poder Judicial"],"note":"Artículo 62.b · Al Rey."},{"id":"caso-b6-3-pdf","block":6,"prompt":"Se va a nombrar a una ministra. ¿Quién propone su nombramiento al Rey?","right":"El presidente del Gobierno","wrong":["El presidente del Senado","El Defensor del Pueblo","El fiscal general del Estado"],"note":"Artículo 62.e · El presidente del Gobierno."},{"id":"caso-b6-4-pdf","block":6,"prompt":"El Rey recibe información de asuntos de Estado y desea presidir el Consejo de Ministros. ¿A petición de quién puede hacerlo?","right":"Del presidente del Gobierno","wrong":["Del presidente del Senado","Del Tribunal Supremo","De un ministro cualquiera"],"note":"Artículo 62.g · Del presidente del Gobierno."},{"id":"caso-b6-5-pdf","block":6,"prompt":"En un documento protocolario se pregunta por el título constitucional del monarca. ¿Cuál es?","right":"Rey de España","wrong":["Presidente del Estado","Regente de España","Príncipe de Asturias"],"note":"Artículo 56.2 · Rey de España."},{"id":"caso-b6-6","block":6,"prompt":"Las Cortes aprueban una ley. ¿Qué función corresponde al Rey respecto de ella?","right":"Sancionarla y promulgarla","wrong":["Aprobarla en sustitución de las Cortes","Modificar su articulado","Aprobar su reglamento de desarrollo"],"note":"Artículo 62.a · Sancionarla y promulgarla."},{"id":"caso-b6-7","block":6,"prompt":"Se plantea quién puede declarar la guerra y hacer la paz. ¿Qué exige la Constitución?","right":"Que lo haga el Rey previa autorización de las Cortes Generales","wrong":["Que lo haga el Gobierno sin autorización","Que lo haga el Senado por decisión propia","Que lo decida el Tribunal Constitucional"],"note":"Artículo 63.3 · Que lo haga el Rey previa autorización de las Cortes Generales."},{"id":"caso-b6-8","block":6,"prompt":"Se discute quién responde de un acto del Rey sujeto a refrendo. ¿Quién asume la responsabilidad?","right":"Quien lo refrenda","wrong":["El Rey personalmente","El Congreso en pleno","El Tribunal Supremo"],"note":"Artículo 64.2 · Quien lo refrenda."},{"id":"caso-b6-9","block":6,"prompt":"Hay que nombrar a un miembro civil de la Casa del Rey. ¿Quién puede hacerlo libremente?","right":"El Rey","wrong":["El Congreso","El Consejo de Ministros","El ministro de Defensa"],"note":"Artículo 65.2 · El Rey."}];
 function startCases(block){
  mode='cases';
  selectedBlock=block;
  begin(shuffle(practicalCases.filter(q=>q.block===block)));
 }
 function allPracticeItems(){
- return practicalCases.concat(blocks.flatMap((_,i)=>[...testPool(i),...gameItems(i,5),...writtenItems(i),...matchingItems(i),...specialItems('trap',i),...specialItems('battle',i)]));
+ return practicalCases.concat(blocks.flatMap((_,i)=>[...testPool(i),...gameItems(i,questionsFor(i).length+3),...writtenItems(i),...matchingItems(i),...specialItems('trap',i),...specialItems('battle',i)]));
 }
 function startDaily(){
  const catalog=allPracticeItems();
@@ -3598,7 +1831,8 @@ function pendingMistakes(){
  history.forEach(item=>item.results.forEach(q=>{
   if(!latest.has(q.id)&&q.answer!==null)latest.set(q.id,{...q,date:item.date});
  }));
- return [...latest.values()].filter(q=>q.answer!==q.right&&!(mastered[q.id]>=q.date));
+ const allowed=new Map(allPracticeItems().map(q=>[q.id,q.right]));
+ return [...latest.values()].filter(q=>allowed.get(q.id)===q.right&&q.answer!==q.right&&!(mastered[q.id]>=q.date));
 }
 function review(){
  section='review';
