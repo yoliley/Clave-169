@@ -107,6 +107,10 @@ main[data-section] .page-back{width:auto;padding:6px 10px;margin:0 0 8px}
 .nav-chart i{width:3px;height:6px;background:currentColor;border-radius:1px}
 .nav-chart i:nth-child(2){height:10px}
 .nav-chart i:nth-child(3){height:14px}
+
+.rank-badge{display:inline-flex;gap:.4rem;align-items:center;border:1px solid var(--rank-color);color:var(--rank-color);background:white;border-radius:999px;padding:.4rem .75rem;font-weight:750;font-size:.82rem;width:fit-content}.rank-panel h2{margin-bottom:.65rem}.rank-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #e2e8f0}.rank-row:last-child{border-bottom:0}.level-achievements{display:flex;gap:.45rem;flex-wrap:wrap}.level-achievement{background:#fff5d5;border:1px solid #e6bc54;border-radius:.55rem;color:#664b13;font-weight:700;padding:.4rem .55rem}.home-xp .rank-badge{margin-bottom:.45rem}.rank-panel .rank-badge{margin:0}
+
+.rank-profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 0 17px}.rank-emblem{width:104px;height:104px;filter:drop-shadow(0 5px 5px #18375930)}.rank-profile-name{font-size:1.5rem;line-height:1.2;color:#091632;overflow-wrap:anywhere;max-width:100%}.rank-profile-title{font-size:1rem;font-weight:750;color:var(--rank-color);line-height:1.3}
 </style>
 <header><strong class="brand"><img src="./clave-169-icon.png" width="36" height="36" alt="">CLAVE 169</strong><span class="tag" id="level"></span></header>
 <main id="view"></main>
@@ -1157,9 +1161,60 @@ function hasAscended(block){
 }
 const finalPassed=()=>history.some(item=>item.mode==='final'&&item.hits>=32);
 const doorsOpen=()=>blocks.every((_,i)=>hasAscended(i));
+// Theme registry: add a PDF-backed theme only after its study and test bank is ready.
+const studyThemes=[
+ {id:1,title:'La Constitución Española',ready:true},
+ {id:2,title:'Próximamente',ready:false},
+ {id:3,title:'Próximamente',ready:false},
+ {id:4,title:'Próximamente',ready:false}
+];
+const ranks=[
+ {name:'Aspirante',icon:'★',color:'#64748b',start:1,end:10},
+ {name:'Aprendiz',icon:'◆',color:'#2563eb',start:11,end:20},
+ {name:'Especialista',icon:'✦',color:'#9333ea',start:21,end:30},
+ {name:'Maestra de la oposición',icon:'♛',color:'#b7791f',start:31,end:40}
+];
+function passedTheme(id){
+ return history.some(item=>item.mode==='global'&&(item.theme??1)===id&&item.misses+item.blanks<3);
+}
+function rankFor(level=levelNumber()){return ranks[Math.min(ranks.length-1,Math.floor((level-1)/10))];}
 function levelNumber(){
  const earned=Math.max(1+Math.floor(experience()/100),1+blocks.filter((_,i)=>hasAscended(i)).length+Number(finalPassed()));
- return globalPassed()?Math.max(11,earned):Math.min(10,earned);
+ let cap=10, floor=1;
+ for(const theme of studyThemes){
+  if(!theme.ready||!passedTheme(theme.id))break;
+  floor=theme.id*10+1;
+  cap=Math.min(40,(theme.id+1)*10);
+ }
+ return Math.min(cap,Math.max(floor,earned));
+}
+function rankBadge(rank=rankFor()){
+ return '<span class="rank-badge" style="--rank-color:'+rank.color+'"><span aria-hidden="true">'+rank.icon+'</span> '+escapeHtml(rank.name)+'</span>';
+}
+function rankProfile(){
+ const rank=rankFor(), index=ranks.indexOf(rank);
+ const symbols=[
+  '<path d="m48 29 5.4 11 12.1 1.8-8.8 8.6 2.1 12.1L48 56.8l-10.8 5.7 2.1-12.1-8.8-8.6 12.1-1.8z"/>',
+  '<path d="m48 26 20 20-20 24-20-24z"/><path d="m35 46 13-13 13 13-13 15z" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>',
+  '<path d="m48 24 6.5 17.5L72 48l-17.5 6.5L48 72l-6.5-17.5L24 48l17.5-6.5z"/><path d="m28 25 2.5 6.5L37 34l-6.5 2.5L28 43l-2.5-6.5L19 34l6.5-2.5z" opacity=".8"/>',
+  '<path d="m25 33 13 12 10-19 10 19 13-12-5 26H30z M30 63h36v6H30z"/>'
+ ];
+ const alias=account?.displayName?.trim()||'Invitado';
+ const emblem='<svg class="rank-emblem" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="rank-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".54"/><stop offset=".47" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><circle cx="48" cy="48" r="43" fill="'+rank.color+'"/><circle cx="48" cy="48" r="42" fill="url(#rank-metal)" stroke="#fff" stroke-width="2"/><circle cx="48" cy="48" r="35" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/><g fill="#fff">'+symbols[index]+'</g><path d="M17 67 10 81l14-3 5 12 9-12M79 67l7 14-14-3-5 12-9-12" fill="'+rank.color+'" stroke="#fff" stroke-width="1.2"/></svg>';
+ return '<section class="rank-profile" aria-label="Tu perfil">'+emblem+'<strong class="rank-profile-name">'+escapeHtml(alias)+'</strong><span class="rank-profile-title" style="--rank-color:'+rank.color+'">'+escapeHtml(rank.name)+'</span></section>';
+}
+function rankPanel(){
+ const level=levelNumber(),rank=rankFor(level);
+ return '<section class="panel rank-panel"><h2>Mis rangos</h2>'+ranks.map(r=>{
+ const unlocked=level>=r.start;
+ return '<div class="rank-row">'+rankBadge(r)+'<small>Niveles '+r.start+'–'+r.end+' · '+(r===rank?'Actual':unlocked?'Conseguido':'Bloqueado')+'</small></div>';
+ }).join('')+'</section>';
+}
+function achievementsPanel(){
+ const level=levelNumber();
+ return '<section class="panel"><h2>Mis logros</h2>'+paragraph(Math.max(0,level-1)+' niveles superados')+
+ (level===1?paragraph('Tu primer logro llegará al subir al nivel 2.'):'<div class="level-achievements">'+Array.from({length:level-1},(_,i)=>'<span class="level-achievement" title="Nivel '+(i+2)+' alcanzado">🏅 '+(i+2)+'</span>').join('')+'</div>')+
+ '</section>';
 }
 let section='';
 const navItems=[
@@ -1195,8 +1250,8 @@ function render(html,{keepScroll=false}={}){
 function home(){
  section='';
  const xp=experience(), mistakes=pendingMistakes().length;
- const locked=levelNumber()===10&&!globalPassed();
- render('<div class="home-xp"><small>'+xp.toLocaleString('es-ES')+' XP</small>'+
+ const locked=levelNumber()===10&&!globalPassed()||levelNumber()===20&&!studyThemes[1].ready;
+ render(rankProfile()+'<div class="home-xp"><small>'+xp.toLocaleString('es-ES')+' XP</small>'+
  '<progress aria-label="Experiencia del nivel" value="'+(locked?100:xp%100)+'" max="100"></progress></div>'+
  heading('Sigue estudiando')+featured('Tema 1 · La Constitución Española','','Continuar','studyTopic(lastBlock)','▤')+
  menuRow('Repaso de hoy','startDaily()','⟳','',dailySize+' preguntas de repaso')+menuRow('Mis fallos','review()','×','',mistakes===1?'1 pregunta para repasar':mistakes+' preguntas para repasar')+
@@ -1533,14 +1588,14 @@ function joinPhrase(i){
 }
 function startGame(block){selectedBlock=block;mode='game';begin(gameItems(block,10));}
 function startFinal(){if(!doorsOpen())return;mode='final';begin(shuffle(blocks.flatMap((_,i)=>gameItems(i,5))));}
-const globalPassed=()=>history.some(item=>item.mode==='global'&&item.misses+item.blanks<3);
+const globalPassed=()=>passedTheme(1);
 function experience(){return history.reduce((sum,item)=>sum+(item.mode==='official'?0:Math.max(0,item.hits??0)*5),0);}
 function experiencePanel(){
  const level=levelNumber(), xp=experience();
- const locked=level===10&&!globalPassed();
- return '<section class="panel"><strong>✨ Nivel '+level+' · '+xp+' XP</strong>'+
+ const locked=level===10&&!globalPassed()||level===20&&!studyThemes[1].ready;
+ return '<section class="panel">'+rankBadge()+'<strong>✨ Nivel '+level+' · '+xp+' XP</strong>'+
  '<progress aria-label="Experiencia del nivel" value="'+(locked?100:xp%100)+'" max="100"></progress>'+
- (locked?paragraph('Supera el Test global con un máximo de 2 preguntas sin acertar para pasar al nivel 11.'):'')+
+ (locked?paragraph(level===10?'Supera el Test global con un máximo de 2 preguntas sin acertar para pasar al nivel 11.':'El siguiente ascenso estará disponible cuando se incorpore el Tema 2.'):'')+
  button('📋 Exámenes de Constitución','officialMenu()',false,'test-action')+'</section>';
 }
 const officialExams=[2024,2025,2026].map(year=>({title:'Examen '+year}));
@@ -1793,7 +1848,7 @@ function finish(){
   saveStored('-repaso',mastered);
  }else{
   if(mode==='game'){played[selectedBlock]=true;saveStored('-juegos',played);}
-  history.unshift({id:crypto.randomUUID(),date:new Date().toISOString(),mode,block:selectedBlock,hits,blanks,misses,results});
+  history.unshift({id:crypto.randomUUID(),date:new Date().toISOString(),mode,theme:1,block:selectedBlock,hits,blanks,misses,results});
   saveStored('',history);
  }
  const ascended=levelNumber()>before;
@@ -1803,7 +1858,7 @@ function finish(){
  paragraph(hits+' aciertos · '+misses+' fallos · '+blanks+' en blanco')+
  (opened?guide('¡Examen de ascenso superado'+(alias?', '+alias:'')+'!'):'')+
  (mode==='global'?paragraph(misses+blanks<3?'Test global superado. Tema 2 desbloqueado · Próximamente.':'Para superarlo necesitas acertar al menos 18 de 20.')+button('Repetir Test global','startGlobal()',true):'')+
- (ascended?paragraph('✨ Has subido al nivel '+levelNumber()+'.'):'')+
+ (ascended?'<div class="panel achievement"><h2>🏅 ¡Logro desbloqueado!</h2>'+paragraph('Has subido al nivel '+levelNumber()+'.')+Array.from({length:levelNumber()-before},(_,i)=>paragraph('Nivel '+(before+i+1)+' alcanzado')).join('')+(rankFor(before)!==rankFor()?'<h3>¡Nuevo rango!</h3>'+rankBadge():'')+'</div>':'')+
  (celebrate?parrotCelebration(selectedBlock,alias):'')+
  (praise?'<div class="panel achievement">'+paragraph(praise)+'</div>':'')+
  (mode==='final'?'<ul>'+blocks.map((name,i)=>'<li>'+escapeHtml(name)+' · '+results.filter(q=>q.block===i&&q.answer===q.right).length+'/5</li>').join('')+'</ul>':'')+
@@ -1816,13 +1871,13 @@ function progressPage(){
  section='progress';
  const total=field=>history.filter(item=>item.mode!=='official').reduce((sum,item)=>sum+item[field],0);
  const attempted=total('hits')+total('misses');
- render(back+heading('Mi progreso')+experiencePanel()+paragraph(total('hits')+' aciertos · '+total('misses')+' fallos · '+total('blanks')+' en blanco')+
+ render(back+heading('Mi progreso')+experiencePanel()+rankPanel()+achievementsPanel()+paragraph(total('hits')+' aciertos · '+total('misses')+' fallos · '+total('blanks')+' en blanco')+
  paragraph(attempted?Math.round(total('hits')*100/attempted)+' % de acierto en las preguntas respondidas':'Aún no hay intentos registrados.')+
  '<h2>Bloques</h2>'+blocks.map((name,i)=>{
   const seen=new Set(history.flatMap(item=>item.results.filter(q=>(q.block??item.block??0)===i&&q.answer!==null).map(q=>q.id)));
   const available=questionsFor(i);
   const covered=available.filter(q=>seen.has(q.id)||seen.has(q.id+'-art')).length;
-  return '<div class="panel"><strong>'+escapeHtml(name)+'</strong>'+paragraph(covered+' de '+available.length+' fichas de contenido practicadas · '+(hasAscended(i)?'Puerta abierta':'Ascenso pendiente'))+'</div>';
+  return '<div class="panel"><strong>'+escapeHtml(name)+'</strong>'+paragraph(covered+' de '+available.length+' fichas de contenido practicadas · '+(hasAscended(i)?'Ascenso superado':'Ascenso pendiente'))+'</div>';
  }).join('')+'<h2>Historial</h2>'+history.map(item=>'<div class="panel"><strong>'+new Date(item.date).toLocaleDateString('es-ES')+' · '+(modeNames[item.mode]??item.mode)+' · '+(item.mode==='official'?escapeHtml(item.exam)+(typeof item.approved==='boolean'?(item.approved?' · Aprobado':' · No aprobado'):' · '+item.hits+' aciertos'):item.hits+'/'+item.results.length)+'</strong><small>'+item.misses+' fallos · '+item.blanks+' en blanco</small></div>').join('')+
  '<small>'+ (account?'El progreso de tu cuenta se sincroniza con Firebase.':'El progreso de invitado se guarda en este navegador.') +'</small>');
 }
